@@ -1,0 +1,58 @@
+{
+ "runs": [
+  "OP8_PRIORITY_BASELINES_V1/S20270211_lora",
+  "OP8_PRIORITY_BASELINES_V1/S20270225_lora"
+ ],
+ "questions": 7844,
+ "scores": {
+  "strict_raw": [
+   6400,
+   81.59
+  ],
+  "sem_raw": [
+   6592,
+   84.04
+  ],
+  "sem_p1": [
+   6584,
+   83.94
+  ],
+  "sem_p2": [
+   5140,
+   65.53
+  ]
+ },
+ "residual_after_p1_semantic": {
+  "base_copy": {
+   "wrong": 372,
+   "fields": 10284,
+   "err": 3.62
+  },
+  "infer_symbol": {
+   "wrong": 641,
+   "fields": 1594,
+   "err": 40.21
+  },
+  "nested_structure": {
+   "wrong": 100,
+   "fields": 1506,
+   "err": 6.64
+  },
+  "infer_number": {
+   "wrong": 243,
+   "fields": 718,
+   "err": 33.84
+  },
+  "transform": {
+   "wrong": 55,
+   "fields": 496,
+   "err": 11.09
+  },
+  "default_omit": {
+   "wrong": 247,
+   "fields": 872,
+   "err": 28.33
+  }
+ },
+ "scope": "post-hoc program processors on plain LoRA DEV outputs"
+}

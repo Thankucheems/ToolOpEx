@@ -1,0 +1,166 @@
+{
+ "pooled_over_4_runs": {
+  "total_wrong_fields": 4002,
+  "by_action": [
+   {
+    "action": "verbatim_copy",
+    "fields": 10392,
+    "wrong": 382,
+    "error_rate": 3.68,
+    "share_of_error_mass": 9.55
+   },
+   {
+    "action": "numeric_copy",
+    "fields": 8876,
+    "wrong": 182,
+    "error_rate": 2.05,
+    "share_of_error_mass": 4.55
+   },
+   {
+    "action": "string_absent",
+    "fields": 3188,
+    "wrong": 1302,
+    "error_rate": 40.84,
+    "share_of_error_mass": 32.53
+   },
+   {
+    "action": "type_other",
+    "fields": 3012,
+    "wrong": 168,
+    "error_rate": 5.58,
+    "share_of_error_mass": 4.2
+   },
+   {
+    "action": "numeric_other",
+    "fields": 1668,
+    "wrong": 563,
+    "error_rate": 33.75,
+    "share_of_error_mass": 14.07
+   },
+   {
+    "action": "bool_choice",
+    "fields": 1496,
+    "wrong": 424,
+    "error_rate": 28.34,
+    "share_of_error_mass": 10.59
+   },
+   {
+    "action": "partial_copy",
+    "fields": 1012,
+    "wrong": 97,
+    "error_rate": 9.58,
+    "share_of_error_mass": 2.42
+   },
+   {
+    "action": "unit_convert",
+    "fields": 684,
+    "wrong": 63,
+    "error_rate": 9.21,
+    "share_of_error_mass": 1.57
+   },
+   {
+    "action": "extra_field",
+    "fields": 676,
+    "wrong": 676,
+    "error_rate": 100.0,
+    "share_of_error_mass": 16.89
+   },
+   {
+    "action": "computed_pair",
+    "fields": 292,
+    "wrong": 72,
+    "error_rate": 24.66,
+    "share_of_error_mass": 1.8
+   },
+   {
+    "action": "case_variant_copy",
+    "fields": 288,
+    "wrong": 45,
+    "error_rate": 15.62,
+    "share_of_error_mass": 1.12
+   },
+   {
+    "action": "omit_null",
+    "fields": 32,
+    "wrong": 28,
+    "error_rate": 87.5,
+    "share_of_error_mass": 0.7
+   }
+  ]
+ },
+ "per_run": {
+  "S20270211_shared": {
+   "questions": 3922,
+   "wrong_questions": 621,
+   "wrong_by_action": {
+    "string_absent": 327,
+    "extra_field": 158,
+    "numeric_other": 143,
+    "bool_choice": 112,
+    "verbatim_copy": 93,
+    "numeric_copy": 49,
+    "type_other": 43,
+    "partial_copy": 22,
+    "unit_convert": 21,
+    "computed_pair": 16,
+    "case_variant_copy": 13,
+    "omit_null": 7
+   }
+  },
+  "S20270211_experts": {
+   "questions": 3922,
+   "wrong_questions": 629,
+   "wrong_by_action": {
+    "string_absent": 330,
+    "extra_field": 168,
+    "numeric_other": 143,
+    "bool_choice": 107,
+    "verbatim_copy": 93,
+    "numeric_copy": 47,
+    "type_other": 43,
+    "partial_copy": 22,
+    "unit_convert": 17,
+    "computed_pair": 16,
+    "case_variant_copy": 13,
+    "omit_null": 7
+   }
+  },
+  "S20270225_shared": {
+   "questions": 3922,
+   "wrong_questions": 618,
+   "wrong_by_action": {
+    "string_absent": 322,
+    "extra_field": 177,
+    "numeric_other": 138,
+    "bool_choice": 103,
+    "verbatim_copy": 97,
+    "numeric_copy": 42,
+    "type_other": 41,
+    "partial_copy": 26,
+    "computed_pair": 20,
+    "unit_convert": 13,
+    "case_variant_copy": 10,
+    "omit_null": 7
+   }
+  },
+  "S20270225_experts": {
+   "questions": 3922,
+   "wrong_questions": 622,
+   "wrong_by_action": {
+    "string_absent": 323,
+    "extra_field": 173,
+    "numeric_other": 139,
+    "bool_choice": 102,
+    "verbatim_copy": 99,
+    "numeric_copy": 44,
+    "type_other": 41,
+    "partial_copy": 27,
+    "computed_pair": 20,
+    "unit_convert": 12,
+    "case_variant_copy": 9,
+    "omit_null": 7
+   }
+  }
+ },
+ "scope": "field-level wrongness = missing field or serialized mismatch vs gold; action classes from v1 annotator"
+}

@@ -1,0 +1,26 @@
+{
+ "CHA_INFER_NUM": {
+  "pool": 224,
+  "picked": 224,
+  "families": 54,
+  "constructed": 0
+ },
+ "CHA_INFER_SYM": {
+  "pool": 516,
+  "picked": 516,
+  "families": 98,
+  "constructed": 0
+ },
+ "CHA_NEST": {
+  "pool": 922,
+  "picked": 600,
+  "families": 12,
+  "constructed": 0
+ },
+ "CHA_TRANSFORM": {
+  "pool": 342,
+  "picked": 322,
+  "families": 41,
+  "constructed": 43
+ }
+}

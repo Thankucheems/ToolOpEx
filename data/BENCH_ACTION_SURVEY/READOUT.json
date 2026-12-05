@@ -1,0 +1,819 @@
+{
+ "distribution": {
+  "xlam": {
+   "total_fields": 168179,
+   "distribution": {
+    "verbatim_copy": {
+     "n": 67771,
+     "pct": 40.3
+    },
+    "numeric_copy": {
+     "n": 48276,
+     "pct": 28.71
+    },
+    "string_absent": {
+     "n": 17967,
+     "pct": 10.68
+    },
+    "type_other": {
+     "n": 11670,
+     "pct": 6.94
+    },
+    "numeric_other": {
+     "n": 7156,
+     "pct": 4.25
+    },
+    "partial_copy": {
+     "n": 5883,
+     "pct": 3.5
+    },
+    "case_variant_copy": {
+     "n": 2739,
+     "pct": 1.63
+    },
+    "unit_convert": {
+     "n": 2454,
+     "pct": 1.46
+    },
+    "bool_choice": {
+     "n": 2179,
+     "pct": 1.3
+    },
+    "computed_pair": {
+     "n": 1761,
+     "pct": 1.05
+    },
+    "omit_null": {
+     "n": 323,
+     "pct": 0.19
+    }
+   }
+  },
+  "toolace": {
+   "total_fields": 11154,
+   "distribution": {
+    "verbatim_copy": {
+     "n": 7296,
+     "pct": 65.41
+    },
+    "numeric_copy": {
+     "n": 1606,
+     "pct": 14.4
+    },
+    "string_absent": {
+     "n": 1595,
+     "pct": 14.3
+    },
+    "numeric_other": {
+     "n": 195,
+     "pct": 1.75
+    },
+    "partial_copy": {
+     "n": 179,
+     "pct": 1.6
+    },
+    "case_variant_copy": {
+     "n": 172,
+     "pct": 1.54
+    },
+    "computed_pair": {
+     "n": 58,
+     "pct": 0.52
+    },
+    "unit_convert": {
+     "n": 52,
+     "pct": 0.47
+    },
+    "bool_choice": {
+     "n": 1,
+     "pct": 0.01
+    }
+   }
+  },
+  "bfcl": {
+   "total_fields": 712,
+   "distribution": {
+    "omit_null": {
+     "n": 202,
+     "pct": 28.37
+    },
+    "verbatim_copy": {
+     "n": 199,
+     "pct": 27.95
+    },
+    "type_other": {
+     "n": 75,
+     "pct": 10.53
+    },
+    "enum_choice": {
+     "n": 72,
+     "pct": 10.11
+    },
+    "string_absent": {
+     "n": 67,
+     "pct": 9.41
+    },
+    "numeric_copy": {
+     "n": 57,
+     "pct": 8.01
+    },
+    "numeric_other": {
+     "n": 13,
+     "pct": 1.83
+    },
+    "bool_choice": {
+     "n": 9,
+     "pct": 1.26
+    },
+    "computed_pair": {
+     "n": 8,
+     "pct": 1.12
+    },
+    "partial_copy": {
+     "n": 6,
+     "pct": 0.84
+    },
+    "case_variant_copy": {
+     "n": 3,
+     "pct": 0.42
+    },
+    "unit_convert": {
+     "n": 1,
+     "pct": 0.14
+    }
+   }
+  }
+ },
+ "exemplars": {
+  "xlam|verbatim_copy": [
+   {
+    "field": "type",
+    "value": "beta",
+    "query": "Where can I find live giveaways for beta access and games?"
+   },
+   {
+    "field": "chain_slug",
+    "value": "ethereum",
+    "query": "I need to understand the details of the Ethereum blockchain for my cryptocurrency project. Can you fetch the details for 'ethereum'?"
+   },
+   {
+    "field": "symbol",
+    "value": "ETH/BTC",
+    "query": "What is the T3MA for 'ETH/BTC' using a 1h interval and a time period of 14?"
+   },
+   {
+    "field": "interval",
+    "value": "1h",
+    "query": "What is the T3MA for 'ETH/BTC' using a 1h interval and a time period of 14?"
+   }
+  ],
+  "xlam|partial_copy": [
+   {
+    "field": "type",
+    "value": "game",
+    "query": "Where can I find live giveaways for beta access and games?"
+   },
+   {
+    "field": "currentcountry",
+    "value": "IT",
+    "query": "I'm curious about the top actors in Italy and any recent news about the environment from Italy."
+   },
+   {
+    "field": "region",
+    "value": "it",
+    "query": "I'm curious about the top actors in Italy and any recent news about the environment from Italy."
+   },
+   {
+    "field": "lang",
+    "value": "en",
+    "query": "Provide pre-match event details for event ID 5678 in English and Spanish."
+   }
+  ],
+  "xlam|numeric_copy": [
+   {
+    "field": "time_period",
+    "value": "14",
+    "query": "What is the T3MA for 'ETH/BTC' using a 1h interval and a time period of 14?"
+   },
+   {
+    "field": "is_id",
+    "value": "98765",
+    "query": "Fetch the competitor standings for the recently concluded stage 98765."
+   },
+   {
+    "field": "is_id",
+    "value": "456789",
+    "query": "Fetch details for product 456789 with locale 'es_ES'."
+   },
+   {
+    "field": "distance_in_light_years",
+    "value": "25",
+    "query": "Determine the peak of the sequence [44, 46, 48, 50, 52] and the light travel time for 25 light years."
+   }
+  ],
+  "xlam|numeric_other": [
+   {
+    "field": "network_ids",
+    "value": "1,8",
+    "query": "List titles originally aired on networks '1' and '8', released after 2010, sorted by release date in descending order."
+   },
+   {
+    "field": "release_date_start",
+    "value": "20110101",
+    "query": "List titles originally aired on networks '1' and '8', released after 2010, sorted by release date in descending order."
+   },
+   {
+    "field": "quantity",
+    "value": "10",
+    "query": "Identify the ID of 'Pulp Fiction' and search for torrents related to it."
+   },
+   {
+    "field": "timestamp",
+    "value": "20150909",
+    "query": "Is 'https://www.apple.com' available in the Wayback Machine on September 9, 2015?"
+   }
+  ],
+  "xlam|string_absent": [
+   {
+    "field": "sort_by",
+    "value": "release_date_desc",
+    "query": "List titles originally aired on networks '1' and '8', released after 2010, sorted by release date in descending order."
+   },
+   {
+    "field": "locale_info",
+    "value": "fr-FR",
+    "query": "Please get the meta data for cryptocurrency markets in French (France) with UTC+1 offset."
+   },
+   {
+    "field": "from_date",
+    "value": "2023-04-10",
+    "query": "For a star party in Cape Town on April 10th, 2023, at 10 PM, what celestial bodies will be in the sky?"
+   },
+   {
+    "field": "to_date",
+    "value": "2023-04-10",
+    "query": "For a star party in Cape Town on April 10th, 2023, at 10 PM, what celestial bodies will be in the sky?"
+   }
+  ],
+  "xlam|type_other": [
+   {
+    "field": "nums",
+    "value": "[44, 46, 48, 50, 52]",
+    "query": "Determine the peak of the sequence [44, 46, 48, 50, 52] and the light travel time for 25 light years."
+   },
+   {
+    "field": "items",
+    "value": "['milk', 'bread']",
+    "query": "I need to order 3 cartons of milk and 2 loaves of bread from the Safeway in Palo Alto, CA. Can you handle that?"
+   },
+   {
+    "field": "quantity",
+    "value": "[3, 2]",
+    "query": "I need to order 3 cartons of milk and 2 loaves of bread from the Safeway in Palo Alto, CA. Can you handle that?"
+   },
+   {
+    "field": "inflation",
+    "value": "[0.02, 0.025, 0.03, 0.035, 0.04]",
+    "query": "Project the investment growth for an initial amount of $10000, with an annual addition of $1000, over 5 years at a 5% return rate, with inflation rates of [2%, "
+   }
+  ],
+  "xlam|unit_convert": [
+   {
+    "field": "time_utc_offset",
+    "value": "3600",
+    "query": "Please get the meta data for cryptocurrency markets in French (France) with UTC+1 offset."
+   },
+   {
+    "field": "annual_interest_rate",
+    "value": "0.02",
+    "query": "Future value of 2000 dollars at 2% for 8 years?"
+   },
+   {
+    "field": "longitude",
+    "value": "18",
+    "query": "For a star party in Cape Town on April 10th, 2023, at 10 PM, what celestial bodies will be in the sky?"
+   },
+   {
+    "field": "return_rate",
+    "value": "0.05",
+    "query": "Project the investment growth for an initial amount of $10000, with an annual addition of $1000, over 5 years at a 5% return rate, with inflation rates of [2%, "
+   }
+  ],
+  "xlam|case_variant_copy": [
+   {
+    "field": "trend_type",
+    "value": "CRYPTO",
+    "query": "Can you provide the insider holders' information for Tesla's stock and the latest market trends in the US for crypto?"
+   },
+   {
+    "field": "country",
+    "value": "us",
+    "query": "Can you provide the insider holders' information for Tesla's stock and the latest market trends in the US for crypto?"
+   },
+   {
+    "field": "country",
+    "value": "uk",
+    "query": "Search for visual matches and text detections for an image at 'https://example.com/sample.jpg' in the UK, in English."
+   },
+   {
+    "field": "source_id",
+    "value": "bbc",
+    "query": "Get the latest news from the BBC source."
+   }
+  ],
+  "xlam|bool_choice": [
+   {
+    "field": "inflation_adjusted",
+    "value": "True",
+    "query": "Project the investment growth for an initial amount of $10000, with an annual addition of $1000, over 5 years at a 5% return rate, with inflation rates of [2%, "
+   },
+   {
+    "field": "descending",
+    "value": "False",
+    "query": "Can you sort these numbers in ascending order: [3.14, 2.71, 1.618, 0.577]?"
+   },
+   {
+    "field": "include_special",
+    "value": "True",
+    "query": "I have a list of numbers [1, 2, 2, 3, 3, 3, 4, 4, 4, 4] and I want to know how many times each number appears. Can you also generate a password for me with a le"
+   },
+   {
+    "field": "include_special",
+    "value": "False",
+    "query": "Can you determine the majority element in [5, 5, 5, 1, 1, 2, 2] and create a password of length 16 without special characters?"
+   }
+  ],
+  "xlam|computed_pair": [
+   {
+    "field": "pair_id",
+    "value": "1",
+    "query": "I need hourly candlestick data for the ETH/USDC pair starting from 2021-01-01 00:00 until 2021-01-02 00:00. Can you provide that?"
+   },
+   {
+    "field": "lon1",
+    "value": "-74.006",
+    "query": "Calculate the distance between New York (40.7128° N, 74.0060° W) and London (51.5074° N, 0.1278° W) in miles."
+   },
+   {
+    "field": "page",
+    "value": "0",
+    "query": "Can you fetch the latest 100 matchmaking matches from Trackmania and also provide details of guardian raids for level 'Hard' in Lost Ark?"
+   },
+   {
+    "field": "skip",
+    "value": "0",
+    "query": "Can you fetch the first 10 products from the catalog and also check if 'example.com' is behind a CDN?"
+   }
+  ],
+  "xlam|omit_null": [
+   {
+    "field": "callback",
+    "value": "None",
+    "query": "Can you fetch the treasure of the day without a JSONP callback?"
+   },
+   {
+    "field": "hotel_type_id",
+    "value": "None",
+    "query": "Can you provide the details of all hotel types globally? Additionally, fetch webcams in Tokyo, Japan."
+   },
+   {
+    "field": "gl",
+    "value": "",
+    "query": "Please provide the latest trends in cryptocurrencies and the top losers in the US market."
+   },
+   {
+    "field": "bgimg",
+    "value": "None",
+    "query": "Could you generate an image for the Thai lottery results on April 10, 2023, without a background image and with the numbers visible?"
+   }
+  ],
+  "toolace|numeric_other": [
+   {
+    "field": "page",
+    "value": "1",
+    "query": "Could you provide me with a list of upcoming Azure events? Please start with the first page of results."
+   },
+   {
+    "field": "page",
+    "value": "1",
+    "query": "Hey, I'm looking to stay current on Azure services. Could you fetch the latest news on that topic for me?"
+   },
+   {
+    "field": "page",
+    "value": "1",
+    "query": "Hey, I'm looking to stay current on Azure services. Could you fetch the latest news on that topic for me?\nWowzers, these Azure updates are as fast and furious a"
+   },
+   {
+    "field": "page",
+    "value": "2",
+    "query": "Can you gather some business data for me? Let's start with the second page, please."
+   }
+  ],
+  "toolace|case_variant_copy": [
+   {
+    "field": "league",
+    "value": "Men",
+    "query": "Could you grab the schedule for the upcoming baseball game on January 15th, 2024? I'm trying to plan a little get-together with some pals and thought catching t"
+   },
+   {
+    "field": "sort",
+    "value": "NEWEST",
+    "query": "Can you get me a list of the newest condominiums available in Cape Coral?"
+   },
+   {
+    "field": "sort",
+    "value": "NEWEST",
+    "query": "Can you get me a list of the newest condominiums available in Cape Coral?\nOh wow, it seems like the real estate market in Cape Coral is really picking up!\nCan y"
+   },
+   {
+    "field": "storage",
+    "value": "Google Cloud",
+    "query": "I have an image I want a part of it cropped. Can you assist?\nThe coordinates of the top-left corner are x=50 and y=75. I want the width and height of the croppi"
+   }
+  ],
+  "toolace|verbatim_copy": [
+   {
+    "field": "video_url",
+    "value": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "query": "Can you help me download a video from YouTube? Here's the link: https://www.youtube.com/watch?v=dQw4w9WgXcQ. Please save it to my desktop."
+   },
+   {
+    "field": "output_path",
+    "value": "desktop",
+    "query": "Can you help me download a video from YouTube? Here's the link: https://www.youtube.com/watch?v=dQw4w9WgXcQ. Please save it to my desktop."
+   },
+   {
+    "field": "srcPath",
+    "value": "/documents/my_notes.md",
+    "query": "Can you help me download a video from YouTube? Here's the link: https://www.youtube.com/watch?v=dQw4w9WgXcQ. Please save it to my desktop.\nAh, downloading that "
+   },
+   {
+    "field": "storage",
+    "value": "Google Drive",
+    "query": "Can you help me download a video from YouTube? Here's the link: https://www.youtube.com/watch?v=dQw4w9WgXcQ. Please save it to my desktop.\nAh, downloading that "
+   }
+  ],
+  "toolace|string_absent": [
+   {
+    "field": "part",
+    "value": "snippet",
+    "query": "I've been keeping an eye on the Facebook page for a local business called \"Green Earth Grocery.\" Can you fetch some insights about their page for me? Here's the"
+   },
+   {
+    "field": "q",
+    "value": "successful social media campaigns sustainable grocery stores",
+    "query": "I've been keeping an eye on the Facebook page for a local business called \"Green Earth Grocery.\" Can you fetch some insights about their page for me? Here's the"
+   },
+   {
+    "field": "case",
+    "value": "mixed",
+    "query": "Can you help me find any upcoming Azure events related to artificial intelligence? I'm particularly interested in page 1 of the results.\nCould you provide a con"
+   },
+   {
+    "field": "extra",
+    "value": "true",
+    "query": "Can you help me find any upcoming Azure events related to artificial intelligence? I'm particularly interested in page 1 of the results.\nCould you provide a con"
+   }
+  ],
+  "toolace|numeric_copy": [
+   {
+    "field": "page",
+    "value": "1.0",
+    "query": "Can you help me find any upcoming Azure events related to artificial intelligence? I'm particularly interested in page 1 of the results."
+   },
+   {
+    "field": "length",
+    "value": "16,",
+    "query": "Can you help me find any upcoming Azure events related to artificial intelligence? I'm particularly interested in page 1 of the results.\nCould you provide a con"
+   },
+   {
+    "field": "year",
+    "value": "2026,",
+    "query": "Could you fetch the pit stop data for the 2026 Formula 1 season, specifically for the first round?"
+   },
+   {
+    "field": "round",
+    "value": "1",
+    "query": "Could you fetch the pit stop data for the 2026 Formula 1 season, specifically for the first round?"
+   }
+  ],
+  "toolace|partial_copy": [
+   {
+    "field": "to",
+    "value": "EUR",
+    "query": "Hey there, could you fetch the latest sector metrics and sentiment analysis for the stock symbol TSLA? I’m curious about the current market vibes surrounding Te"
+   },
+   {
+    "field": "country_code",
+    "value": "FR",
+    "query": "Could you provide me with the geographic and population details for France?"
+   },
+   {
+    "field": "to",
+    "value": "EUR",
+    "query": "Hey there! Could you help me convert 500 dollars into euros? I need to know how much gelato I can splurge on during my Roman holiday!"
+   },
+   {
+    "field": "from",
+    "value": "EUR",
+    "query": "Could you provide me with the latest exchange rate between the Euro and the U.S. Dollar?"
+   }
+  ],
+  "toolace|computed_pair": [
+   {
+    "field": "pageNumber",
+    "value": "1,",
+    "query": "Could you search for business units related to sustainable energy in Germany, please?\nBy the way, how often do businesses typically update their sustainability "
+   },
+   {
+    "field": "offset",
+    "value": "0",
+    "query": "Can you furnish me with a list of available real estate properties in San Jose, California? I want the first 20 entries for my initial perusal."
+   },
+   {
+    "field": "cloud_cover",
+    "value": "20.0",
+    "query": "Could you help me analyze the vegetation changes in the Amazon rainforest over the last 10 years? Firstly, find the forest loss information, and then provide ND"
+   },
+   {
+    "field": "production_lines",
+    "value": "1,",
+    "query": "Role definition:\n Inquirer: A user who raises an inquiry.\n Response assistant: Communicates with the inquirer and provides answers and solutions.\n\n Historical d"
+   }
+  ],
+  "toolace|unit_convert": [
+   {
+    "field": "num_rooms",
+    "value": "2",
+    "query": "Next month I'm planning a trip to Miami with my family. Can you help me find a hotel from May 20th to May 25th? We will need two rooms."
+   },
+   {
+    "field": "page_size",
+    "value": "1,",
+    "query": "Could you retrieve the key financial metrics for Apple's latest quarter? I need details from the 10-Q data."
+   },
+   {
+    "field": "page",
+    "value": "1,",
+    "query": "Could you retrieve the key financial metrics for Apple's latest quarter? I need details from the 10-Q data."
+   },
+   {
+    "field": "efficiency",
+    "value": "0.15",
+    "query": "With the goal of reducing our carbon footprint, we're planning to upgrade the lighting in our main office building from fluorescent to LED. We currently have 15"
+   }
+  ],
+  "toolace|bool_choice": [
+   {
+    "field": "cache",
+    "value": "True",
+    "query": "I need to load a configuration from a URL \"https://example.com/config.json\", but I want to ensure it's cached for future use without reloading. Can you help wit"
+   }
+  ],
+  "bfcl|numeric_copy": [
+   {
+    "field": "user_id",
+    "value": "7890",
+    "query": "Can you retrieve the details for the user with the ID 7890, who has black as their special request?"
+   },
+   {
+    "field": "time",
+    "value": "600",
+    "query": "I need a Comfort Uber ride from 2020 Addison Street, Berkeley, CA, USA, and I can wait up to 600 seconds for it."
+   },
+   {
+    "field": "time",
+    "value": "600",
+    "query": "I need a 'Plus' type Uber from 221B Baker Street, Berkeley, CA, USA, and I can wait up to 600 seconds for it. "
+   },
+   {
+    "field": "time",
+    "value": "10",
+    "query": "Tôi cần một chuyến Uber loại 'Plus' từ địa chỉ 123 Đường Đại học, Berkeley, CA 94704 và tôi không muốn chờ quá 10 phút."
+   }
+  ],
+  "bfcl|verbatim_copy": [
+   {
+    "field": "special",
+    "value": "black",
+    "query": "Can you retrieve the details for the user with the ID 7890, who has black as their special request?"
+   },
+   {
+    "field": "loc",
+    "value": "2020 Addison Street, Berkeley, CA, USA",
+    "query": "I need a Comfort Uber ride from 2020 Addison Street, Berkeley, CA, USA, and I can wait up to 600 seconds for it."
+   },
+   {
+    "field": "loc",
+    "value": "221B Baker Street, Berkeley, CA, USA",
+    "query": "I need a 'Plus' type Uber from 221B Baker Street, Berkeley, CA, USA, and I can wait up to 600 seconds for it. "
+   },
+   {
+    "field": "location",
+    "value": "Divinópolis, MG",
+    "query": "Qual a temperatura atual em Divinópolis, MG? fahrenheit"
+   }
+  ],
+  "bfcl|string_absent": [
+   {
+    "field": "repos",
+    "value": "ShishirPatil/gorilla,gorilla-llm/gorilla-cli",
+    "query": "I want to see the star history of ShishirPatil/gorilla and gorilla-llm/gorilla-cli, with the timelines aligned, so that I can more clearly observe the rate of c"
+   },
+   {
+    "field": "location",
+    "value": "Tel Aviv, Israel",
+    "query": "What are the current weather conditions in Tel Aviv, and could you provide that in Fahrenheit, please?"
+   },
+   {
+    "field": "location",
+    "value": "San Francisco, CA",
+    "query": "Can you tell me the weather in fahrenheit so that I decide if I need to wear a jacket today? San Francisco"
+   },
+   {
+    "field": "location",
+    "value": "Hyderabad, India",
+    "query": "What's weather in Hyderabad in Fahrenheit"
+   }
+  ],
+  "bfcl|bool_choice": [
+   {
+    "field": "aligned",
+    "value": "True",
+    "query": "I want to see the star history of ShishirPatil/gorilla and gorilla-llm/gorilla-cli, with the timelines aligned, so that I can more clearly observe the rate of c"
+   },
+   {
+    "field": "monitoringEnabled",
+    "value": "True",
+    "query": "I've noticed that the current job mode of the air conditioner is set to clean, but I'd like to change it to cool mod, set the wind strength to medium, with qual"
+   },
+   {
+    "field": "powerSaveEnabled",
+    "value": "False",
+    "query": "I've noticed that the current job mode of the air conditioner is set to clean, but I'd like to change it to cool mod, set the wind strength to medium, with qual"
+   },
+   {
+    "field": "include_altitude",
+    "value": "True",
+    "query": "Can you tell me the current geographical coordinates of my device in DMS format, including altitude?"
+   }
+  ],
+  "bfcl|enum_choice": [
+   {
+    "field": "type",
+    "value": "comfort",
+    "query": "I need a Comfort Uber ride from 2020 Addison Street, Berkeley, CA, USA, and I can wait up to 600 seconds for it."
+   },
+   {
+    "field": "type",
+    "value": "plus",
+    "query": "I need a 'Plus' type Uber from 221B Baker Street, Berkeley, CA, USA, and I can wait up to 600 seconds for it. "
+   },
+   {
+    "field": "unit",
+    "value": "fahrenheit",
+    "query": "What are the current weather conditions in Tel Aviv, and could you provide that in Fahrenheit, please?"
+   },
+   {
+    "field": "unit",
+    "value": "fahrenheit",
+    "query": "Qual a temperatura atual em Divinópolis, MG? fahrenheit"
+   }
+  ],
+  "bfcl|partial_copy": [
+   {
+    "field": "location",
+    "value": "Naples, FL",
+    "query": "Could you tell me the current weather conditions in Naples, Florida?"
+   },
+   {
+    "field": "answer",
+    "value": "The text does not define logistic regression, therefore I ca",
+    "query": "Sure, here is the answer to the question:\\n\\nThe text does not define logistic regression, therefore I cannot answer this question."
+   },
+   {
+    "field": "answer",
+    "value": "The text does not define logistic regression, therefore I ca",
+    "query": "Sure, here is the answer to the question:\\n\\nThe text does not define logistic regression, therefore I cannot answer this question."
+   },
+   {
+    "field": "style",
+    "value": "porter",
+    "query": "Do you have any porters in stock? with a rich, chocolatey aroma and a slightly bitter taste. It should be dark in color, preferably from Creek brewery. All othe"
+   }
+  ],
+  "bfcl|omit_null": [
+   {
+    "field": "unit",
+    "value": "",
+    "query": "Could you tell me the current weather conditions in Naples, Florida?"
+   },
+   {
+    "field": "unit",
+    "value": "",
+    "query": "I have a busy day today. Can you tell me what the temperature is going to be in Bangkok, Thailand. I prefer the fahrenheit unit."
+   },
+   {
+    "field": "unit",
+    "value": "",
+    "query": "I'm at Bengaluru. Tell me the current weather conditions in Chennai, Tamil Nadu in fahrenheit?"
+   },
+   {
+    "field": "unit",
+    "value": "",
+    "query": "Could you tell me the current weather in Lang Son in fahrenheit?"
+   }
+  ],
+  "bfcl|type_other": [
+   {
+    "field": "items",
+    "value": "['burgers', 'chicken wings']",
+    "query": "I want to order five 'burgers' and six 'chicken wings' from uber pitada"
+   },
+   {
+    "field": "quantities",
+    "value": "[5, 6]",
+    "query": "I want to order five 'burgers' and six 'chicken wings' from uber pitada"
+   },
+   {
+    "field": "items",
+    "value": "['麦辣鸡腿堡', '可口可乐', '油炸鸡翅', '薯条']",
+    "query": "我想在肯德基买10个麦辣鸡腿堡，50杯可口可乐，30个油炸鸡翅，90根薯条"
+   },
+   {
+    "field": "quantities",
+    "value": "[10, 50, 30, 90]",
+    "query": "我想在肯德基买10个麦辣鸡腿堡，50杯可口可乐，30个油炸鸡翅，90根薯条"
+   }
+  ],
+  "bfcl|numeric_other": [
+   {
+    "field": "longitude",
+    "value": "-119.5383",
+    "query": "Could you provide me with the hourly forecast for temperature, wind speed, and precipitation for the next 10 days at the coordinates 37.8651 N, 119.5383 W?"
+   },
+   {
+    "field": "service_id",
+    "value": "2",
+    "query": "ฉันต้องการรหัสบริการสำหรับบริการรีดผ้า, คุณช่วยหามาให้ฉันได้ไหม?"
+   },
+   {
+    "field": "service_id",
+    "value": "2",
+    "query": "ช่วยหาคุณแม่บ้านที่ให้บริการรีดผ้า."
+   },
+   {
+    "field": "service_id",
+    "value": "2",
+    "query": "ช่วยหาคุณแม่บ้านที่ให้บริการรีดผ้า"
+   }
+  ],
+  "bfcl|unit_convert": [
+   {
+    "field": "enganche",
+    "value": "0.2",
+    "query": "Quiero calcular el pago mensual para un crédito de auto de 1,000,000 de pesos a 12 meses, para un vehículo del año 2024, con un enganche del 20%."
+   }
+  ],
+  "bfcl|case_variant_copy": [
+   {
+    "field": "Content",
+    "value": "The recent breakthroughs in machine learning algorithms.",
+    "query": "I need to add a news item about the latest advancements in AI. The title should be 'Breakthrough in Artificial Intelligence', and the content must cover the rec"
+   },
+   {
+    "field": "cast",
+    "value": "Sterling K. Brown",
+    "query": "I like to watch a movie. will you find me a movie which has sterling K. Brown as a actor and it should be directed by Thurop Van Orman"
+   },
+   {
+    "field": "query",
+    "value": "Johnny Johnny Yes Papa",
+    "query": "play Johnny Johnny Yes papa"
+   }
+  ],
+  "bfcl|computed_pair": [
+   {
+    "field": "province_id",
+    "value": "1",
+    "query": "Help find a housekeeper who provides ironing services in Bangkok, Chatuchak District, with a review score of 4 stars or more"
+   },
+   {
+    "field": "province_id",
+    "value": "1",
+    "query": "Help find a housekeeper who provides ironing services in Bangkok, Khlong Sam Wa District, Sai Kong Subdistrict, with a review score of 4.5 stars or more."
+   },
+   {
+    "field": "province_id",
+    "value": "1",
+    "query": "Please act like the current date is 2024/02/21 find profressional cleaning in Bangkok with rating 2.0 or higher"
+   },
+   {
+    "field": "service_id",
+    "value": "1",
+    "query": "Please act like the current date is 2024/02/21 find profressional cleaning in Bangkok with rating 2.0 or higher"
+   }
+  ]
+ },
+ "scope": "rule-based v1 action annotation; numeric_other/string_absent are the pools for empirical clustering"
+}

@@ -1,0 +1,25 @@
+{
+ "cross_arm_pve": {
+  "S20270211": {
+   "raw": 81.14,
+   "best_threshold": 0.3,
+   "best_score": 81.04,
+   "extras_removed": 11,
+   "gold_wrongly_removed": 33
+  },
+  "S20270225": {
+   "raw": 80.89,
+   "best_threshold": 0.3,
+   "best_score": 80.77,
+   "extras_removed": 10,
+   "gold_wrongly_removed": 30
+  }
+ },
+ "summary": "ALL predicted-filtering approaches fail. Only oracle (gold labels) works (+5.4-6.2pp). The inclusion head cannot generalize to unseen families regardless of whose field states it reads.",
+ "approaches_tried": {
+  "own_head_experts": "collapsed (separation 0.019, all probs ~0.97)",
+  "own_head_shared": "poor calibration (separation 0.198 but too much overlap)",
+  "cross_arm_shared_to_experts": "net negative (wrongly removes more gold than extras)",
+  "oracle": "+5.4-6.2pp but requires gold labels"
+ }
+}

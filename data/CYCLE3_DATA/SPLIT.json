@@ -1,0 +1,55 @@
+{
+ "seed": 20261119,
+ "source": "Salesforce/xlam-function-calling-60k (ModelScope mirror 2026-11-18)",
+ "excluded": {
+  "multi_call": 31539,
+  "duplicate": 1645
+ },
+ "splits": {
+  "TRAIN": {
+   "questions": 19285,
+   "families": 2192,
+   "fields": 38640,
+   "class_mix": {
+    "base_copy": 69.92,
+    "infer_symbol": 10.85,
+    "nested_structure": 7.94,
+    "transform": 4.38,
+    "infer_number": 3.81,
+    "default_omit": 3.09
+   }
+  },
+  "DEV": {
+   "questions": 4140,
+   "families": 231,
+   "fields": 8090,
+   "class_mix": {
+    "base_copy": 69.09,
+    "nested_structure": 14.1,
+    "infer_symbol": 7.5,
+    "transform": 3.84,
+    "infer_number": 3.41,
+    "default_omit": 2.05
+   }
+  },
+  "TEST": {
+   "questions": 3391,
+   "families": 216,
+   "fields": 6657,
+   "class_mix": {
+    "base_copy": 73.01,
+    "nested_structure": 9.7,
+    "infer_symbol": 7.26,
+    "transform": 5.3,
+    "infer_number": 2.76,
+    "default_omit": 1.97
+   }
+  }
+ },
+ "files": {
+  "TRAIN": "d3f487f622449156865ee1eed294261dcf7bcaaa3fe5dc4d67025e69660e6724",
+  "DEV": "4cfba35206875a1bb9b5896c9d4d0b755d3b3b1050d4edac9f3da26ff8a097d0",
+  "TEST": "3b3d3fe506b85507c70ba45b6f72c5d7c52f62b55ee9c0a46657e7319156deb7"
+ },
+ "scope": "single-call single-tool rows; family=called tool; small families (<5 rows) to TRAIN"
+}

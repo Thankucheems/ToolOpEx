@@ -1,0 +1,28 @@
+{
+ "intervention": {
+  "0.007_trained": 87,
+  "0.05_7x": 87,
+  "0.2_29x": 71,
+  "0.5_71x": 14,
+  "note": "prefix_scale manually set on final experts checkpoint, 100 stratified DEV items"
+ },
+ "checkpoint_values": {
+  "S20270211_experts": {
+   "prefix_scale_final": 0.007154,
+   "copy_mix_final": 0.07226
+  },
+  "S20270211_shared": {
+   "prefix_scale_final": 0.006474,
+   "copy_mix_final": 0.072671
+  },
+  "S20270225_experts": {
+   "prefix_scale_final": 0.003992,
+   "copy_mix_final": 0.072172
+  },
+  "S20270225_shared": {
+   "prefix_scale_final": 0.003083,
+   "copy_mix_final": 0.072572
+  }
+ },
+ "diagnosis": "Cold-start deadlock: field_encode outputs are noise for generation; prefix_scale cannot grow because noise injection hurts; field_encode cannot learn because prefix_scale is ~0. Only classification heads (router 75-100%, inclusion 75-100%) learned from field states."
+}

@@ -1,0 +1,232 @@
+{
+ "total_fields": 168179,
+ "distribution": {
+  "base_copy": {
+   "n": 124669,
+   "pct": 74.13
+  },
+  "infer_symbol": {
+   "n": 16306,
+   "pct": 9.7
+  },
+  "nested_structure": {
+   "n": 11670,
+   "pct": 6.94
+  },
+  "transform": {
+   "n": 6108,
+   "pct": 3.63
+  },
+  "infer_number": {
+   "n": 5662,
+   "pct": 3.37
+  },
+  "default_omit": {
+   "n": 3764,
+   "pct": 2.24
+  }
+ },
+ "exemplars": {
+  "base_copy": [
+   {
+    "field": "type",
+    "value": "beta",
+    "query": "Where can I find live giveaways for beta access and games?"
+   },
+   {
+    "field": "type",
+    "value": "game",
+    "query": "Where can I find live giveaways for beta access and games?"
+   },
+   {
+    "field": "chain_slug",
+    "value": "ethereum",
+    "query": "I need to understand the details of the Ethereum blockchain for my cryptocurrency project. Can you fetch the details for 'ethereum'?"
+   },
+   {
+    "field": "symbol",
+    "value": "ETH/BTC",
+    "query": "What is the T3MA for 'ETH/BTC' using a 1h interval and a time period of 14?"
+   },
+   {
+    "field": "interval",
+    "value": "1h",
+    "query": "What is the T3MA for 'ETH/BTC' using a 1h interval and a time period of 14?"
+   },
+   {
+    "field": "time_period",
+    "value": "14",
+    "query": "What is the T3MA for 'ETH/BTC' using a 1h interval and a time period of 14?"
+   }
+  ],
+  "transform": [
+   {
+    "field": "network_ids",
+    "value": "1,8",
+    "query": "List titles originally aired on networks '1' and '8', released after 2010, sorted by release date in descending order."
+   },
+   {
+    "field": "timestamp",
+    "value": "20150909",
+    "query": "Is 'https://www.apple.com' available in the Wayback Machine on September 9, 2015?"
+   },
+   {
+    "field": "time_utc_offset",
+    "value": "3600",
+    "query": "Please get the meta data for cryptocurrency markets in French (France) with UTC+1 offset."
+   },
+   {
+    "field": "annual_interest_rate",
+    "value": "0.02",
+    "query": "Future value of 2000 dollars at 2% for 8 years?"
+   },
+   {
+    "field": "longitude",
+    "value": "18",
+    "query": "For a star party in Cape Town on April 10th, 2023, at 10 PM, what celestial bodies will be in the sky?"
+   },
+   {
+    "field": "from_date",
+    "value": "2023-04-10",
+    "query": "For a star party in Cape Town on April 10th, 2023, at 10 PM, what celestial bodies will be in the sky?"
+   }
+  ],
+  "infer_number": [
+   {
+    "field": "release_date_start",
+    "value": "20110101",
+    "query": "List titles originally aired on networks '1' and '8', released after 2010, sorted by release date in descending order."
+   },
+   {
+    "field": "month",
+    "value": "2",
+    "query": "I need the schedules of matches happening on February 28, 2024."
+   },
+   {
+    "field": "latitude",
+    "value": "-34",
+    "query": "For a star party in Cape Town on April 10th, 2023, at 10 PM, what celestial bodies will be in the sky?"
+   },
+   {
+    "field": "securities_code",
+    "value": "4755",
+    "query": "Could you provide the securities report for Rakuten?"
+   },
+   {
+    "field": "seasonid",
+    "value": "22019",
+    "query": "I need the total team events for the FIBA Basketball World Cup 2019."
+   },
+   {
+    "field": "tournamentid",
+    "value": "23",
+    "query": "I need the total team events for the FIBA Basketball World Cup 2019."
+   }
+  ],
+  "infer_symbol": [
+   {
+    "field": "sort_by",
+    "value": "release_date_desc",
+    "query": "List titles originally aired on networks '1' and '8', released after 2010, sorted by release date in descending order."
+   },
+   {
+    "field": "locale_info",
+    "value": "fr-FR",
+    "query": "Please get the meta data for cryptocurrency markets in French (France) with UTC+1 offset."
+   },
+   {
+    "field": "time",
+    "value": "22:00:00",
+    "query": "For a star party in Cape Town on April 10th, 2023, at 10 PM, what celestial bodies will be in the sky?"
+   },
+   {
+    "field": "symbol",
+    "value": "TSLA",
+    "query": "Can you provide the insider holders' information for Tesla's stock and the latest market trends in the US for crypto?"
+   },
+   {
+    "field": "lang",
+    "value": "es",
+    "query": "Provide pre-match event details for event ID 5678 in English and Spanish."
+   },
+   {
+    "field": "ticker",
+    "value": "NFLX",
+    "query": "Could you find the historical daily prices for Netflix and Adobe stocks for the past three months?"
+   }
+  ],
+  "default_omit": [
+   {
+    "field": "quantity",
+    "value": "10",
+    "query": "Identify the ID of 'Pulp Fiction' and search for torrents related to it."
+   },
+   {
+    "field": "inflation_adjusted",
+    "value": "True",
+    "query": "Project the investment growth for an initial amount of $10000, with an annual addition of $1000, over 5 years at a 5% return rate, with infl"
+   },
+   {
+    "field": "page",
+    "value": "1",
+    "query": "Retrieve the first page of games from the EvoSiss Game Database."
+   },
+   {
+    "field": "descending",
+    "value": "False",
+    "query": "Can you sort these numbers in ascending order: [3.14, 2.71, 1.618, 0.577]?"
+   },
+   {
+    "field": "include_special",
+    "value": "True",
+    "query": "I have a list of numbers [1, 2, 2, 3, 3, 3, 4, 4, 4, 4] and I want to know how many times each number appears. Can you also generate a passw"
+   },
+   {
+    "field": "include_special",
+    "value": "False",
+    "query": "Can you determine the majority element in [5, 5, 5, 1, 1, 2, 2] and create a password of length 16 without special characters?"
+   }
+  ],
+  "nested_structure": [
+   {
+    "field": "nums",
+    "value": "[44, 46, 48, 50, 52]",
+    "query": "Determine the peak of the sequence [44, 46, 48, 50, 52] and the light travel time for 25 light years."
+   },
+   {
+    "field": "items",
+    "value": "['milk', 'bread']",
+    "query": "I need to order 3 cartons of milk and 2 loaves of bread from the Safeway in Palo Alto, CA. Can you handle that?"
+   },
+   {
+    "field": "quantity",
+    "value": "[3, 2]",
+    "query": "I need to order 3 cartons of milk and 2 loaves of bread from the Safeway in Palo Alto, CA. Can you handle that?"
+   },
+   {
+    "field": "inflation",
+    "value": "[0.02, 0.025, 0.03, 0.035, 0.04]",
+    "query": "Project the investment growth for an initial amount of $10000, with an annual addition of $1000, over 5 years at a 5% return rate, with infl"
+   },
+   {
+    "field": "items",
+    "value": "['apples', 'bread', 'milk']",
+    "query": "Place an order at the Safeway store in 'San Francisco, CA' for 3 apples, 2 loaves of bread, and 1 gallon of milk."
+   },
+   {
+    "field": "quantity",
+    "value": "[3, 2, 1]",
+    "query": "Place an order at the Safeway store in 'San Francisco, CA' for 3 apples, 2 loaves of bread, and 1 gallon of milk."
+   }
+  ]
+ },
+ "taxonomy": [
+  "base_copy",
+  "infer_symbol",
+  "infer_number",
+  "default_omit",
+  "nested_structure",
+  "transform"
+ ],
+ "scope": "v2 four-expert taxonomy on xlam-60k full"
+}

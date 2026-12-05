@@ -1,0 +1,39 @@
+{
+ "experts_arm": {
+  "gold_present": {
+   "mean": 0.988,
+   "median": 0.994,
+   "min": 0.871,
+   "count": 8090
+  },
+  "gold_absent": {
+   "mean": 0.969,
+   "median": 0.974,
+   "max": 0.997,
+   "count": 2113
+  },
+  "separation_gap": 0.019,
+  "threshold_0.5_extras_removed": "0/581 (0%)",
+  "diagnosis": "INCLUSION HEAD COLLAPSED: outputs ~0.97 for all fields regardless of presence. Training accuracy 100% is memorization, not generalization."
+ },
+ "shared_arm": {
+  "gold_present": {
+   "mean": 0.921,
+   "median": 0.978,
+   "min": 0.197,
+   "count": 8090
+  },
+  "gold_absent": {
+   "mean": 0.723,
+   "median": 0.75,
+   "max": 0.996,
+   "count": 2113
+  },
+  "separation_gap": 0.198,
+  "threshold_0.5_extras_removed": "16/263 (6%)",
+  "threshold_0.9_extras_removed": "178/263 (68%) but wrongly removes 1944 gold fields",
+  "diagnosis": "HAS SEPARATION but poorly calibrated. Best threshold removes 68% extras at cost of 24% gold recall."
+ },
+ "root_cause": "Hard-routed value experts make field states highly specialized for value computation. The inclusion head reads these specialized states and can memorize training patterns but cannot generalize to unseen families. Soft-gated shared arm preserves more general field state information.",
+ "implication": "PVE-Filter via threshold calibration is DEAD for the experts arm. The inclusion head needs to be decoupled from value expert field states."
+}

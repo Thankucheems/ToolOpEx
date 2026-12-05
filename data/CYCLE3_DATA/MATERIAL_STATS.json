@@ -1,0 +1,371 @@
+{
+ "stats": {
+  "construct_pctswap": 259,
+  "construct_dateswap": 273,
+  "reject_pctswap": 1,
+  "construct_nestmerge": 31,
+  "merge_tools_with_evidence": 101,
+  "natural_infer_symbol": 3329,
+  "natural_nested_structure": 2443,
+  "natural_infer_number": 1032,
+  "natural_transform": 1504,
+  "natural_inclusion": 3194
+ },
+ "samples": {
+  "pctswap": [
+   {
+    "kind": "pctswap",
+    "target": "od",
+    "parent": "apigen:1000",
+    "query": "Calculate the cell density if the OD is 45 percent and the dilution factor is 1000.",
+    "gold": {
+     "dilution": "1000",
+     "od": "0.45"
+    }
+   },
+   {
+    "kind": "pctswap",
+    "target": "area_sq_m",
+    "parent": "apigen:10101",
+    "query": "Calculate the resistance of an aluminum wire that is 50 meters long with a cross-sectional area of 20% square meters.",
+    "gold": {
+     "area_sq_m": "0.2",
+     "length_m": "50",
+     "material": "aluminum"
+    }
+   },
+   {
+    "kind": "pctswap",
+    "target": "decay_constant",
+    "parent": "apigen:10162",
+    "query": "Calculate the neuronal activity rate for a synaptic input rate of 75 per second, synaptic weight of 0.9, and a decay constant of 8%.",
+    "gold": {
+     "decay_constant": "0.08",
+     "synaptic_input_rate": "75",
+     "synaptic_weight": "0.9"
+    }
+   },
+   {
+    "kind": "pctswap",
+    "target": "decay_constant",
+    "parent": "apigen:10194",
+    "query": "Find the neuronal activity rate when the synaptic input rate is 150 inputs per second, the synaptic weight is 1.5, and the decay constant is 15%.",
+    "gold": {
+     "decay_constant": "0.15",
+     "synaptic_input_rate": "150",
+     "synaptic_weight": "1.5"
+    }
+   }
+  ],
+  "dateswap": [
+   {
+    "kind": "dateswap",
+    "target": "date",
+    "parent": "apigen:10083",
+    "query": "Convert the date '15 March 2023' from 'yyyy-mm-dd' to 'dd-mm-yyyy'",
+    "gold": {
+     "date": "2023-03-15",
+     "input_format": "%Y-%m-%d",
+     "output_format": "%d-%m-%Y"
+    }
+   },
+   {
+    "kind": "dateswap",
+    "target": "checkin",
+    "parent": "apigen:10361",
+    "query": "Is the Bayfront Hotel in San Francisco available for January 15, 2024 to 2024-01-20?",
+    "gold": {
+     "checkin": "2024-01-15",
+     "checkout": "2024-01-20",
+     "city": "San Francisco",
+     "hotel": "Bayfront Hotel"
+    }
+   },
+   {
+    "kind": "dateswap",
+    "target": "checkin",
+    "parent": "apigen:10451",
+    "query": "What about the Royal Hotel in Paris for a stay from 1 April 2022 to 2022-04-06?",
+    "gold": {
+     "checkin": "2022-04-01",
+     "checkout": "2022-04-06",
+     "city": "Paris",
+     "hotel": "Royal Hotel"
+    }
+   },
+   {
+    "kind": "dateswap",
+    "target": "checkin",
+    "parent": "apigen:10531",
+    "query": "Is there a vacancy at the City Center Hotel in Amsterdam from 5 August 2023 to 2023-08-12?",
+    "gold": {
+     "checkin": "2023-08-05",
+     "checkout": "2023-08-12",
+     "city": "Amsterdam",
+     "hotel": "City Center Hotel"
+    }
+   }
+  ],
+  "nestmerge": [
+   {
+    "kind": "nestmerge",
+    "target": "offset",
+    "parent": "apigen:19805",
+    "query": "Search for articles about 'artificial intelligence' in English, excluding specific sources, and starting from offset 20 Together with that, search for songs by the artist 'Taylor Swift' in English and limit the results t",
+    "gold": {
+     "exclude_sources": "example3.com,example4.com",
+     "language": "en",
+     "offset": "20,5",
+     "q": "artificial intelligence"
+    }
+   },
+   {
+    "kind": "nestmerge",
+    "target": "limit",
+    "parent": "apigen:59369",
+    "query": "Find the top 3 schools within the bounding box {-74.013021, 40.712776, -73.700272, 40.839177} and return the results in English Also, search for 'sustainable fashion' with a limit of 20 results and include related keywor",
+    "gold": {
+     "language": "en",
+     "limit": "3,20",
+     "q": "schools",
+     "viewbox": "-74.013021,40.712776,-73.700272,40.83917"
+    }
+   },
+   {
+    "kind": "nestmerge",
+    "target": "offset",
+    "parent": "apigen:12965",
+    "query": "List all time zones with an offset of +2 hours in German And list all time zones with a non-daylight savings offset of 2 hours and a daylight savings code of 'PDT'.",
+    "gold": {
+     "lang": "de",
+     "offset": "+2,2"
+    }
+   },
+   {
+    "kind": "nestmerge",
+    "target": "days",
+    "parent": "apigen:2875",
+    "query": "Fetch the 3-day weather forecast for Paris, France As well, fetch the 5-day weather forecast for Paris, France, including the weather alerts and astronomy data.",
+    "gold": {
+     "days": "3,5",
+     "q": "Paris"
+    }
+   }
+  ],
+  "natural_infer_symbol": [
+   {
+    "kind": "natural_infer_symbol",
+    "target": null,
+    "parent": null,
+    "query": "Are 'domain1.com', 'domain2.com', and 'domain3.com' available for registration? Additionally, check the status of 'domain4.com'.",
+    "gold": {
+     "domain": "domain4.com",
+     "domains": "domain1.com,domain2.com,domain3.com"
+    }
+   },
+   {
+    "kind": "natural_infer_symbol",
+    "target": null,
+    "parent": null,
+    "query": "How many pages of the subdomain blog.example.com are indexed?",
+    "gold": {
+     "url": "http://blog.example.com"
+    }
+   },
+   {
+    "kind": "natural_infer_symbol",
+    "target": null,
+    "parent": null,
+    "query": "Search for job opportunities titled 'Data Analyst' in Chicago using the SEO API.",
+    "gold": {
+     "query": "Data+Analyst+Chicago"
+    }
+   },
+   {
+    "kind": "natural_infer_symbol",
+    "target": null,
+    "parent": null,
+    "query": "Leaderboard for season 1 of MW2 with top 50 players based on wins.",
+    "gold": {
+     "limit": "50",
+     "season": "s1"
+    }
+   }
+  ],
+  "natural_nested_structure": [
+   {
+    "kind": "natural_nested_structure",
+    "target": null,
+    "parent": null,
+    "query": "How many meeting rooms are needed if the meetings are from 9 to 10, 10 to 11, and 11 to 12?",
+    "gold": {
+     "intervals": "[[9, 10], [10, 11], [11, 12]]"
+    }
+   },
+   {
+    "kind": "natural_nested_structure",
+    "target": null,
+    "parent": null,
+    "query": "Plot a histogram for the numbers [10, 20, 30, 40, 50] with 4 bins.",
+    "gold": {
+     "bins": "4",
+     "data": "[10, 20, 30, 40, 50]"
+    }
+   },
+   {
+    "kind": "natural_nested_structure",
+    "target": null,
+    "parent": null,
+    "query": "Perform structural analysis on building 'B123' for floors 5, 10, and 15 in dynamic mode.",
+    "gold": {
+     "analysis_mode": "dynamic",
+     "building_id": "B123",
+     "floor_numbers": "[5, 10, 15]"
+    }
+   },
+   {
+    "kind": "natural_nested_structure",
+    "target": null,
+    "parent": null,
+    "query": "Find the next greater numbers for each element in the list 1, 3, 5, 7, 9.",
+    "gold": {
+     "nums": "[1, 3, 5, 7, 9]"
+    }
+   }
+  ],
+  "natural_infer_number": [
+   {
+    "kind": "natural_infer_number",
+    "target": null,
+    "parent": null,
+    "query": "List movies from the 'Comedy' genre on page 1.",
+    "gold": {
+     "page": "1",
+     "with_genres": "35"
+    }
+   },
+   {
+    "kind": "natural_infer_number",
+    "target": null,
+    "parent": null,
+    "query": "List MET values for low-intensity activities.",
+    "gold": {
+     "intensitylevel": "3"
+    }
+   },
+   {
+    "kind": "natural_infer_number",
+    "target": null,
+    "parent": null,
+    "query": "Retrieve the last 100 mass messages from OnlyFans for a user in the 'America/New_York' timezone.",
+    "gold": {
+     "apptoken": "token123",
+     "auth_id": "12345",
+     "sess": "session123",
+     "signend": "20231231",
+     "signstart": "20230101",
+     "timezone": "America/New_York",
+     "useragent": "Mozilla/5.0",
+     "xbc": "xbc123"
+    }
+   },
+   {
+    "kind": "natural_infer_number",
+    "target": null,
+    "parent": null,
+    "query": "Retrieve the third page of scores from the FluentMe API with 2 entries per page.",
+    "gold": {
+     "page": "3",
+     "per_page": "2"
+    }
+   }
+  ],
+  "natural_transform": [
+   {
+    "kind": "natural_transform",
+    "target": null,
+    "parent": null,
+    "query": "I want to see all the country names from the radio API, but only the first 200 and from the second page, please.",
+    "gold": {
+     "limit": "200",
+     "page": "2"
+    }
+   },
+   {
+    "kind": "natural_transform",
+    "target": null,
+    "parent": null,
+    "query": "I'm a 40-year-old male, 175 cm tall, and weigh 75 kg. I'm very active, always on my feet at work and play soccer twice a week. I want to lose weight. What should my daily calorie intake and macronutrient distribution loo",
+    "gold": {
+     "activity_level": "4",
+     "age": "40",
+     "goal": "lose",
+     "height_cm": "175",
+     "sex": "male",
+     "weight_kg": "75"
+    }
+   },
+   {
+    "kind": "natural_transform",
+    "target": null,
+    "parent": null,
+    "query": "Can you get the first 30 products from the 'Home Appliances' category?",
+    "gold": {
+     "category": "Home Appliances",
+     "limit": "30",
+     "skip": "0"
+    }
+   },
+   {
+    "kind": "natural_transform",
+    "target": null,
+    "parent": null,
+    "query": "Get short information for the staff members with IDs 1122, 3344, and 5566 in the 'com' domain.",
+    "gold": {
+     "domain": "com",
+     "ids": "1122,3344,5566"
+    }
+   }
+  ],
+  "natural_inclusion": [
+   {
+    "kind": "natural_inclusion",
+    "target": null,
+    "parent": null,
+    "query": "I want to see all the country names from the radio API, but only the first 200 and from the second page, please.",
+    "gold": {
+     "limit": "200",
+     "page": "2"
+    }
+   },
+   {
+    "kind": "natural_inclusion",
+    "target": null,
+    "parent": null,
+    "query": "Retrieve the list of hosts that ran an EcoIndex analysis using version v0, without any specific filter, and show the first 100 entries.",
+    "gold": {
+     "size": "100",
+     "version": "v0"
+    }
+   },
+   {
+    "kind": "natural_inclusion",
+    "target": null,
+    "parent": null,
+    "query": "Fetch the exchanges for Dogecoin with a volume offset of 20 and limit of 30.",
+    "gold": {
+     "limit": "30",
+     "offset": "20",
+     "uuid": "D6yCJVkR6vCXv"
+    }
+   },
+   {
+    "kind": "natural_inclusion",
+    "target": null,
+    "parent": null,
+    "query": "What are the latest standings in Serie A?",
+    "gold": {}
+   }
+  ]
+ }
+}

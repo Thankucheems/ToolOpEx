@@ -1,0 +1,186 @@
+{
+ "plain_lora": {
+  "runs": 2,
+  "questions": 7844,
+  "wrong_questions": 1407,
+  "wrong_fields": 2319,
+  "by_action": [
+   {
+    "action": "verbatim_copy",
+    "fields": 5196,
+    "wrong": 209,
+    "error_rate": 4.02,
+    "error_mass": 9.01
+   },
+   {
+    "action": "numeric_copy",
+    "fields": 4438,
+    "wrong": 113,
+    "error_rate": 2.55,
+    "error_mass": 4.87
+   },
+   {
+    "action": "string_absent",
+    "fields": 1594,
+    "wrong": 681,
+    "error_rate": 42.72,
+    "error_mass": 29.37
+   },
+   {
+    "action": "type_other",
+    "fields": 1506,
+    "wrong": 100,
+    "error_rate": 6.64,
+    "error_mass": 4.31
+   },
+   {
+    "action": "numeric_other",
+    "fields": 834,
+    "wrong": 310,
+    "error_rate": 37.17,
+    "error_mass": 13.37
+   },
+   {
+    "action": "bool_choice",
+    "fields": 748,
+    "wrong": 332,
+    "error_rate": 44.39,
+    "error_mass": 14.32
+   },
+   {
+    "action": "partial_copy",
+    "fields": 506,
+    "wrong": 39,
+    "error_rate": 7.71,
+    "error_mass": 1.68
+   },
+   {
+    "action": "extra_field",
+    "fields": 420,
+    "wrong": 420,
+    "error_rate": 100.0,
+    "error_mass": 18.11
+   },
+   {
+    "action": "unit_convert",
+    "fields": 342,
+    "wrong": 25,
+    "error_rate": 7.31,
+    "error_mass": 1.08
+   },
+   {
+    "action": "computed_pair",
+    "fields": 146,
+    "wrong": 42,
+    "error_rate": 28.77,
+    "error_mass": 1.81
+   },
+   {
+    "action": "case_variant_copy",
+    "fields": 144,
+    "wrong": 33,
+    "error_rate": 22.92,
+    "error_mass": 1.42
+   },
+   {
+    "action": "omit_null",
+    "fields": 16,
+    "wrong": 15,
+    "error_rate": 93.75,
+    "error_mass": 0.65
+   }
+  ]
+ },
+ "op12": {
+  "runs": 4,
+  "questions": 15688,
+  "wrong_questions": 2490,
+  "wrong_fields": 4002,
+  "by_action": [
+   {
+    "action": "verbatim_copy",
+    "fields": 10392,
+    "wrong": 382,
+    "error_rate": 3.68,
+    "error_mass": 9.55
+   },
+   {
+    "action": "numeric_copy",
+    "fields": 8876,
+    "wrong": 182,
+    "error_rate": 2.05,
+    "error_mass": 4.55
+   },
+   {
+    "action": "string_absent",
+    "fields": 3188,
+    "wrong": 1302,
+    "error_rate": 40.84,
+    "error_mass": 32.53
+   },
+   {
+    "action": "type_other",
+    "fields": 3012,
+    "wrong": 168,
+    "error_rate": 5.58,
+    "error_mass": 4.2
+   },
+   {
+    "action": "numeric_other",
+    "fields": 1668,
+    "wrong": 563,
+    "error_rate": 33.75,
+    "error_mass": 14.07
+   },
+   {
+    "action": "bool_choice",
+    "fields": 1496,
+    "wrong": 424,
+    "error_rate": 28.34,
+    "error_mass": 10.59
+   },
+   {
+    "action": "partial_copy",
+    "fields": 1012,
+    "wrong": 97,
+    "error_rate": 9.58,
+    "error_mass": 2.42
+   },
+   {
+    "action": "unit_convert",
+    "fields": 684,
+    "wrong": 63,
+    "error_rate": 9.21,
+    "error_mass": 1.57
+   },
+   {
+    "action": "extra_field",
+    "fields": 676,
+    "wrong": 676,
+    "error_rate": 100.0,
+    "error_mass": 16.89
+   },
+   {
+    "action": "computed_pair",
+    "fields": 292,
+    "wrong": 72,
+    "error_rate": 24.66,
+    "error_mass": 1.8
+   },
+   {
+    "action": "case_variant_copy",
+    "fields": 288,
+    "wrong": 45,
+    "error_rate": 15.62,
+    "error_mass": 1.12
+   },
+   {
+    "action": "omit_null",
+    "fields": 32,
+    "wrong": 28,
+    "error_rate": 87.5,
+    "error_mass": 0.7
+   }
+  ]
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "plain_lora": [
+  {
+   "cls": "base_copy",
+   "fields": 10284,
+   "wrong": 394,
+   "err": 3.83,
+   "mass": 16.99
+  },
+  {
+   "cls": "infer_symbol",
+   "fields": 1594,
+   "wrong": 681,
+   "err": 42.72,
+   "mass": 29.37
+  },
+  {
+   "cls": "nested_structure",
+   "fields": 1506,
+   "wrong": 100,
+   "err": 6.64,
+   "mass": 4.31
+  },
+  {
+   "cls": "default_omit",
+   "fields": 1292,
+   "wrong": 817,
+   "err": 63.24,
+   "mass": 35.23
+  },
+  {
+   "cls": "infer_number",
+   "fields": 718,
+   "wrong": 260,
+   "err": 36.21,
+   "mass": 11.21
+  },
+  {
+   "cls": "transform",
+   "fields": 496,
+   "wrong": 67,
+   "err": 13.51,
+   "mass": 2.89
+  }
+ ],
+ "op12": [
+  {
+   "cls": "base_copy",
+   "fields": 20568,
+   "wrong": 706,
+   "err": 3.43,
+   "mass": 17.64
+  },
+  {
+   "cls": "infer_symbol",
+   "fields": 3188,
+   "wrong": 1302,
+   "err": 40.84,
+   "mass": 32.53
+  },
+  {
+   "cls": "nested_structure",
+   "fields": 3012,
+   "wrong": 168,
+   "err": 5.58,
+   "mass": 4.2
+  },
+  {
+   "cls": "default_omit",
+   "fields": 2420,
+   "wrong": 1218,
+   "err": 50.33,
+   "mass": 30.43
+  },
+  {
+   "cls": "infer_number",
+   "fields": 1436,
+   "wrong": 473,
+   "err": 32.94,
+   "mass": 11.82
+  },
+  {
+   "cls": "transform",
+   "fields": 992,
+   "wrong": 135,
+   "err": 13.61,
+   "mass": 3.37
+  }
+ ]
+}
