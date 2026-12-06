@@ -1,0 +1,194 @@
+"""P1 Oracle 因子实验（Phase 3 诊断，2026-12-06）。
+
+对 stage-B 8 个 checkpoint（4 种子 × 2 臂，FINAL）执行：
+1) ROUTING：推理态路由混淆矩阵（无生成，纯 Composer 前向）——检验金标/预测路由失配假说
+   输出 ROUTING_DEV.jsonl（逐字段）+ ROUTING.json（汇总：Macro-F1、混淆矩阵、
+   P(pred∈infer | gold=inclusion_negative)、按置信度分组）
+2) CELL B：金标硬路由生成（两臂同干预）——四格中的 B 格（A 格=已有 FINAL_DEV.jsonl）
+   输出 B_DEV.jsonl（含 result.semantic / semantic_raw）
+C'/D' 格（Oracle 字段过滤）在本地对 FINAL_DEV/B_DEV 后置计算，无需 GPU。
+
+用法：python oracle_eval.py S20270211_experts [--routing-only]
+"""
+import collections
+import json
+import sys
+import time
+
+import torch
+
+sys.path.insert(0, "/user_home/<SERVER_USER>/Project/PaperMaker")
+from TokMem_OP8_composable_20261110.operation_pyramid import runtime, scoring
+from TokMem_OP8_composable_20261110.operation_pyramid import items as ITEMS
+from TokMem_OP8_composable_20261110.op_direct.common import MODEL
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from torch.nn import functional as F
+
+RUN = "/user_home/<SERVER_USER>/Project/PaperMaker/TokMem_OP8_composable_20261110/runs/OP13_PYRAMID_V1"
+DATA = "/user_home/<SERVER_USER>/Project/PaperMaker/TokMem_OP8_composable_20261110/runs/CYCLE3_DATA_V1"
+CLASSES = runtime.CLASSES
+INFER_IDX = {CLASSES.index(c) for c in ("infer_symbol", "infer_number")}
+MAX_TOKENS = 512
+
+
+def gold_classes(item):
+    """Mirror runtime.build_inputs gold-class construction (default_omit→inclusion_negative,
+    unlabeled absent fields → base_copy)."""
+    def _ra(name):
+        return "inclusion_negative" if name == "default_omit" else name
+    return [CLASSES.index(_ra((item["labels"].get(f) or {"action": "base_copy"})["action"]))
+            for f in item["schema_fields"]]
+
+
+def router_targets(item):
+    """Mirror objective.schema_field_labels (router CE convention: absent→inclusion_negative)."""
+    filled = set(item["fields"])
+    out = []
+    for f in item["schema_fields"]:
+        if f in filled:
+            action = item["labels"][f]["action"]
+            action = "inclusion_negative" if action == "default_omit" else action
+            out.append(CLASSES.index(action))
+        else:
+            out.append(CLASSES.index("inclusion_negative"))
+    return out
+
+
+@torch.inference_mode()
+def routing_pass(model, tok, items, path):
+    """Router predictions vs gold classes over all DEV schema fields."""
+    per_item = []
+    conf = collections.Counter()
+    with open(path, "w", encoding="utf-8") as out:
+        for it in items:
+            spec, request = runtime.embeddings_for(model, it)
+            spec32 = spec.float()
+            states = model.pyramid.field_states(spec32)
+            read, _ = model.pyramid.evidence(states, request.float())
+            _, router_logits = model.pyramid.composer_states(states + read, spec32, None,
+                                                             hard_routing=False)
+            probs = router_logits.softmax(-1)
+            preds = probs.argmax(-1).tolist()
+            confs = probs.max(-1).values.tolist()
+            golds = router_targets(it)
+            for f, p, g, c in zip(it["schema_fields"], preds, golds, confs):
+                conf[(g, p)] += 1
+                per_item.append(dict(query_id=it["query_id"], field=f, gold=g, pred=p,
+                                     conf=round(c, 4)))
+            out.write(json.dumps(dict(query_id=it["query_id"],
+                                      preds=preds, golds=golds,
+                                      confs=[round(c, 4) for c in confs])) + "\n")
+    per_class = {}
+    for gi, gname in enumerate(CLASSES):
+        tp = conf[(gi, gi)]
+        fp = sum(conf[(oi, gi)] for oi in range(len(CLASSES)) if oi != gi)
+        fn = sum(conf[(gi, oi)] for oi in range(len(CLASSES)) if oi != gi)
+        prec = tp / (tp + fp) if tp + fp else None
+        rec = tp / (tp + fn) if tp + fn else None
+        per_class[gname] = dict(precision=round(prec, 4) if prec is not None else None,
+                                recall=round(rec, 4) if rec is not None else None,
+                                support=tp + fn)
+    f1s = [2 * v["precision"] * v["recall"] / (v["precision"] + v["recall"])
+           for v in per_class.values() if v["precision"] and v["recall"]]
+    incl_gi = CLASSES.index("inclusion_negative")
+    incl_total = sum(conf[(incl_gi, p)] for p in range(len(CLASSES)))
+    incl_to_infer = sum(conf[(incl_gi, p)] for p in INFER_IDX)
+    matrix = {CLASSES[g]: {CLASSES[p]: conf[(g, p)] for p in range(len(CLASSES))}
+              for g in range(len(CLASSES))}
+    summary = dict(n_fields=len(per_item),
+                   accuracy=round(sum(conf[(g, g)] for g in range(len(CLASSES))) / len(per_item), 4),
+                   macro_f1=round(sum(f1s) / len(f1s), 4) if f1s else None,
+                   per_class=per_class, confusion=matrix,
+                   p_incl_to_infer=round(incl_to_infer / incl_total, 4) if incl_total else None)
+    return summary, per_item
+
+
+@torch.inference_mode()
+def generate_gold_route(model, tok, item, max_tokens, stops):
+    """runtime.generate with GOLD hard routing (cell B). Single stream, no mask."""
+    emb = model.get_input_embeddings()
+    device = emb.weight.device
+    spec_embeddings, request_embeddings = runtime.embeddings_for(model, item)
+    spec32 = spec_embeddings.float()
+    states = model.pyramid.field_states(spec32)
+    read, _ = model.pyramid.evidence(states, request_embeddings.float())
+    composer_states, _ = model.pyramid.composer_states(
+        states + read, spec32, gold_classes(item), hard_routing=True)
+    keys = model.pyramid.copy_key(request_embeddings.float())
+    request_ids = torch.tensor(item["request_ids"], device=device)
+    inputs = emb(torch.tensor(item["prompt_ids"], device=device))[None]
+    width = inputs.shape[1]
+    mask = torch.ones((1, width), device=device, dtype=torch.long)
+    past = None
+    generated = []
+    for _ in range(max_tokens):
+        result = model.model(inputs_embeds=inputs, attention_mask=mask,
+                             past_key_values=past, use_cache=True, return_dict=True)
+        hidden_t = result.last_hidden_state[:, -1]
+        token_logits = model.lm_head(hidden_t).float()
+        gate = torch.sigmoid(model.pyramid.copy_gate(hidden_t.float())).squeeze()
+        token = int(token_logits.argmax(-1))
+        if float(model.pyramid.copy_mix) != 0.0:
+            scores = keys @ model.pyramid.copy_query(hidden_t[0].float())
+            probs = token_logits.softmax(-1)[0]
+            copy_vocab = torch.zeros_like(probs)
+            copy_vocab.index_add_(0, request_ids, scores.softmax(-1))
+            weight = gate * model.pyramid.copy_mix
+            token = int(((1 - weight) * probs + weight * copy_vocab).argmax(-1))
+        generated.append(token)
+        if token in stops:
+            break
+        past = result.past_key_values
+        inputs = emb(torch.tensor([[token]], device=device))
+        mask = F.pad(mask, (0, 1), value=1)
+    ended = generated[-1] in stops
+    text = tok.decode(generated[:-1] if ended else generated, skip_special_tokens=False)
+    return dict(text=text, terminated=ended)
+
+
+def cell_b(model, tok, items, path, deadline):
+    totals = collections.Counter()
+    with open(path, "w", encoding="utf-8") as out:
+        for it in items:
+            if time.monotonic() > deadline:
+                raise TimeoutError("cellB_deadline")
+            stream = generate_gold_route(model, tok, it, MAX_TOKENS, stops=[tok.eos_token_id])
+            result = scoring.evaluate(stream["text"], json.loads(it["answer"]), it["schema_params"])
+            totals.update(n=1, valid=result["valid"], semantic=result["semantic"],
+                          strict=result["strict"], semantic_raw=result["semantic_raw"])
+            out.write(json.dumps(dict(query_id=it["query_id"], family_id=it["family_id"],
+                                      stream=dict(text=stream["text"][:400], terminated=stream["terminated"]),
+                                      result=result), ensure_ascii=False, default=str) + "\n")
+    return dict(totals)
+
+
+def main():
+    run_name = sys.argv[1]
+    routing_only = "--routing-only" in sys.argv
+    out_dir = f"{RUN}/{run_name}"
+    arm = run_name.rsplit("_", 1)[1]
+    tok = AutoTokenizer.from_pretrained(MODEL)
+    model = AutoModelForCausalLM.from_pretrained(MODEL, torch_dtype=torch.bfloat16).cuda()
+    model.eval()
+    runtime.load(model, tok)
+    object.__setattr__(model, "_arm", arm)
+    ckpt = torch.load(f"{out_dir}/checkpoint_final.pt", map_location="cpu", weights_only=True)
+    model.pyramid.load_state_dict(ckpt["pyramid"])
+    for li, layer in enumerate(model.model.layers):
+        for name in ("q_proj", "v_proj"):
+            proj = getattr(layer.self_attn, name)
+            proj.a.data = ckpt["lora"][f"{li}.{name}.a"].to(proj.a.device, proj.a.dtype)
+            proj.b.data = ckpt["lora"][f"{li}.{name}.b"].to(proj.b.device, proj.b.dtype)
+    dev_rows = [json.loads(l) for l in open(f"{DATA}/DEV.jsonl", encoding="utf-8")]
+    items = [ITEMS.tokenize_item(ITEMS.build_item(r, tok), tok) for r in dev_rows]
+    summary, _ = routing_pass(model, tok, items, f"{out_dir}/ROUTING_DEV.jsonl")
+    json.dump(summary, open(f"{out_dir}/ROUTING.json", "w"), indent=1)
+    print("ROUTING", json.dumps({k: summary[k] for k in ("accuracy", "macro_f1", "p_incl_to_infer")}))
+    if not routing_only:
+        scores = cell_b(model, tok, items, f"{out_dir}/B_DEV.jsonl",
+                        deadline=time.monotonic() + 3600 * 6)
+        print("CELL_B", json.dumps(scores))
+
+
+if __name__ == "__main__":
+    main()
