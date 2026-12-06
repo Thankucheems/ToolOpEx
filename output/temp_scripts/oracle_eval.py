@@ -104,19 +104,30 @@ def routing_pass(model, tok, items, path):
 
 
 @torch.inference_mode()
-def generate_gold_route(model, tok, item, max_tokens, stops):
-    """runtime.generate with GOLD hard routing (cell B). Single stream, no mask."""
+def generate_prefix(model, tok, item, max_tokens, stops, gold_routing):
+    """runtime.generate + 修复：composer 态作为虚拟前缀注入（与训练 build_inputs 一致）。
+
+    gold_routing=True  -> 金标类别硬路由（F 格，真 Oracle Route）
+    gold_routing=False -> 预测路由（experts 臂 argmax 硬路由 / shared 臂软门控，E 格）
+    """
     emb = model.get_input_embeddings()
     device = emb.weight.device
     spec_embeddings, request_embeddings = runtime.embeddings_for(model, item)
     spec32 = spec_embeddings.float()
     states = model.pyramid.field_states(spec32)
     read, _ = model.pyramid.evidence(states, request_embeddings.float())
-    composer_states, _ = model.pyramid.composer_states(
-        states + read, spec32, gold_classes(item), hard_routing=True)
+    if gold_routing:
+        composer_states, _ = model.pyramid.composer_states(
+            states + read, spec32, gold_classes(item), hard_routing=True)
+    else:
+        composer_states, _ = model.pyramid.composer_states(
+            states + read, spec32, None,
+            hard_routing=getattr(model, '_arm', '') == 'experts')
+    field_prefix = composer_states.to(emb.weight.dtype)
     keys = model.pyramid.copy_key(request_embeddings.float())
     request_ids = torch.tensor(item["request_ids"], device=device)
-    inputs = emb(torch.tensor(item["prompt_ids"], device=device))[None]
+    prompt_emb = emb(torch.tensor(item["prompt_ids"], device=device))[None]
+    inputs = torch.cat([field_prefix[None], prompt_emb], 1)  # 训练同序：前缀在提示前
     width = inputs.shape[1]
     mask = torch.ones((1, width), device=device, dtype=torch.long)
     past = None
@@ -146,13 +157,14 @@ def generate_gold_route(model, tok, item, max_tokens, stops):
     return dict(text=text, terminated=ended)
 
 
-def cell_b(model, tok, items, path, deadline):
+def cell_b(model, tok, items, path, deadline, gold_routing):
     totals = collections.Counter()
     with open(path, "w", encoding="utf-8") as out:
         for it in items:
             if time.monotonic() > deadline:
-                raise TimeoutError("cellB_deadline")
-            stream = generate_gold_route(model, tok, it, MAX_TOKENS, stops=[tok.eos_token_id])
+                raise TimeoutError("cell_deadline")
+            stream = generate_prefix(model, tok, it, MAX_TOKENS, stops=[tok.eos_token_id],
+                                     gold_routing=gold_routing)
             result = scoring.evaluate(stream["text"], json.loads(it["answer"]), it["schema_params"])
             totals.update(n=1, valid=result["valid"], semantic=result["semantic"],
                           strict=result["strict"], semantic_raw=result["semantic_raw"])
@@ -162,13 +174,23 @@ def cell_b(model, tok, items, path, deadline):
     return dict(totals)
 
 
+def _cell_from_argv(argv):
+    if "--cell" in argv and argv.index("--cell") + 1 < len(argv):
+        return argv[argv.index("--cell") + 1]
+    for t in argv:
+        if t.startswith("--cell="):
+            return t.split("=", 1)[1]
+    return "B"
+
+
 def main():
     run_name = sys.argv[1]
-    routing_only = "--routing-only" in sys.argv
+    cell = _cell_from_argv(sys.argv)
+    assert cell in ("B", "E", "F"), f"bad cell {cell}"
     out_dir = f"{RUN}/{run_name}"
     arm = run_name.rsplit("_", 1)[1]
     tok = AutoTokenizer.from_pretrained(MODEL)
-    model = AutoModelForCausalLM.from_pretrained(MODEL, torch_dtype=torch.bfloat16).cuda()
+    model = AutoModelForCausalLM.from_pretrained(MODEL, dtype=torch.bfloat16).cuda()
     model.eval()
     runtime.load(model, tok)
     object.__setattr__(model, "_arm", arm)
@@ -181,13 +203,14 @@ def main():
             proj.b.data = ckpt["lora"][f"{li}.{name}.b"].to(proj.b.device, proj.b.dtype)
     dev_rows = [json.loads(l) for l in open(f"{DATA}/DEV.jsonl", encoding="utf-8")]
     items = [ITEMS.tokenize_item(ITEMS.build_item(r, tok), tok) for r in dev_rows]
-    summary, _ = routing_pass(model, tok, items, f"{out_dir}/ROUTING_DEV.jsonl")
-    json.dump(summary, open(f"{out_dir}/ROUTING.json", "w"), indent=1)
-    print("ROUTING", json.dumps({k: summary[k] for k in ("accuracy", "macro_f1", "p_incl_to_infer")}))
-    if not routing_only:
-        scores = cell_b(model, tok, items, f"{out_dir}/B_DEV.jsonl",
-                        deadline=time.monotonic() + 3600 * 6)
-        print("CELL_B", json.dumps(scores))
+    if cell == "B":
+        summary, _ = routing_pass(model, tok, items, f"{out_dir}/ROUTING_DEV.jsonl")
+        json.dump(summary, open(f"{out_dir}/ROUTING.json", "w"), indent=1)
+        print("ROUTING", json.dumps({k: summary[k] for k in ("accuracy", "macro_f1", "p_incl_to_infer")}))
+    scores = cell_b(model, tok, items, f"{out_dir}/{cell}_DEV.jsonl",
+                    deadline=time.monotonic() + 3600 * 6,
+                    gold_routing=(cell == "F"))
+    print(f"CELL_{cell}", json.dumps(scores))
 
 
 if __name__ == "__main__":
