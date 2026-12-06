@@ -1,0 +1,98 @@
+{
+ "S20270211_shared": {
+  "all_auroc": 0.8917,
+  "all_brier": 0.1199,
+  "gen_auroc": 0.8378,
+  "gen_brier": 0.0457,
+  "gen_fields": 8161,
+  "gold_fields": 7882,
+  "extra_fields": 279,
+  "thr07_gold_blocked": 8.16,
+  "thr07_extra_pass": 68.46,
+  "gen_value_acc": 94.27
+ },
+ "S20270211_experts": {
+  "all_auroc": 0.891,
+  "all_brier": 0.1189,
+  "gen_auroc": 0.8507,
+  "gen_brier": 0.0501,
+  "gen_fields": 8182,
+  "gold_fields": 7846,
+  "extra_fields": 336,
+  "thr07_gold_blocked": 8.64,
+  "thr07_extra_pass": 63.39,
+  "gen_value_acc": 94.06
+ },
+ "S20270225_shared": {
+  "all_auroc": 0.8919,
+  "all_brier": 0.1184,
+  "gen_auroc": 0.8419,
+  "gen_brier": 0.0437,
+  "gen_fields": 8097,
+  "gold_fields": 7855,
+  "extra_fields": 242,
+  "thr07_gold_blocked": 8.64,
+  "thr07_extra_pass": 62.4,
+  "gen_value_acc": 94.19
+ },
+ "S20270225_experts": {
+  "all_auroc": 0.8914,
+  "all_brier": 0.1183,
+  "gen_auroc": 0.861,
+  "gen_brier": 0.0551,
+  "gen_fields": 8325,
+  "gold_fields": 7881,
+  "extra_fields": 444,
+  "thr07_gold_blocked": 8.76,
+  "thr07_extra_pass": 57.43,
+  "gen_value_acc": 94.24
+ },
+ "S20270301_shared": {
+  "all_auroc": 0.8914,
+  "all_brier": 0.1211,
+  "gen_auroc": 0.8319,
+  "gen_brier": 0.0445,
+  "gen_fields": 8139,
+  "gold_fields": 7874,
+  "extra_fields": 265,
+  "thr07_gold_blocked": 7.87,
+  "thr07_extra_pass": 67.92,
+  "gen_value_acc": 93.99
+ },
+ "S20270301_experts": {
+  "all_auroc": 0.8911,
+  "all_brier": 0.1208,
+  "gen_auroc": 0.8493,
+  "gen_brier": 0.0578,
+  "gen_fields": 8358,
+  "gold_fields": 7870,
+  "extra_fields": 488,
+  "thr07_gold_blocked": 7.88,
+  "thr07_extra_pass": 61.68,
+  "gen_value_acc": 94.08
+ },
+ "S20270315_shared": {
+  "all_auroc": 0.8913,
+  "all_brier": 0.1211,
+  "gen_auroc": 0.8329,
+  "gen_brier": 0.0422,
+  "gen_fields": 8113,
+  "gold_fields": 7878,
+  "extra_fields": 235,
+  "thr07_gold_blocked": 7.77,
+  "thr07_extra_pass": 70.64,
+  "gen_value_acc": 93.91
+ },
+ "S20270315_experts": {
+  "all_auroc": 0.8907,
+  "all_brier": 0.1208,
+  "gen_auroc": 0.852,
+  "gen_brier": 0.0627,
+  "gen_fields": 8468,
+  "gold_fields": 7915,
+  "extra_fields": 553,
+  "thr07_gold_blocked": 8.24,
+  "thr07_extra_pass": 63.29,
+  "gen_value_acc": 93.25
+ }
+}
