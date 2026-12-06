@@ -1,0 +1,1 @@
+{"parameters":{"lora":2293760,"pyramid":66478090},"selected":3659,"steps":4879,"validation":[{"class_macro":0.7743004878957054,"n":335,"semantic":286,"step":1219},{"class_macro":0.692119566344895,"n":335,"semantic":279,"step":2439},{"class_macro":0.777505982647987,"n":335,"semantic":287,"step":3659},{"class_macro":0.7491741767440702,"n":335,"semantic":285,"step":4879}]}

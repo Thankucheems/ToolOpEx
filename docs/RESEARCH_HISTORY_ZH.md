@@ -240,3 +240,16 @@ C:/Users/<USER>\.codex\worktrees\cd-scope-carrier\TokMem-experiment
   ├── side_research/cd_scope_carrier/     # 方法代码与运行工件
   └── handoff/ACTIVE_RESEARCH_HANDOFF.md  # 交接页
 ```
+
+## 十三、多种子判定：round-7 架构被否定（2026-12-06）
+
+4 种子 × 2 臂多种子实验（12-05 14:25 启动，12-06 05:31 完成；A1×3+A2×1 设计，20270301/20270315 底座为 20270211 逐字节副本，固定阶段 A 只测阶段 B 方差）：
+
+- **shared 双口径 4/4 全胜**：FINAL 均值 86.81% vs 84.80%，平均差 −83.5 题（−47/−83/−77/−127）
+- **experts 方差 ~4×**（极差 108 vs 28 题），且同底座 3 种子仍散布 2.6pp → 组合器初始化敏感
+- **失败模式定位**：default_omit +7~11pp（编造字段）、CHA_INCLUSION 面板 −8~10pp（存在性判定）；infer_symbol/number 两臂接近甚至 experts 偶优——**专家化损害的是存在性判断而非值推断**
+- 结果详情：`data/OP13_MULTI_SEED/RESULTS_ZH.md`（判定脚本 `output/temp_scripts/multiseed_full_judgment.py`）
+
+第八节的"S1 首胜"至此彻底关闭：round-7 形态（值专家+独立存在通路）不成立。下一步选项（存在性归零消融 / 编造定向惩罚 / 负面结果机制化 / 补训独立底座）见 RESULTS_ZH.md 第四节，**等外部 AI 对 PHASE2 五问的反馈后一并决策**。
+
+同日：项目接入 GitHub（公开仓库 Thankucheems/ToolOpEx，本地→云端自动脱敏：服务器信息与数据集内嵌 PAT 字符串替换为占位符，过滤器 `tools/sanitize-filter.sh`）。

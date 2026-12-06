@@ -325,3 +325,19 @@ Pilot 双臂通过（零增量等值、接地决策冒烟 4 字段、pilot 实�
 **验收**：pilot=零增量逐位等值+四专家各自冒烟（前向+反传有限）+路由监督反传+复制激活监督达成率>0；正式门=预注册四门（无干扰/增益/泛化/机制，数值待阶段 A 底座成绩出来后冻结）。面板=周期三五挑战面板+DEV-NAT+TEST 一次性。
 
 **损失与训练方式冻结（2026-11-20 自查后定稿）**：三区结构一一映射架构——`L = L_ans + w_base·[0.5·L_bind+0.5·L_copy] + w_route·[1.0·L_router] + w_exp·[1.0·L_incl + 1.0·L_infer + 0.5·L_nested + 0.5·L_transform]`；`w_base=w_route=0.20/0.15/0.10`，`w_exp=1.00/0.50/0.25`。专家席位权重继承错误质量排序（判定≈推断≫嵌套≈变换），与材料配额 25/25/12/12 同序；四席位独立取值、共现不变（无跨专家均值）。复制对齐与绑定监督为 token 级类别无关规则，覆盖复合字段（嵌套+复制已验证；变换来源 span 为 v1.2 项）。登记的 v2 项：路由 inclusion_negative 与判定头的分解、变换算子头、嵌套槽位对齐头、推理侧硬路由对比。训练方式：合并自然+构造条目单一洗牌流（种子固定），batch 8，lr 3e-5 余弦（沿用旧惯例），等价 2 epoch；四等分检查点，VAL 切片（TRAIN 家族内 2% 抽样、不参与训练）中期验证，选点规则=VAL 语义口径正确数 → 类宏平均 → 较早步数；正式评测=语义口径主判+严格附注，程序层 P1 前置。
+
+### 12.10 OP13 多种子判定（2026-12-06）
+
+**运行**：stageB 多种子批次 4 种子 × 2 臂 = 8 任务（GPU 0/1 串行，12-05 14:25 → 12-06 05:31，队列 PID 2354085）。种子设计：20270301/20270315 的阶段 A 底座为 20270211 底座的逐字节副本（有意为之——固定底座、只测阶段 B 随机性；等效 A1×3 + A2×1）。上轮（round-7）产物打包回收于服务器 `runs/OP13_PYRAMID_V1_STAGEB.tar.gz`。
+
+**判定（SELECTED/FINAL 双口径，语义主判）**：shared 4/4 全胜。FINAL：87.20/86.98/86.55/86.52 vs 86.06/84.98/84.69/83.45，平均 Δ(专−共) = −83.5 题；SELECTED 平均 −98。配对 t(df=3)≈−5.2（p≈0.014，方向一致性为主要证据）。
+
+**发现**：(1) experts 跨种子极差 108 题 vs shared 28 题，同底座 3 种子仍散布 2.6pp → 值专家组合器对初始化/数据顺序敏感；(2) 差距集中于 default_omit（+7~11pp）与 CHA_INCLUSION 面板（−8~10pp）——存在性判定受损；(3) infer_symbol/number 两臂接近（S4 experts 反超）——值推断不落后；(4) 机制指标两臂内相同（router_acc 波动为批级抽样噪声）。
+
+**结论**：round-7 形态（值专家+独立存在通路）否定。选点噪声事件（第八节修正）就此关闭——两臂差距是结构性的，非 checkpoint 运气。
+
+**产物**：`data/OP13_MULTI_SEED/`（8 任务 EVALUATION/VALIDATION/TRAIN/EXIT/DONE + SELECTED/FINAL_DEV + UPDATES，46MB；RESULTS_ZH.md；FULL_JUDGMENT_V2.json）；判定脚本 `output/temp_scripts/multiseed_full_judgment.py`（本地化路径 + 4 种子版）。
+
+**待决策（阻塞：外部 AI 对 PHASE2 五问反馈）**：a) 存在性归零消融；b) 编造定向惩罚（L_incl 上调/over-completion 加权）；c) 负面结果机制化（为何专家化损害存在性）；d) 补训独立底座（~2 天 GPU）排除阶段 B 方差遮蔽。
+
+**工程注**：worker.py EVALUATION.json 存在 FINAL 覆盖 SELECTED 键的瑕疵（JSONL 逐题数据无损，已通过本地复算恢复 SELECTED 总分；修复优先级低，暂不动）。项目已接入 GitHub 公开仓库（Thankucheems/ToolOpEx），云端副本经 clean/smudge 过滤器自动脱敏（`tools/sanitize-filter.sh`：服务器信息 + ghp_ 类 token 模式）。

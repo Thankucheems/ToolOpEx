@@ -1,16 +1,35 @@
-# CD 操作专家研究接管入口
+# CD 操作专家研究接管入口（2026-12-06 更新）
 
-2026-11-20，OP13 实现完成、pilot 调试收尾后**暂停训练侧**：GPU 被并行线与共享用户占满，用户将在有卡空闲时通知继续。工作树 `C:/Users/<USER>/.codex/worktrees/cd-scope-carrier/TokMem-experiment`，分支 `codex/cd-scope-carrier`。协议 §12.7–12.9。
+**当前节点**：OP13 多种子判定完成——round-7 形态（值专家+独立存在通路）被否定（shared 4/4 全胜，平均 −83.5 题）。**阻塞等待：外部 AI 对 PHASE2 五问的调研反馈**，反馈到位后从四个选项中决策下一步。
 
-**并行线背景（用户确认有意双轨）**：codex 侧在 `codex_op13_unified_c1Uldlu0` 跑自建的 op13 实现（run_batch.py + anchor 臂），互不干扰、不可触碰其队列。
+## 状态速览
 
-**恢复入口（用户通知有卡后）**：
-1. `cd side_research && python -m cd_scope_carrier.operation_pyramid.local launch --stage pilot`（远端代码与 DESIGN/PLAN 已同步至最新修复，pilot 直接可跑）；
-2. pilot 双臂通过（零增量等值+三相位步进+生成）→ stageA（plain×2 种子，~4800 步/模型）→ stageB（shared+experts×2）；
-3. 预算：周期三 30 次未动用；首批 = pilot 0 + stageA 2 + stageB 4。
+- **研究主线**：小模型智能体未见工具调用泛化 × 操作专家假设。七轮对照 + PVE 干预 + 4 种子复检，全部完成；当前证据链收束于"专家化损害存在性判断而非值推断"。
+- **最新结果**：`data/OP13_MULTI_SEED/RESULTS_ZH.md`（判定明细 FULL_JUDGMENT_V2.json；8 任务原始产物 46MB 同目录）
+- **等待事项**：外部 AI 反馈（对应 `docs/PHASE2_RESEARCH_PROBLEM_ZH.md` 五问）
+- **服务器**：GPU 0/1 已空闲（多种子队列 12-06 05:31 结束，进程清零）；GPU 2/3 照例留给同门
 
-**OP13 已完成清单**：三区损失（映射表固化于 objective.py 文档串）、四独立专家席位（1.0/1.0/0.5/0.5）、token 级类别无关复制/绑定监督、答案侧字段注入（零标量下与纯 LoRA 逐位等值）、内联分类器 taxonomy.py（15,824 字段与原件零失配）、语义评分器+P1、worker/queue/local 三件套、远端部署与 PLAN 冻结。
-**pilot 调试修复记录**（全部入库）：taxonomy 内联解远端依赖、PLAN 元组序列化、部署自引用 sha（两次）、pilot 误触 stageB 门槛、composer dtype 纪律（fp32 内域/边界显式转换，三处）。
-**待办（不占卡可做，未获指示暂不动）**：变换来源 span v1.2、BFCL V2 外评适配准备、硬路由事后对比项。
+## 恢复工作入口
 
-历史速览：OP7 3320 最高 DEV（旧口径）；OP8–OP12 五轮机制链收束（§12.2–12.6）；周期三架构=程序层+学习层基座链+四专家（值推断/值判定/值嵌套/值变换）。
+1. **读本目录**：`docs/METHOD_DESIGN_ZH.md`（方法+材料+服务器）→ `docs/RESEARCH_HISTORY_ZH.md`（研究脉络，第十三节为最新）→ `docs/protocols/OPERATION_EXPERTS_PROTOCOL_ZH.md` §12.10（本轮记录）
+2. **代码**：`repo/operation_pyramid/`（9 文件，与服务器部署版逐字节一致，md5 已核）
+3. **提交新实验**：`python -m operation_pyramid.local launch --stage stageB`（队列串行，参考 §12.10 的运行形态）
+4. **结果回收**：scp 服务器 `runs/OP13_PYRAMID_V1/S*/` → 本地 `data/` → 判定脚本 `output/temp_scripts/multiseed_full_judgment.py`（改 ARMS 列表即可复用）
+
+## 待决策四选项（外部反馈后定，详见 RESULTS_ZH.md 第四节）
+
+a) 存在性归零消融（experts 只管值，包含判定交回共享通路）
+b) 编造定向惩罚（L_incl 上调 / over-completion 加权）
+c) 负面结果机制化（为何值专家化损害存在性；PVE 数据已有基础）
+d) 补训 4 个独立 stage A 底座再判定（~2 天 GPU）
+
+## 协作与同步
+
+- **GitHub**：公开仓库 `Thankucheems/ToolOpEx`（main 分支）。本地→云端经 git clean/smudge 过滤器**自动脱敏**（`tools/sanitize-filter.sh` + `.gitattributes`）：服务器 IP/端口/用户名、本机路径、数据集内嵌 ghp_ 类 token → 占位符；本地原件永不动。改过滤器规则后需 `git add --renormalize .` 再提交。
+- **推送注意**：需 `HTTPS_PROXY=http://127.0.0.2:7897`（环境只配了 HTTP_PROXY，https 会绕过代理直连失败）；gh 已设备授权登录。
+- **旧工作树**（迁移源，只读保留）：`C:/Users/<USER>\.codex\worktrees\cd-scope-carrier\TokMem-experiment`
+
+## 已知工程瑕疵（低优先级）
+
+- `worker.py:257` EVALUATION.json 的 FINAL 键覆盖 SELECTED 键（逐题 JSONL 无损，本地可复算，暂不修）
+- UPDATES 的 router_acc 为批级抽样估计（跨种子 0.25–1.00 波动，两臂内相同），勿当作稳定属性解读
