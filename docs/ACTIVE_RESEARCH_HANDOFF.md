@@ -1,13 +1,14 @@
-# CD 操作专家研究接管入口（2026-12-06 更新）
+# CD 操作专家研究接管入口（2026-12-06 更新·二）
 
-**当前节点**：OP13 多种子判定完成——round-7 形态（值专家+独立存在通路）被否定（shared 4/4 全胜，平均 −83.5 题）。**阻塞等待：外部 AI 对 PHASE2 五问的调研反馈**，反馈到位后从四个选项中决策下一步。
+**当前节点**：多种子判定完成（round-7 否定，shared 4/4 全胜）+ 外部二轮反馈已吸收（`docs/EXTERNAL_SURVEY2_FEEDBACK_ZH.md`，取舍见历史文档第十四节）。**已进入 Phase 3 因果诊断**：P0 本地代码审计（无卡）→ P1 Oracle 四格因子实验（有卡，免训练）。
 
 ## 状态速览
 
-- **研究主线**：小模型智能体未见工具调用泛化 × 操作专家假设。七轮对照 + PVE 干预 + 4 种子复检，全部完成；当前证据链收束于"专家化损害存在性判断而非值推断"。
-- **最新结果**：`data/OP13_MULTI_SEED/RESULTS_ZH.md`（判定明细 FULL_JUDGMENT_V2.json；8 任务原始产物 46MB 同目录）
-- **等待事项**：外部 AI 反馈（对应 `docs/PHASE2_RESEARCH_PROBLEM_ZH.md` 五问）
-- **服务器**：GPU 0/1 已空闲（多种子队列 12-06 05:31 结束，进程清零）；GPU 2/3 照例留给同门
+- **研究主线**：小模型智能体未见工具调用泛化 × 操作专家假设。证据链收束于"专家化损害存在性判断而非值推断"（default_omit +7~11pp、CHA_INCLUSION −8~10pp、infer_* 两臂接近）。
+- **第一优先级假说**（外部 AI + 本项目数据共同指向）：训练金标路由 vs 推理预测路由的接口分布偏移——应省略字段被误路由给推断专家 → 编造值。待测指标 P(r̂=infer | r=inclusion_negative)。
+- **下一步**：P0 审计五文件（runtime/objective/worker/taxonomy/scoring：存在性解耦、损失分母、随机数流、评分口径）→ P1 在现有 8 checkpoint 跑 Oracle 四格 + 专家交换/关闭 + 路由混淆矩阵 + 存在性 AUROC/Brier（在实际生成字段上）。
+- **解读规则（预注册）**：Oracle Route 大幅改善→修路由接口（Scheduled Hard Routing）；Double Oracle 仍不胜共享→专家划分不成立，转负面结果机制化论文线。
+- **服务器**：GPU 0/1 空闲；GPU 2/3 留同门。
 
 ## 恢复工作入口
 
@@ -16,12 +17,12 @@
 3. **提交新实验**：`python -m operation_pyramid.local launch --stage stageB`（队列串行，参考 §12.10 的运行形态）
 4. **结果回收**：scp 服务器 `runs/OP13_PYRAMID_V1/S*/` → 本地 `data/` → 判定脚本 `output/temp_scripts/multiseed_full_judgment.py`（改 ARMS 列表即可复用）
 
-## 待决策四选项（外部反馈后定，详见 RESULTS_ZH.md 第四节）
+## Phase 3 执行计划（已定，见历史文档第十四节）
 
-a) 存在性归零消融（experts 只管值，包含判定交回共享通路）
-b) 编造定向惩罚（L_incl 上调 / over-completion 加权）
-c) 负面结果机制化（为何值专家化损害存在性；PVE 数据已有基础）
-d) 补训 4 个独立 stage A 底座再判定（~2 天 GPU）
+- **P0（本地无卡）**：审计 runtime.py（存在性通路是否真解耦、专家 KV 跨字段可见性、copy pointer 与 mask 顺序）、objective.py（损失平均分母、稀有类空 batch、梯度实际范数）、worker.py（冻结规则、两臂随机数流是否匹配、梯度裁剪/优化器参数组）、taxonomy.py（存在性/值操作/结构维度混用、类别定义是否依赖训练时才可见的答案）、scoring.py（严格/语义/P1 三口径与训练目标一致性）
+- **P1（服务器有卡，免训练）**：现有 8 checkpoint 上：Oracle 四格（A 正常×预测路由 / B 正常×金标路由 / C 金标字段集×预测路由 / D 金标字段集×金标路由）+ Oracle 过滤 + 专家交换/关闭；报告路由 Macro-F1、混淆矩阵、P(r̂=infer|r=inclusion_negative)、存在性 AUROC/AUPRC/Brier（在**实际生成字段**上，非全部 schema 字段）
+- **P2+（视 P1 定）**：P4 反事实字段包含对 + 成对排序损失；P5 Scheduled Hard Routing / 低置信度共享回退；完整 grammar 解码（tokenizer-aware，mask 作用 LM+copy 混合分布）
+- **红线**：Oracle 结果只作诊断不入正式分数；4140 面板按开发集对待，最终结论需独立家族确认
 
 ## 协作与同步
 
