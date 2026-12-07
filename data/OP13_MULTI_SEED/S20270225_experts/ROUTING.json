@@ -1,0 +1,88 @@
+{
+ "n_fields": 10203,
+ "accuracy": 0.6452,
+ "macro_f1": 0.5748,
+ "per_class": {
+  "base_copy": {
+   "precision": 0.6079,
+   "recall": 0.9995,
+   "support": 5589
+  },
+  "infer_symbol": {
+   "precision": null,
+   "recall": 0.0,
+   "support": 607
+  },
+  "infer_number": {
+   "precision": null,
+   "recall": 0.0,
+   "support": 276
+  },
+  "inclusion_negative": {
+   "precision": 0.9366,
+   "recall": 0.0584,
+   "support": 2279
+  },
+  "nested_structure": {
+   "precision": 0.9908,
+   "recall": 0.7572,
+   "support": 1141
+  },
+  "transform": {
+   "precision": null,
+   "recall": 0.0,
+   "support": 311
+  }
+ },
+ "confusion": {
+  "base_copy": {
+   "base_copy": 5586,
+   "infer_symbol": 0,
+   "infer_number": 0,
+   "inclusion_negative": 3,
+   "nested_structure": 0,
+   "transform": 0
+  },
+  "infer_symbol": {
+   "base_copy": 602,
+   "infer_symbol": 0,
+   "infer_number": 0,
+   "inclusion_negative": 4,
+   "nested_structure": 1,
+   "transform": 0
+  },
+  "infer_number": {
+   "base_copy": 276,
+   "infer_symbol": 0,
+   "infer_number": 0,
+   "inclusion_negative": 0,
+   "nested_structure": 0,
+   "transform": 0
+  },
+  "inclusion_negative": {
+   "base_copy": 2139,
+   "infer_symbol": 0,
+   "infer_number": 0,
+   "inclusion_negative": 133,
+   "nested_structure": 7,
+   "transform": 0
+  },
+  "nested_structure": {
+   "base_copy": 277,
+   "infer_symbol": 0,
+   "infer_number": 0,
+   "inclusion_negative": 0,
+   "nested_structure": 864,
+   "transform": 0
+  },
+  "transform": {
+   "base_copy": 309,
+   "infer_symbol": 0,
+   "infer_number": 0,
+   "inclusion_negative": 2,
+   "nested_structure": 0,
+   "transform": 0
+  }
+ },
+ "p_incl_to_infer": 0.0
+}
