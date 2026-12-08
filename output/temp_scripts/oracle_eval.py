@@ -89,7 +89,9 @@ def routing_pass(model, tok, items, path):
                                 recall=round(rec, 4) if rec is not None else None,
                                 support=tp + fn)
     f1s = [2 * v["precision"] * v["recall"] / (v["precision"] + v["recall"])
-           for v in per_class.values() if v["precision"] and v["recall"]]
+           if v["precision"] and v["recall"] else 0.0
+           for v in per_class.values()]
+    nz = [f for f in f1s if f > 0]
     incl_gi = CLASSES.index("inclusion_negative")
     incl_total = sum(conf[(incl_gi, p)] for p in range(len(CLASSES)))
     incl_to_infer = sum(conf[(incl_gi, p)] for p in INFER_IDX)
@@ -98,6 +100,7 @@ def routing_pass(model, tok, items, path):
     summary = dict(n_fields=len(per_item),
                    accuracy=round(sum(conf[(g, g)] for g in range(len(CLASSES))) / len(per_item), 4),
                    macro_f1=round(sum(f1s) / len(f1s), 4) if f1s else None,
+                   macro_f1_nonzero=round(sum(nz) / len(nz), 4) if nz else None,
                    per_class=per_class, confusion=matrix,
                    p_incl_to_infer=round(incl_to_infer / incl_total, 4) if incl_total else None)
     return summary, per_item
