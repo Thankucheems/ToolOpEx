@@ -1,0 +1,74 @@
+{
+ "S20270211_shared": {
+  "wrong": 270,
+  "extra": 89,
+  "correct": 3610,
+  "mixed": 70,
+  "missing": 99,
+  "invalid": 2,
+  "ceiling": 3798
+ },
+ "S20270211_experts": {
+  "wrong": 273,
+  "extra": 96,
+  "correct": 3563,
+  "mixed": 95,
+  "missing": 112,
+  "invalid": 1,
+  "ceiling": 3771
+ },
+ "S20270225_shared": {
+  "wrong": 281,
+  "extra": 75,
+  "correct": 3601,
+  "mixed": 80,
+  "missing": 100,
+  "invalid": 3,
+  "ceiling": 3776
+ },
+ "S20270225_experts": {
+  "wrong": 283,
+  "extra": 154,
+  "correct": 3518,
+  "missing": 92,
+  "mixed": 92,
+  "invalid": 1,
+  "ceiling": 3764
+ },
+ "S20270301_shared": {
+  "wrong": 286,
+  "extra": 99,
+  "correct": 3583,
+  "mixed": 70,
+  "invalid": 3,
+  "missing": 99,
+  "ceiling": 3781
+ },
+ "S20270301_experts": {
+  "wrong": 267,
+  "extra": 169,
+  "correct": 3506,
+  "missing": 93,
+  "mixed": 102,
+  "invalid": 3,
+  "ceiling": 3768
+ },
+ "S20270315_shared": {
+  "wrong": 294,
+  "correct": 3582,
+  "extra": 95,
+  "mixed": 68,
+  "missing": 99,
+  "invalid": 2,
+  "ceiling": 3776
+ },
+ "S20270315_experts": {
+  "wrong": 305,
+  "correct": 3455,
+  "extra": 193,
+  "mixed": 97,
+  "missing": 88,
+  "invalid": 2,
+  "ceiling": 3736
+ }
+}
