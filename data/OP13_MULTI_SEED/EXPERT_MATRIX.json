@@ -1,0 +1,368 @@
+{
+ "S20270211_experts": {
+  "totals": {
+   "off": {
+    "n": 4140,
+    "semantic": 3397,
+    "rate": 82.05
+   },
+   "infer": {
+    "n": 4140,
+    "semantic": 3226,
+    "rate": 77.92
+   },
+   "transform": {
+    "n": 4140,
+    "semantic": 3289,
+    "rate": 79.44
+   },
+   "inclusion": {
+    "n": 4140,
+    "semantic": 3357,
+    "rate": 81.09
+   },
+   "F": {
+    "n": 4140,
+    "semantic": 3595,
+    "rate": 86.84
+   },
+   "shuffle": {
+    "n": 4140,
+    "semantic": 3566,
+    "rate": 86.14
+   },
+   "zero": {
+    "n": 4140,
+    "semantic": 3141,
+    "rate": 75.87
+   },
+   "scale_0.25": {
+    "n": 4140,
+    "semantic": 3457,
+    "rate": 83.5
+   },
+   "scale_0.5": {
+    "n": 4140,
+    "semantic": 3540,
+    "rate": 85.51
+   },
+   "scale_2.0": {
+    "n": 4140,
+    "semantic": 3583,
+    "rate": 86.55
+   },
+   "scale_4.0": {
+    "n": 4140,
+    "semantic": 3536,
+    "rate": 85.41
+   }
+  },
+  "matrix": {
+   "infer_number": {
+    "off": {
+     "acc": 57.25,
+     "n": 276
+    },
+    "infer": {
+     "acc": 58.33,
+     "n": 276
+    },
+    "transform": {
+     "acc": 56.16,
+     "n": 276
+    },
+    "inclusion": {
+     "acc": 56.16,
+     "n": 276
+    },
+    "F": {
+     "acc": 56.88,
+     "n": 276
+    }
+   },
+   "base_copy": {
+    "off": {
+     "acc": 95.53,
+     "n": 5589
+    },
+    "infer": {
+     "acc": 95.33,
+     "n": 5589
+    },
+    "transform": {
+     "acc": 95.46,
+     "n": 5589
+    },
+    "inclusion": {
+     "acc": 89.14,
+     "n": 5589
+    },
+    "F": {
+     "acc": 95.6,
+     "n": 5589
+    }
+   },
+   "infer_symbol": {
+    "off": {
+     "acc": 76.77,
+     "n": 607
+    },
+    "infer": {
+     "acc": 76.44,
+     "n": 607
+    },
+    "transform": {
+     "acc": 76.28,
+     "n": 607
+    },
+    "inclusion": {
+     "acc": 54.2,
+     "n": 607
+    },
+    "F": {
+     "acc": 74.46,
+     "n": 607
+    }
+   },
+   "nested_structure": {
+    "off": {
+     "acc": 97.9,
+     "n": 1141
+    },
+    "infer": {
+     "acc": 96.84,
+     "n": 1141
+    },
+    "transform": {
+     "acc": 97.9,
+     "n": 1141
+    },
+    "inclusion": {
+     "acc": 97.63,
+     "n": 1141
+    },
+    "F": {
+     "acc": 97.9,
+     "n": 1141
+    }
+   },
+   "transform": {
+    "off": {
+     "acc": 89.71,
+     "n": 311
+    },
+    "infer": {
+     "acc": 92.6,
+     "n": 311
+    },
+    "transform": {
+     "acc": 90.68,
+     "n": 311
+    },
+    "inclusion": {
+     "acc": 77.81,
+     "n": 311
+    },
+    "F": {
+     "acc": 90.35,
+     "n": 311
+    }
+   },
+   "default_omit": {
+    "off": {
+     "acc": 83.13,
+     "n": 166
+    },
+    "infer": {
+     "acc": 82.53,
+     "n": 166
+    },
+    "transform": {
+     "acc": 84.94,
+     "n": 166
+    },
+    "inclusion": {
+     "acc": 66.87,
+     "n": 166
+    },
+    "F": {
+     "acc": 75.3,
+     "n": 166
+    }
+   }
+  }
+ },
+ "S20270225_experts": {
+  "totals": {
+   "off": {
+    "n": 4140,
+    "semantic": 3291,
+    "rate": 79.49
+   },
+   "infer": {
+    "n": 4140,
+    "semantic": 3263,
+    "rate": 78.82
+   },
+   "transform": {
+    "n": 4140,
+    "semantic": 3269,
+    "rate": 78.96
+   },
+   "inclusion": {
+    "n": 4140,
+    "semantic": 3402,
+    "rate": 82.17
+   },
+   "F": {
+    "n": 4140,
+    "semantic": 3485,
+    "rate": 84.18
+   },
+   "scale_0.5": {
+    "n": 4140,
+    "semantic": 3374,
+    "rate": 81.5
+   },
+   "scale_2.0": {
+    "n": 4140,
+    "semantic": 3484,
+    "rate": 84.15
+   }
+  },
+  "matrix": {
+   "infer_number": {
+    "off": {
+     "acc": 61.96,
+     "n": 276
+    },
+    "infer": {
+     "acc": 59.78,
+     "n": 276
+    },
+    "transform": {
+     "acc": 63.04,
+     "n": 276
+    },
+    "inclusion": {
+     "acc": 55.43,
+     "n": 276
+    },
+    "F": {
+     "acc": 56.16,
+     "n": 276
+    }
+   },
+   "base_copy": {
+    "off": {
+     "acc": 95.71,
+     "n": 5589
+    },
+    "infer": {
+     "acc": 95.81,
+     "n": 5589
+    },
+    "transform": {
+     "acc": 96.06,
+     "n": 5589
+    },
+    "inclusion": {
+     "acc": 90.37,
+     "n": 5589
+    },
+    "F": {
+     "acc": 95.56,
+     "n": 5589
+    }
+   },
+   "infer_symbol": {
+    "off": {
+     "acc": 74.96,
+     "n": 607
+    },
+    "infer": {
+     "acc": 74.3,
+     "n": 607
+    },
+    "transform": {
+     "acc": 76.11,
+     "n": 607
+    },
+    "inclusion": {
+     "acc": 55.19,
+     "n": 607
+    },
+    "F": {
+     "acc": 72.49,
+     "n": 607
+    }
+   },
+   "nested_structure": {
+    "off": {
+     "acc": 97.9,
+     "n": 1141
+    },
+    "infer": {
+     "acc": 97.72,
+     "n": 1141
+    },
+    "transform": {
+     "acc": 97.9,
+     "n": 1141
+    },
+    "inclusion": {
+     "acc": 97.28,
+     "n": 1141
+    },
+    "F": {
+     "acc": 97.9,
+     "n": 1141
+    }
+   },
+   "transform": {
+    "off": {
+     "acc": 91.32,
+     "n": 311
+    },
+    "infer": {
+     "acc": 91.64,
+     "n": 311
+    },
+    "transform": {
+     "acc": 91.64,
+     "n": 311
+    },
+    "inclusion": {
+     "acc": 76.85,
+     "n": 311
+    },
+    "F": {
+     "acc": 90.03,
+     "n": 311
+    }
+   },
+   "default_omit": {
+    "off": {
+     "acc": 81.93,
+     "n": 166
+    },
+    "infer": {
+     "acc": 80.72,
+     "n": 166
+    },
+    "transform": {
+     "acc": 81.93,
+     "n": 166
+    },
+    "inclusion": {
+     "acc": 68.67,
+     "n": 166
+    },
+    "F": {
+     "acc": 75.9,
+     "n": 166
+    }
+   }
+  }
+ }
+}

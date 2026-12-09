@@ -1,0 +1,50 @@
+{
+ "S20270211_shared": {
+  "n": 4140,
+  "base": 3564,
+  "filtered": 3691,
+  "gain": 127
+ },
+ "S20270211_experts": {
+  "n": 4140,
+  "base": 3406,
+  "filtered": 3720,
+  "gain": 314
+ },
+ "S20270225_shared": {
+  "n": 4140,
+  "base": 3595,
+  "filtered": 3675,
+  "gain": 80
+ },
+ "S20270225_experts": {
+  "n": 4140,
+  "base": 3302,
+  "filtered": 3701,
+  "gain": 399
+ },
+ "S20270301_shared": {
+  "n": 4140,
+  "base": 3593,
+  "filtered": 3692,
+  "gain": 99
+ },
+ "S20270301_experts": {
+  "n": 4140,
+  "base": 3324,
+  "filtered": 3713,
+  "gain": 389
+ },
+ "S20270315_shared": {
+  "n": 4140,
+  "base": 3590,
+  "filtered": 3699,
+  "gain": 109
+ },
+ "S20270315_experts": {
+  "n": 4140,
+  "base": 3438,
+  "filtered": 3701,
+  "gain": 263
+ }
+}

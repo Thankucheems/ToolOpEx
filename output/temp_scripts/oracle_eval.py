@@ -106,29 +106,62 @@ def routing_pass(model, tok, items, path):
     return summary, per_item
 
 
-@torch.inference_mode()
-def generate_prefix(model, tok, item, max_tokens, stops, gold_routing):
-    """runtime.generate + 修复：composer 态作为虚拟前缀注入（与训练 build_inputs 一致）。
+FORCE_CLASS = {"infer": CLASSES.index("infer_symbol"),
+               "transform": CLASSES.index("transform"),
+               "inclusion": CLASSES.index("inclusion_negative")}
 
-    gold_routing=True  -> 金标类别硬路由（F 格，真 Oracle Route）
-    gold_routing=False -> 预测路由（experts 臂 argmax 硬路由 / shared 臂软门控，E 格）
+
+def composer_prefix(model, item, gold_routing, intervention=None):
+    """带干预的前缀构造（P1 专家功能矩阵）。
+
+    intervention ∈ None | off | infer/transform/inclusion | zero | shuffle | scale_α
+    off      = 仅共享字段状态（专家关闭，P2）
+    全路由单专家 = 每个字段都过指定专家（功能矩阵列）
+    zero     = 等长零值前缀（P1 位置对照）
+    shuffle  = 正常金标前缀后反转字段行（P5 对应关系破坏）
+    scale_α  = 金标路由，专家残差 × α（P7 尺度扫描；α=1 即 F 格）
     """
-    emb = model.get_input_embeddings()
-    device = emb.weight.device
     spec_embeddings, request_embeddings = runtime.embeddings_for(model, item)
     spec32 = spec_embeddings.float()
     states = model.pyramid.field_states(spec32)
     read, _ = model.pyramid.evidence(states, request_embeddings.float())
+    base = states + read
+    if intervention == "zero":
+        return torch.zeros_like(base)
+    if intervention == "shuffle":
+        cs, _ = model.pyramid.composer_states(base, spec32, gold_classes(item), hard_routing=True)
+        return cs.flip(0) if cs.shape[0] > 1 else cs
+    if intervention == "off":
+        return base
+    if intervention in FORCE_CLASS:
+        cs, _ = model.pyramid.composer_states(base, spec32,
+                                              [FORCE_CLASS[intervention]] * base.shape[0],
+                                              hard_routing=True)
+        return cs
+    if intervention and intervention.startswith("scale"):
+        alpha = float(intervention.split("_")[1])
+        cs, _ = model.pyramid.composer_states(base, spec32, gold_classes(item), hard_routing=True)
+        return base + alpha * (cs - base)
     if gold_routing:
-        composer_states, _ = model.pyramid.composer_states(
-            states + read, spec32, gold_classes(item), hard_routing=True)
-    else:
-        composer_states, _ = model.pyramid.composer_states(
-            states + read, spec32, None,
-            hard_routing=getattr(model, '_arm', '') == 'experts')
-    field_prefix = composer_states.to(emb.weight.dtype)
+        return model.pyramid.composer_states(base, spec32, gold_classes(item), hard_routing=True)[0]
+    return model.pyramid.composer_states(base, spec32, None,
+                                         hard_routing=getattr(model, '_arm', '') == 'experts')[0]
+
+
+@torch.inference_mode()
+def generate_prefix(model, tok, item, max_tokens, stops, gold_routing, intervention=None):
+    """runtime.generate + 修复：composer 态作为虚拟前缀注入（与训练 build_inputs 一致）。
+
+    gold_routing=True  -> 金标类别硬路由（F 格，真 Oracle Route）
+    gold_routing=False -> 预测路由（experts 臂 argmax 硬路由 / shared 臂软门控，E 格）
+    intervention       -> P1 专家功能矩阵干预（见 composer_prefix）
+    """
+    emb = model.get_input_embeddings()
+    device = emb.weight.device
+    spec_embeddings, request_embeddings = runtime.embeddings_for(model, item)
     keys = model.pyramid.copy_key(request_embeddings.float())
     request_ids = torch.tensor(item["request_ids"], device=device)
+    field_prefix = composer_prefix(model, item, gold_routing, intervention).to(emb.weight.dtype)
     prompt_emb = emb(torch.tensor(item["prompt_ids"], device=device))[None]
     inputs = torch.cat([field_prefix[None], prompt_emb], 1)  # 训练同序：前缀在提示前
     width = inputs.shape[1]
@@ -160,14 +193,14 @@ def generate_prefix(model, tok, item, max_tokens, stops, gold_routing):
     return dict(text=text, terminated=ended)
 
 
-def cell_b(model, tok, items, path, deadline, gold_routing):
+def cell_b(model, tok, items, path, deadline, gold_routing, intervention=None):
     totals = collections.Counter()
     with open(path, "w", encoding="utf-8") as out:
         for it in items:
             if time.monotonic() > deadline:
                 raise TimeoutError("cell_deadline")
             stream = generate_prefix(model, tok, it, MAX_TOKENS, stops=[tok.eos_token_id],
-                                     gold_routing=gold_routing)
+                                     gold_routing=gold_routing, intervention=intervention)
             result = scoring.evaluate(stream["text"], json.loads(it["answer"]), it["schema_params"])
             totals.update(n=1, valid=result["valid"], semantic=result["semantic"],
                           strict=result["strict"], semantic_raw=result["semantic_raw"])
@@ -189,7 +222,8 @@ def _cell_from_argv(argv):
 def main():
     run_name = sys.argv[1]
     cell = _cell_from_argv(sys.argv)
-    assert cell in ("B", "E", "F"), f"bad cell {cell}"
+    ok = cell in ("B", "E", "F") or (cell.startswith("M:") and len(cell) > 2)
+    assert ok, f"bad cell {cell}"
     out_dir = f"{RUN}/{run_name}"
     arm = run_name.rsplit("_", 1)[1]
     tok = AutoTokenizer.from_pretrained(MODEL)
@@ -206,13 +240,14 @@ def main():
             proj.b.data = ckpt["lora"][f"{li}.{name}.b"].to(proj.b.device, proj.b.dtype)
     dev_rows = [json.loads(l) for l in open(f"{DATA}/DEV.jsonl", encoding="utf-8")]
     items = [ITEMS.tokenize_item(ITEMS.build_item(r, tok), tok) for r in dev_rows]
-    if cell == "B":
-        summary, _ = routing_pass(model, tok, items, f"{out_dir}/ROUTING_DEV.jsonl")
-        json.dump(summary, open(f"{out_dir}/ROUTING.json", "w"), indent=1)
-        print("ROUTING", json.dumps({k: summary[k] for k in ("accuracy", "macro_f1", "p_incl_to_infer")}))
-    scores = cell_b(model, tok, items, f"{out_dir}/{cell}_DEV.jsonl",
+    intervention = cell[2:] if cell.startswith("M:") else None
+    if cell.startswith("M:"):
+        out_name = f"MATRIX_{intervention}_DEV.jsonl"
+    else:
+        out_name = f"{cell}_DEV.jsonl"
+    scores = cell_b(model, tok, items, f"{out_dir}/{out_name}",
                     deadline=time.monotonic() + 3600 * 6,
-                    gold_routing=(cell == "F"))
+                    gold_routing=(cell == "F"), intervention=intervention)
     print(f"CELL_{cell}", json.dumps(scores))
 
 
