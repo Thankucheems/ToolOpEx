@@ -1,0 +1,66 @@
+{
+ "shared": {
+  "infer_number": {
+   "wrong": 110.2,
+   "fields": 1104,
+   "err": 9.99
+  },
+  "base_copy": {
+   "wrong": 198.5,
+   "fields": 22356,
+   "err": 0.89
+  },
+  "infer_symbol": {
+   "wrong": 136.8,
+   "fields": 2428,
+   "err": 5.63
+  },
+  "nested_structure": {
+   "wrong": 37.2,
+   "fields": 4564,
+   "err": 0.82
+  },
+  "transform": {
+   "wrong": 21.5,
+   "fields": 1244,
+   "err": 1.73
+  },
+  "default_omit": {
+   "wrong": 23.5,
+   "fields": 664,
+   "err": 3.54
+  }
+ },
+ "experts": {
+  "infer_number": {
+   "wrong": 111.0,
+   "fields": 1104,
+   "err": 10.05
+  },
+  "base_copy": {
+   "wrong": 200.0,
+   "fields": 22356,
+   "err": 0.89
+  },
+  "infer_symbol": {
+   "wrong": 136.8,
+   "fields": 2428,
+   "err": 5.63
+  },
+  "nested_structure": {
+   "wrong": 23.0,
+   "fields": 4564,
+   "err": 0.5
+  },
+  "transform": {
+   "wrong": 23.0,
+   "fields": 1244,
+   "err": 1.85
+  },
+  "default_omit": {
+   "wrong": 24.8,
+   "fields": 664,
+   "err": 3.73
+  }
+ }
+}

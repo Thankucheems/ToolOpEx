@@ -1,36 +1,43 @@
-# CD 操作专家研究接管入口（2026-12-06 更新·二）
+# 操作专家研究接管入口（2026-12-10 更新）
 
-**当前节点**：多种子判定完成（round-7 否定，shared 4/4 全胜）+ 外部二轮反馈已吸收（`docs/EXTERNAL_SURVEY2_FEEDBACK_ZH.md`，取舍见历史文档第十四节）。**已进入 Phase 3 因果诊断**：P0 本地代码审计（无卡）→ P1 Oracle 四格因子实验（有卡，免训练）。
+**当前节点**：Round 8 的 P0（代码审计）、P1（专家功能矩阵）、P2（计划约束解码）全部完成。**等待用户三项决策**（见下"待决策"），其间无 GPU 任务在跑。
 
 ## 状态速览
 
-- **研究主线**：小模型智能体未见工具调用泛化 × 操作专家假设。证据链收束于"专家化损害存在性判断而非值推断"（default_omit +7~11pp、CHA_INCLUSION −8~10pp、infer_* 两臂接近）。
-- **第一优先级假说**（外部 AI + 本项目数据共同指向）：训练金标路由 vs 推理预测路由的接口分布偏移——应省略字段被误路由给推断专家 → 编造值。待测指标 P(r̂=infer | r=inclusion_negative)。
-- **下一步**：P0 审计五文件（runtime/objective/worker/taxonomy/scoring：存在性解耦、损失分母、随机数流、评分口径）→ P1 在现有 8 checkpoint 跑 Oracle 四格 + 专家交换/关闭 + 路由混淆矩阵 + 存在性 AUROC/Brier（在实际生成字段上）。
-- **解读规则（预注册）**：Oracle Route 大幅改善→修路由接口（Scheduled Hard Routing）；Double Oracle 仍不胜共享→专家划分不成立，转负面结果机制化论文线。
-- **服务器**：GPU 0/1 空闲；GPU 2/3 留同门。
+- **研究主线**：小模型智能体未见工具调用泛化 × 操作专家假设。
+- **已确立的机制结论**（均有多次独立确认）：
+  1. 推理时虚拟前缀曾是死代码——七轮历史分数皆为"专家不在场"形态（P0）。
+  2. 路由器在未见家族上退化：infer/transform 三类召回 0、真 6 类 Macro-F1 0.29–0.31（P0/P1）。
+  3. "残差嵌入值专家 + 全局前缀"形态对值质量无贡献：shuffle≈F、G_k≈0、完美计划下两臂逐类相等（P1/P2）。
+  4. 包含决策是最大单项头寸（完美计划 O 格 90.2% vs 现状 84.8–86.8%），但现有存在性头**无任何可用过滤阈值**（全阈值负收益），且"缺失"类错误约一半实为值知识不足（P2）。
+  5. 残余值错误中约 2.1pp 是标注惯例伪错误（大小写/布尔/数值格式），另含不可推断引用；Top-20 家族占残余 49%（P2）。
+  6. 评分器缺陷：P1 与语义评分比较口径不一致 → DEV 18 道不可赢题（0.43%），不改变相对结论（P2 审计）。
+- **研究方针（用户指示）**：不设终审；负结果只针对实现形态，不否决假设初衷。
+
+## 待用户决策（阻塞项）
+
+- **D1 评分口径**：下一轮是否采用"P1 一致化"（修不可赢题）；惯例等价（大小写/布尔/数值格式）是否入主口径或仅作附注。
+- **D2 评估面板清洗**：是否构建"惯例在 schema 中声明、金标可由请求+schema 推得"的干净面板——否则专家假说检验功效不足。
+- **D3 I1 字段局部条件前缀重训**（~8 GPU·h）：建议排在 D1/D2 之后。
 
 ## 恢复工作入口
 
-1. **读本目录**：`docs/METHOD_DESIGN_ZH.md`（方法+材料+服务器）→ `docs/RESEARCH_HISTORY_ZH.md`（研究脉络，第十三节为最新）→ `docs/protocols/OPERATION_EXPERTS_PROTOCOL_ZH.md` §12.10（本轮记录）
-2. **代码**：`repo/operation_pyramid/`（9 文件，与服务器部署版逐字节一致，md5 已核）
-3. **提交新实验**：`python -m operation_pyramid.local launch --stage stageB`（队列串行，参考 §12.10 的运行形态）
-4. **结果回收**：scp 服务器 `runs/OP13_PYRAMID_V1/S*/` → 本地 `data/` → 判定脚本 `output/temp_scripts/multiseed_full_judgment.py`（改 ARMS 列表即可复用）
-
-## Phase 3 执行计划（已定，见历史文档第十四节）
-
-- **P0（本地无卡）**：审计 runtime.py（存在性通路是否真解耦、专家 KV 跨字段可见性、copy pointer 与 mask 顺序）、objective.py（损失平均分母、稀有类空 batch、梯度实际范数）、worker.py（冻结规则、两臂随机数流是否匹配、梯度裁剪/优化器参数组）、taxonomy.py（存在性/值操作/结构维度混用、类别定义是否依赖训练时才可见的答案）、scoring.py（严格/语义/P1 三口径与训练目标一致性）
-- **P1（服务器有卡，免训练）**：现有 8 checkpoint 上：Oracle 四格（A 正常×预测路由 / B 正常×金标路由 / C 金标字段集×预测路由 / D 金标字段集×金标路由）+ Oracle 过滤 + 专家交换/关闭；报告路由 Macro-F1、混淆矩阵、P(r̂=infer|r=inclusion_negative)、存在性 AUROC/AUPRC/Brier（在**实际生成字段**上，非全部 schema 字段）
-- **P2+（视 P1 定）**：P4 反事实字段包含对 + 成对排序损失；P5 Scheduled Hard Routing / 低置信度共享回退；完整 grammar 解码（tokenizer-aware，mask 作用 LM+copy 混合分布）
-- **红线**：Oracle 结果只作诊断不入正式分数；4140 面板按开发集对待，最终结论需独立家族确认
+1. **读本目录**：`docs/P2_PLAN_DECODE_ZH.md`（最新，含全格总表与残余错误解剖）→ `docs/P1_EXPERT_MATRIX_ZH.md` → `docs/P0_CODE_AUDIT_ZH.md` → `docs/RESEARCH_HISTORY_ZH.md`（第十三至二十一节为 Round 8 脉络）。
+2. **外部反馈归档**：`EXTERNAL_SURVEY2_FEEDBACK_ZH.md`、`EXTERNAL_SURVEY3_FEEDBACK_ZH.md`（三轮反馈的 Round 8 六批方针在其 §11）；我方发出的三轮咨询材料 `PHASE3_RESEARCH_PROBLEM_ZH.md`。
+3. **代码**：`repo/operation_pyramid/`（训练/评测本体，9 文件）；诊断脚本在 `output/temp_scripts/`：`oracle_eval.py`（五格+矩阵）、`plan_decode.py`（计划约束解码，含自检）、`multiseed_full_judgment.py`、`p2_local_analysis.py`、`p2_plan_analysis.py`、`presence_quality.py`、`expert_matrix_analysis.py`。
+4. **数据**：`data/OP13_MULTI_SEED/`（8 run 的 FINAL/SELECTED/E/F/MATRIX/PLAN 产物与各分析 JSON）。
+5. **服务器脚本约定**：从项目根运行（包目录内直接运行会遮蔽 stdlib `queue`）；`/opt/anaconda3/bin/python3`；驱动脚本注意 `${spec#*:}`（`##*:` 会吞掉 `M:`/`E:` 前缀）；argv 用 argparse（勿用 `"--cell F" in sys.argv`）。
+6. **服务器**：`<SERVER_USER>@<SERVER_HOST>:13690`，GPU 0/1 为本线约定用卡；挂任务前复查空闲显存（我方评测峰值 15–20GB）；用户其他研究线（ToolCapsule/SchemaDiff）的进程不可触碰。
 
 ## 协作与同步
 
-- **GitHub**：公开仓库 `Thankucheems/ToolOpEx`（main 分支）。本地→云端经 git clean/smudge 过滤器**自动脱敏**（`tools/sanitize-filter.sh` + `.gitattributes`）：服务器 IP/端口/用户名、本机路径、数据集内嵌 ghp_ 类 token → 占位符；本地原件永不动。改过滤器规则后需 `git add --renormalize .` 再提交。
-- **推送注意**：需 `HTTPS_PROXY=http://127.0.0.2:7897`（环境只配了 HTTP_PROXY，https 会绕过代理直连失败）；gh 已设备授权登录。
-- **旧工作树**（迁移源，只读保留）：`C:/Users/<USER>\.codex\worktrees\cd-scope-carrier\TokMem-experiment`
+- **GitHub**：公开仓库 `Thankucheems/ToolOpEx`（main）。本地→云端经 `tools/sanitize-filter.sh`（git clean/smudge）自动脱敏：服务器 IP/端口/用户名、本机路径、`ghp_` 类 token → 占位符；本地原件不动。改过滤规则后 `git add --renormalize .`。
+- **推送**：必须带 `HTTPS_PROXY=http://127.0.0.2:7897`。
+- **旧工作树**（迁移源，只读保留）：`C:/Users/<USER>\.codex\worktrees\cd-scope-carrier\TokMem-experiment`。
 
-## 已知工程瑕疵（低优先级）
+## 已知工程瑕疵
 
-- `worker.py:257` EVALUATION.json 的 FINAL 键覆盖 SELECTED 键（逐题 JSONL 无损，本地可复算，暂不修）
-- UPDATES 的 router_acc 为批级抽样估计（跨种子 0.25–1.00 波动，两臂内相同），勿当作稳定属性解读
+- 评分器：`program_layer`（str 相等）与 `score_semantic`（JSON 规范化相等）口径不一致 → 18 道不可赢题（待 D1 决定是否修订；历史分数不回写）。
+- `worker.py:257` EVALUATION.json 的 FINAL 键覆盖 SELECTED 键（JSONL 无损）。
+- UPDATES 的 router_acc 为批级抽样估计，勿当稳定属性。
+- 此前 F 格对 shared 臂误用金标硬路由前缀（训练态为软门控）；shared 对前缀形态不敏感，影响可忽略，P2 起已更正。

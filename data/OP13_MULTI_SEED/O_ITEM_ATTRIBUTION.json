@@ -1,0 +1,24 @@
+{
+ "shared": {
+  "infer": 165.2,
+  "other": 53.5,
+  "copy": 146.0,
+  "infer+other": 6.0,
+  "copy+infer": 16.0,
+  "仅不可赢题(值与金标一致)": 10.8,
+  "copy+infer+other": 4.8,
+  "invalid JSON": 3.2,
+  "copy+other": 1.8
+ },
+ "experts": {
+  "infer": 165.5,
+  "other": 48.8,
+  "copy": 143.8,
+  "copy+infer": 16.5,
+  "仅不可赢题(值与金标一致)": 11.8,
+  "copy+infer+other": 4.8,
+  "infer+other": 5.8,
+  "invalid JSON": 3.2,
+  "copy+other": 2.2
+ }
+}

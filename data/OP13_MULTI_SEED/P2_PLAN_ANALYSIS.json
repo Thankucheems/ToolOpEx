@@ -1,0 +1,627 @@
+{
+ "totals": {
+  "S20270211_shared": {
+   "A": 3610,
+   "F": 3587,
+   "G": 3695,
+   "O": 3736
+  },
+  "S20270211_experts": {
+   "A": 3563,
+   "F": 3595,
+   "G": 3715,
+   "O": 3750
+  },
+  "S20270225_shared": {
+   "A": 3601,
+   "F": 3574,
+   "G": 3680,
+   "O": 3721
+  },
+  "S20270225_experts": {
+   "A": 3518,
+   "F": 3485,
+   "G": 3699,
+   "O": 3727
+  },
+  "S20270301_shared": {
+   "A": 3583,
+   "F": 3585,
+   "G": 3695,
+   "O": 3735
+  },
+  "S20270301_experts": {
+   "A": 3506,
+   "F": 3527,
+   "G": 3691,
+   "O": 3730
+  },
+  "S20270315_shared": {
+   "A": 3582,
+   "F": 3602,
+   "G": 3701,
+   "O": 3739
+  },
+  "S20270315_experts": {
+   "A": 3455,
+   "F": 3544,
+   "G": 3711,
+   "O": 3744
+  }
+ },
+ "decomp": {
+  "S20270211_shared": {
+   "A": {
+    "wrong": 270,
+    "extra": 89,
+    "correct": 3610,
+    "mixed": 70,
+    "missing": 99,
+    "invalid": 2
+   },
+   "F": {
+    "wrong": 272,
+    "correct": 3587,
+    "extra": 115,
+    "mixed": 72,
+    "missing": 88,
+    "invalid": 6
+   },
+   "G": {
+    "wrong": 305,
+    "correct": 3695,
+    "mixed": 38,
+    "missing": 99,
+    "invalid": 3
+   },
+   "O": {
+    "wrong": 349,
+    "correct": 3736,
+    "mixed": 19,
+    "missing": 33,
+    "invalid": 3
+   }
+  },
+  "S20270211_experts": {
+   "A": {
+    "wrong": 273,
+    "extra": 96,
+    "correct": 3563,
+    "mixed": 95,
+    "missing": 112,
+    "invalid": 1
+   },
+   "F": {
+    "wrong": 292,
+    "extra": 115,
+    "correct": 3595,
+    "mixed": 61,
+    "missing": 73,
+    "invalid": 4
+   },
+   "G": {
+    "wrong": 318,
+    "correct": 3715,
+    "missing": 76,
+    "mixed": 28,
+    "invalid": 3
+   },
+   "O": {
+    "wrong": 333,
+    "correct": 3750,
+    "mixed": 22,
+    "missing": 32,
+    "invalid": 3
+   }
+  },
+  "S20270225_shared": {
+   "A": {
+    "wrong": 281,
+    "extra": 75,
+    "correct": 3601,
+    "mixed": 80,
+    "missing": 100,
+    "invalid": 3
+   },
+   "F": {
+    "wrong": 289,
+    "extra": 105,
+    "correct": 3574,
+    "missing": 97,
+    "mixed": 70,
+    "invalid": 5
+   },
+   "G": {
+    "wrong": 309,
+    "correct": 3680,
+    "missing": 98,
+    "mixed": 46,
+    "invalid": 7
+   },
+   "O": {
+    "wrong": 371,
+    "correct": 3721,
+    "invalid": 7,
+    "mixed": 15,
+    "missing": 26
+   }
+  },
+  "S20270225_experts": {
+   "A": {
+    "wrong": 283,
+    "extra": 154,
+    "correct": 3518,
+    "missing": 92,
+    "mixed": 92,
+    "invalid": 1
+   },
+   "F": {
+    "wrong": 331,
+    "correct": 3485,
+    "extra": 204,
+    "mixed": 58,
+    "missing": 61,
+    "invalid": 1
+   },
+   "G": {
+    "wrong": 354,
+    "correct": 3699,
+    "missing": 64,
+    "mixed": 22,
+    "invalid": 1
+   },
+   "O": {
+    "wrong": 365,
+    "correct": 3727,
+    "missing": 32,
+    "invalid": 2,
+    "mixed": 14
+   }
+  },
+  "S20270301_shared": {
+   "A": {
+    "wrong": 286,
+    "extra": 99,
+    "correct": 3583,
+    "mixed": 70,
+    "invalid": 3,
+    "missing": 99
+   },
+   "F": {
+    "wrong": 286,
+    "extra": 107,
+    "correct": 3585,
+    "mixed": 69,
+    "invalid": 3,
+    "missing": 90
+   },
+   "G": {
+    "wrong": 318,
+    "correct": 3695,
+    "missing": 93,
+    "invalid": 2,
+    "mixed": 32
+   },
+   "O": {
+    "wrong": 356,
+    "correct": 3735,
+    "invalid": 2,
+    "mixed": 13,
+    "missing": 34
+   }
+  },
+  "S20270301_experts": {
+   "A": {
+    "wrong": 267,
+    "extra": 169,
+    "correct": 3506,
+    "missing": 93,
+    "mixed": 102,
+    "invalid": 3
+   },
+   "F": {
+    "wrong": 327,
+    "extra": 163,
+    "correct": 3527,
+    "mixed": 47,
+    "missing": 72,
+    "invalid": 4
+   },
+   "G": {
+    "wrong": 344,
+    "correct": 3691,
+    "missing": 79,
+    "mixed": 23,
+    "invalid": 3
+   },
+   "O": {
+    "wrong": 359,
+    "correct": 3730,
+    "mixed": 15,
+    "missing": 31,
+    "invalid": 5
+   }
+  },
+  "S20270315_shared": {
+   "A": {
+    "wrong": 294,
+    "correct": 3582,
+    "extra": 95,
+    "mixed": 68,
+    "missing": 99,
+    "invalid": 2
+   },
+   "F": {
+    "wrong": 279,
+    "correct": 3602,
+    "extra": 100,
+    "mixed": 72,
+    "missing": 85,
+    "invalid": 2
+   },
+   "G": {
+    "wrong": 311,
+    "correct": 3701,
+    "mixed": 37,
+    "missing": 90,
+    "invalid": 1
+   },
+   "O": {
+    "wrong": 347,
+    "correct": 3739,
+    "mixed": 20,
+    "missing": 33,
+    "invalid": 1
+   }
+  },
+  "S20270315_experts": {
+   "A": {
+    "wrong": 305,
+    "correct": 3455,
+    "extra": 193,
+    "mixed": 97,
+    "missing": 88,
+    "invalid": 2
+   },
+   "F": {
+    "wrong": 289,
+    "correct": 3544,
+    "mixed": 70,
+    "extra": 164,
+    "missing": 72,
+    "invalid": 1
+   },
+   "G": {
+    "wrong": 311,
+    "correct": 3711,
+    "mixed": 35,
+    "missing": 80,
+    "invalid": 3
+   },
+   "O": {
+    "wrong": 348,
+    "correct": 3744,
+    "mixed": 12,
+    "missing": 33,
+    "invalid": 3
+   }
+  }
+ },
+ "transition": {
+  "S20270211_shared": {
+   "wrong": {
+    "wrong": 265,
+    "correct": 6,
+    "missing": 1
+   },
+   "correct": {
+    "correct": 3563,
+    "wrong": 24
+   },
+   "extra": {
+    "correct": 113,
+    "wrong": 2
+   },
+   "mixed": {
+    "wrong": 41,
+    "mixed": 17,
+    "correct": 12,
+    "missing": 2
+   },
+   "missing": {
+    "correct": 41,
+    "wrong": 15,
+    "missing": 30,
+    "mixed": 2
+   },
+   "invalid": {
+    "wrong": 2,
+    "invalid": 3,
+    "correct": 1
+   }
+  },
+  "S20270211_experts": {
+   "wrong": {
+    "wrong": 292
+   },
+   "extra": {
+    "correct": 111,
+    "wrong": 4
+   },
+   "correct": {
+    "correct": 3591,
+    "wrong": 4
+   },
+   "mixed": {
+    "wrong": 26,
+    "mixed": 19,
+    "correct": 14,
+    "missing": 2
+   },
+   "missing": {
+    "correct": 34,
+    "missing": 30,
+    "mixed": 3,
+    "wrong": 6
+   },
+   "invalid": {
+    "invalid": 3,
+    "wrong": 1
+   }
+  },
+  "S20270225_shared": {
+   "wrong": {
+    "wrong": 281,
+    "correct": 7,
+    "invalid": 1
+   },
+   "extra": {
+    "correct": 103,
+    "wrong": 2
+   },
+   "correct": {
+    "correct": 3547,
+    "invalid": 2,
+    "wrong": 25
+   },
+   "missing": {
+    "correct": 51,
+    "wrong": 16,
+    "missing": 25,
+    "mixed": 5
+   },
+   "mixed": {
+    "wrong": 45,
+    "correct": 13,
+    "mixed": 10,
+    "missing": 1,
+    "invalid": 1
+   },
+   "invalid": {
+    "invalid": 3,
+    "wrong": 2
+   }
+  },
+  "S20270225_experts": {
+   "wrong": {
+    "wrong": 330,
+    "correct": 1
+   },
+   "correct": {
+    "correct": 3482,
+    "wrong": 3
+   },
+   "extra": {
+    "correct": 201,
+    "wrong": 3
+   },
+   "mixed": {
+    "wrong": 24,
+    "correct": 17,
+    "invalid": 1,
+    "missing": 3,
+    "mixed": 13
+   },
+   "missing": {
+    "correct": 26,
+    "missing": 29,
+    "wrong": 5,
+    "mixed": 1
+   },
+   "invalid": {
+    "invalid": 1
+   }
+  },
+  "S20270301_shared": {
+   "wrong": {
+    "wrong": 277,
+    "correct": 6,
+    "mixed": 1,
+    "missing": 2
+   },
+   "extra": {
+    "correct": 105,
+    "wrong": 2
+   },
+   "correct": {
+    "correct": 3560,
+    "wrong": 25
+   },
+   "mixed": {
+    "wrong": 39,
+    "invalid": 1,
+    "correct": 16,
+    "mixed": 10,
+    "missing": 3
+   },
+   "invalid": {
+    "correct": 1,
+    "invalid": 1,
+    "wrong": 1
+   },
+   "missing": {
+    "correct": 47,
+    "wrong": 12,
+    "missing": 29,
+    "mixed": 2
+   }
+  },
+  "S20270301_experts": {
+   "wrong": {
+    "wrong": 325,
+    "correct": 2
+   },
+   "extra": {
+    "correct": 158,
+    "wrong": 5
+   },
+   "correct": {
+    "correct": 3525,
+    "wrong": 2
+   },
+   "mixed": {
+    "correct": 10,
+    "wrong": 21,
+    "mixed": 14,
+    "missing": 2
+   },
+   "missing": {
+    "correct": 35,
+    "missing": 29,
+    "wrong": 5,
+    "invalid": 2,
+    "mixed": 1
+   },
+   "invalid": {
+    "invalid": 3,
+    "wrong": 1
+   }
+  },
+  "S20270315_shared": {
+   "wrong": {
+    "wrong": 271,
+    "correct": 7,
+    "missing": 1
+   },
+   "correct": {
+    "correct": 3572,
+    "wrong": 30
+   },
+   "extra": {
+    "correct": 97,
+    "wrong": 3
+   },
+   "mixed": {
+    "wrong": 33,
+    "correct": 19,
+    "mixed": 17,
+    "missing": 3
+   },
+   "missing": {
+    "correct": 44,
+    "wrong": 9,
+    "missing": 29,
+    "mixed": 3
+   },
+   "invalid": {
+    "invalid": 1,
+    "wrong": 1
+   }
+  },
+  "S20270315_experts": {
+   "wrong": {
+    "wrong": 289
+   },
+   "correct": {
+    "correct": 3534,
+    "wrong": 10
+   },
+   "mixed": {
+    "correct": 15,
+    "wrong": 42,
+    "mixed": 10,
+    "missing": 1,
+    "invalid": 2
+   },
+   "extra": {
+    "correct": 161,
+    "wrong": 3
+   },
+   "missing": {
+    "correct": 34,
+    "missing": 32,
+    "wrong": 4,
+    "mixed": 2
+   },
+   "invalid": {
+    "invalid": 1
+   }
+  }
+ },
+ "wrong_class": {
+  "shared": {
+   "infer_number": {
+    "fields": 1104,
+    "wrong": 462,
+    "err": 41.85
+   },
+   "base_copy": {
+    "fields": 22356,
+    "wrong": 826,
+    "err": 3.69
+   },
+   "infer_symbol": {
+    "fields": 2428,
+    "wrong": 549,
+    "err": 22.61
+   },
+   "nested_structure": {
+    "fields": 4564,
+    "wrong": 149,
+    "err": 3.26
+   },
+   "transform": {
+    "fields": 1244,
+    "wrong": 86,
+    "err": 6.91
+   },
+   "default_omit": {
+    "fields": 664,
+    "wrong": 101,
+    "err": 15.21
+   }
+  },
+  "experts": {
+   "infer_number": {
+    "fields": 1104,
+    "wrong": 460,
+    "err": 41.67
+   },
+   "base_copy": {
+    "fields": 22356,
+    "wrong": 832,
+    "err": 3.72
+   },
+   "infer_symbol": {
+    "fields": 2428,
+    "wrong": 548,
+    "err": 22.57
+   },
+   "nested_structure": {
+    "fields": 4564,
+    "wrong": 92,
+    "err": 2.02
+   },
+   "transform": {
+    "fields": 1244,
+    "wrong": 92,
+    "err": 7.4
+   },
+   "default_omit": {
+    "fields": 664,
+    "wrong": 104,
+    "err": 15.66
+   }
+  }
+ }
+}

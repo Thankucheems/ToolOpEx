@@ -1,0 +1,42 @@
+{
+ "unwinnable_items": 18,
+ "unwinnable_fields": 23,
+ "families": {
+  "get_date_fact": 16,
+  "get_year_fact": 7
+ },
+ "rescore": {
+  "shared_A": {
+   "official": 3594.0,
+   "p1_consistent": 3599.0
+  },
+  "shared_F": {
+   "official": 3587.0,
+   "p1_consistent": 3591.75
+  },
+  "shared_G": {
+   "official": 3692.75,
+   "p1_consistent": 3697.75
+  },
+  "shared_O": {
+   "official": 3732.75,
+   "p1_consistent": 3743.0
+  },
+  "experts_A": {
+   "official": 3510.5,
+   "p1_consistent": 3516.0
+  },
+  "experts_F": {
+   "official": 3537.75,
+   "p1_consistent": 3547.25
+  },
+  "experts_G": {
+   "official": 3704.0,
+   "p1_consistent": 3714.0
+  },
+  "experts_O": {
+   "official": 3737.75,
+   "p1_consistent": 3749.0
+  }
+ }
+}
