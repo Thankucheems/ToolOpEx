@@ -1,0 +1,38 @@
+{
+ "T1_layout": {
+  "items": 8140,
+  "slots": 16036,
+  "colon_last": 16036,
+  "colon_first": 16036
+ },
+ "T2_parity_tracker": {
+  "items": 8140,
+  "parity_fail": 0
+ },
+ "T3_positions": {
+  "items": 1500
+ },
+ "T4_forward_parity": {
+  "forwards": 24,
+  "max_abs_diff": 2.980232238769531e-07
+ },
+ "T5_loss_grad": {
+  "soft": {
+   "loss": 23.3808,
+   "expert_grads": 3
+  },
+  "hard": {
+   "loss": 23.3808,
+   "expert_grads": 0
+  }
+ },
+ "T6_intervention": {
+  "first_state_prediction": 3,
+  "pre_diff": 0.0,
+  "post_diff": {
+   "zero": 0.7092117071151733,
+   "perm": 0.7019137740135193,
+   "none": 0.7267411947250366
+  }
+ }
+}
