@@ -1,6 +1,6 @@
 # 操作专家研究接管入口（2026-12-10 更新）
 
-**当前节点**：Round 8 的 P0/P1/P2 与 D1/D2 全部完成；**D3（I1 字段局部条件前缀）代码、测试、挂载器已部署到服务器但未启动**——GPU 0/1 被他人占满，按约定停住，**等待用户的空闲信号**。
+**当前节点**：Round 8 的 P0/P1/P2 与 D1/D2 全部完成；**D3（I1 字段局部条件前缀）正在 GPU 2 上运行**（2026-12-11 启动，两道并行，约 10h）。回收后跑 `output/temp_scripts/i1_analysis.py`。
 
 ## 状态速览
 
@@ -18,9 +18,9 @@
 - **评分口径 v2**：`repo/operation_pyramid/scoring_v2.py`，规范见 `docs/SCORING_SPEC_ZH.md`。JSON 值等价（数值按值，30 ≡ 30.0）+ 显式默认值豁免；程序层与语义评分同一比较函数（18 道不可赢题 → 0）。惯例等价 L1–L4 仅作附注。v1 冻结不回写；v2 − v1 = +5 ~ +15 题/格，不改变相对结论。
 - **干净评估面板**：`data/CYCLE3_DATA/DEV_CLEAN.jsonl`（3608/4140）与 `TEST_CLEAN_SEALED.jsonl`（2913/3391，封存未评分），逐题判定在 `*_JUDGMENT.json`，规则在 `output/temp_scripts/build_clean_panel.py`（只读请求/schema/金标）。报告 `docs/D2_CLEAN_PANEL_ZH.md`。结论以干净面板为准，同时报全量。
 
-## 下一步（待用户）
+## 下一步
 
-1. **D3 启动**：GPU 0/1 有 ≥30GB 空闲时即可挂（见下方命令，挂载器自己复查显存）。约 19 GPU·h；两卡并行约 9.5h。设计、评测格与判读标准见 `docs/D3_I1_LOCAL_PREFIX_ZH.md`。
+1. **回收 D3**：等 `runs/OP15_I1_LOCAL/S{seed}_{arm}/EXIT.json` 四个齐备（道 A 约 10h，道 B 约 6h），scp 五格 JSONL 到 `data/OP15_I1_LOCAL/`，跑 `i1_analysis.py`（全量 / 干净面板正确率、与同种子冻结 F/O 并排、干预差 L−Z/L−P/L−N、O 格逐类）。判读标准见 `docs/D3_I1_LOCAL_PREFIX_ZH.md` §四。
 2. 可选：以 P0–P2 + D1–D3 的证据包发起外部 AI 第四轮咨询（用户表示后续再考虑）。
 
 ## 恢复工作入口
@@ -33,16 +33,16 @@
    - 诊断脚本在 `output/temp_scripts/`：`i1_local_tests.py`（CPU 测试，`i1_worker_smoke.py` 冒烟）、`i1_launch.py`（服务器挂载器）、`build_clean_panel.py` / `clean_panel_rescore.py` / `rescore_v2.py`（D1/D2）、`plan_decode.py`（计划约束解码，含自检）、`oracle_eval.py`、`multiseed_full_judgment.py`、`p2_local_analysis.py`、`p2_plan_analysis.py`、`presence_quality.py`、`expert_matrix_analysis.py`。
 4. **数据**：`data/OP13_MULTI_SEED/`（8 run 的全部产物与分析 JSON，含 `RESCORE_V2.json`、`RESCORE_V2_CLEAN.json`）；`data/CYCLE3_DATA/`（含干净面板与判定）。
 5. **服务器脚本约定**：从项目父目录运行（包目录内直接运行会遮蔽 stdlib `queue`）；`/opt/anaconda3/bin/python3`；驱动脚本注意 `${spec#*:}`（`##*:` 会吞掉 `M:`/`E:` 前缀）；argv 用 argparse（勿用 `"--cell F" in sys.argv`）。
-6. **服务器**：`<SERVER_USER>@<SERVER_HOST>:13690`；项目目录 `TokMem_OP8_composable_20261110/`（2026-12-10 快照：transformers 5.0.0 / torch 2.9.1）。GPU 0/1 为本线约定用卡；用户其他研究线（ToolCapsule/SchemaDiff）的进程不可触碰。
+6. **服务器**：`<SERVER_USER>@<SERVER_HOST>:13690`；项目目录 `TokMem_OP8_composable_20261110/`（2026-12-10 快照：transformers 5.0.0 / torch 2.9.1）。**取卡规则（用户 2026-12-11 澄清）：四卡中任意最多两卡，不限定 0/1**；挂前复查空闲显存。用户其他研究线（ToolCapsule/SchemaDiff）的进程不可触碰。
 
-## D3 启动命令（服务器）
+## D3 挂载器（服务器）
 
 ```bash
-/opt/anaconda3/bin/python3 /user_home/<SERVER_USER>/Project/PaperMaker/TokMem_OP8_composable_20261110/i1_launch.py
-# 只判断资源不启动：加 --dry-run；退出码 3 = 显存不足，4 = 已有挂载记录
+# 默认在四卡里挑空闲显存 ≥30GB 的，最多用两卡；退出码 3 = 显存不足，4 = 已有同名挂载记录
+/opt/anaconda3/bin/python3 /user_home/<SERVER_USER>/Project/PaperMaker/TokMem_OP8_composable_20261110/i1_launch.py --dry-run
 ```
 
-产物在 `runs/OP15_I1_LOCAL/S{seed}_{arm}/`（`PREFLIGHT.json`、`TRAIN.json`、`{L,Z,P,N,O}_DEV.jsonl`、`EXIT.json`）。回收后：`clean_panel_rescore.py` 的同一套口径在干净面板上重评。
+进行中的记录：`runs/OP15_I1_LOCAL/LAUNCH_A.json`、`LAUNCH_B.json`；日志 `runs/OP15_I1_LOCAL/logs/`。补跑单个 run 的评测可用 `python -m ...operation_local.worker_local <arm> <seed> --skip-train --cells L,O`。
 
 ## 协作与同步
 

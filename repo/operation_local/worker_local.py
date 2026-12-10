@@ -150,15 +150,22 @@ def main():
     parser.add_argument("--max-steps", type=int, default=0, help="冒烟测试：只跑前 N 步")
     parser.add_argument("--limit", type=int, default=0, help="冒烟测试：只评前 N 题")
     parser.add_argument("--skip-train", action="store_true", help="用已有 checkpoint 只做评测")
+    parser.add_argument("--tag", default="", help="run 目录名后缀（冒烟用，如 _SMOKE）")
+    parser.add_argument("--val-cap", type=int, default=0, help="冒烟测试：验证只取前 N 题")
     args = parser.parse_args()
     cells = [c.strip().upper() for c in args.cells.split(",") if c.strip()]
     assert all(c in CELLS for c in cells), cells
 
-    out = ROOT / "runs" / RUN_NAME / f"S{args.seed}_{args.arm}"
+    name = f"S{args.seed}_{args.arm}{args.tag}"
+    out = ROOT / "runs" / RUN_NAME / name
     out.mkdir(parents=True, exist_ok=True)
-    handle = dict(run_id=f"{RUN_NAME}/S{args.seed}_{args.arm}", pid=os.getpid(),
+    if (out / "EXIT.json").exists() and not args.skip_train:
+        previous = out.with_name(f"{name}_old_{int(time.time())}")    # 上次尝试的产物整体挪开，避免新旧混淆
+        out.rename(previous)
+        out.mkdir()
+    handle = dict(run_id=f"{RUN_NAME}/{name}", pid=os.getpid(),
                   start_ticks=start_ticks(os.getpid()), uid=os.getuid(),
-                  gpu=os.environ.get("CUDA_VISIBLE_DEVICES"))
+                  gpu=os.environ.get("CUDA_VISIBLE_DEVICES"), cells=cells, argv=sys.argv[1:])
     E.write(out / "HANDLE.json", handle)
     started = time.monotonic()
     error = None
@@ -170,13 +177,17 @@ def main():
             W.load_lora(model, torch.load(stage_a, map_location="cpu", weights_only=True)["lora"])
             train, val = W.build_cache(tok)
             local.prepare(train + val, tok)
+            if args.val_cap:
+                val = val[:args.val_cap]
             optimizer = torch.optim.AdamW(params, lr=W.LR, weight_decay=0.01)
             model.eval()
             pre = preflight(S2, model, tok, train[:6], local.layout.token_bytes(tok))
             E.write(out / "PREFLIGHT.json", dict(pre, peak_reserved_GiB=round(torch.cuda.max_memory_reserved() / 2 ** 30, 2)))
             assert pre["passed"], pre
+            torch.cuda.reset_peak_memory_stats()
             info = train_loop(W, S2, model, tok, optimizer, train, val, out, args.seed,
                               started + 259200, writer=_writer(out), max_steps=args.max_steps)
+            info["peak_reserved_GiB_after_train"] = round(torch.cuda.max_memory_reserved() / 2 ** 30, 2)
             E.write(out / "TRAIN.json", info)
         else:
             ckpt = torch.load(out / "checkpoint_final.pt", map_location="cpu", weights_only=True)

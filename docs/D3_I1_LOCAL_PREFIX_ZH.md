@@ -1,6 +1,6 @@
-# D3 设计与就绪状态：I1 字段局部条件前缀（2026-12-10）
+# D3 设计与运行记录：I1 字段局部条件前缀（2026-12-10 设计，2026-12-11 启动）
 
-**状态：代码、测试、挂载器已部署到服务器，尚未启动**——挂载前复查 GPU 0/1 仅剩 3.4 / 2.8GB，按约定停住等待空闲信号。启动只需一条命令（见 §五）。
+**状态：已在 GPU 2 上运行**（四卡中任意最多两卡；2026-12-11 用户澄清取卡范围不限于 0/1）。两道并行：道 A = 种子 20270211（shared → experts，各跑 L/Z/P/N/O 五格），道 B = 种子 20270225（shared → experts，各跑 L/O 两格）。产物回收后用 `output/temp_scripts/i1_analysis.py` 分析。
 
 ## 一、要回答的问题
 
@@ -36,7 +36,7 @@ I1 就是把 (a) 变成可检验的实验：把字段的 composer 状态向量**
 | `repo/operation_local/layout.py` | 纯 Python：顶层键扫描、冒号槽位、推理侧键跟踪、位置映射 |
 | `repo/operation_local/local.py` | I1 训练前向、损失（复用冻结的三区损失各项）、注入式解码、四种干预模式 |
 | `repo/operation_local/worker_local.py` | 训练循环（复用冻结 worker 的调度/学习率/检查点/VAL 选择/stage-A LoRA 加载）、预检、五格评测 |
-| `output/temp_scripts/i1_launch.py` | 服务器端挂载器：只用 GPU 0/1，挂载前复查空闲显存，每卡一个串行 runner |
+| `output/temp_scripts/i1_launch.py` | 服务器端挂载器：四卡中任意最多两卡，挂载前复查空闲显存，每卡一个串行 runner；支持分道挂载 |
 | `output/temp_scripts/i1_local_tests.py` | CPU 测试（真实 tokenizer + 小型随机 Llama） |
 | `output/temp_scripts/i1_worker_smoke.py` | CPU 冒烟：训练循环/检查点/验证/五格评测全链路 |
 
@@ -53,9 +53,9 @@ I1 就是把 (a) 变成可检验的实验：把字段的 composer 状态向量**
 
 T4 抓到过一个真 bug：`build_inputs` 最初把答案 token 的**下标**当成 token id 去查嵌入（训练喂垃圾、推理喂真 token）。这正是前向奇偶测试要防的失配，已修复。
 
-**服务器 CPU 冒烟**：worker 全链路（3 步训练 → 检查点 → 验证 → L/Z/P/N/O 五格）跑通；挂载器 dry-run 正确报告 GPU 0/1 空闲 3425 / 2817 MiB、无合格显卡。
+**服务器 CPU 冒烟**：worker 全链路（3 步训练 → 检查点 → 验证 → L/Z/P/N/O 五格）跑通；挂载器 dry-run 当时正确报告 GPU 0/1 空闲 3425 / 2817 MiB、无合格显卡（那时默认范围还是 0/1）。
 
-**尚未做的**：真实 3B 模型上的 GPU 预检（bf16 下 teacher forcing 与逐步解码的 argmax 一致率）——每个 run 启动时自动执行，不过则该 run 以非零码退出、不产生评测。
+**真实模型冒烟（GPU 2，2026-12-11，786 秒，exit 0）**：GPU 预检通过——teacher forcing 与逐步解码的 argmax 一致率 98.9%（88 位中 87 位），最大绝对差 0.547（bf16 噪声量级）；4 步训练、验证、五格评测全部跑通。未训练时的预期现象：注入位置输出乱码（L 格 2/8），不注入的 N 格反而正常（5/8）——干预确实改变了计算，模型需要通过训练学会从状态位置预测。
 
 ## 四、实验设计
 
@@ -75,14 +75,23 @@ T4 抓到过一个真 bug：`build_inputs` 最初把答案 token 的**下标**�
 - **判读**：若 L 相对 F 无提升，而 Z/P/N 相对 L 明显下降 → 信息被读取但无用，解释 (b) 成立，"专家残差表达"这条路可以放下，转向包含决策或其他信息源；若 Z/P/N 与 L 无差 → 状态被忽略，需要更强的到达机制；若 L 提升、且 experts 臂在 infer/transform 类上超过 shared → 假设得到支持。
 - O 格在干净面板上给出"局部条件前缀能否抬高 95.9% 的上限"。
 
-**预算**：训练约 2.5h/run，自由生成一格约 33min、O 格约 40min（P2 实测）。两卡并行约 9.5h 墙钟（约 19 GPU·h）；单卡约 19h。显存需求按挂载器阈值 30GB/卡。
+**预算（按实测定）**：训练约 1.3h/run（4879 步 × 约 1 秒），四次验证约 15min；训练进程显存约 11GB。种子 1 的 run 另加五格约 3.5h，种子 2 的 run 另加两格约 1.5h。两道并行约 10h 墙钟。
 
-## 五、启动方式
+## 五、挂载器
 
 ```bash
-# 服务器上；挂载器自己复查 GPU 0/1 空闲显存，不足则退出码 3 且不启动
+# 服务器上；默认在四卡里挑空闲显存 ≥30GB 的，最多用两卡，每卡一个串行 runner
 /opt/anaconda3/bin/python3 /user_home/<SERVER_USER>/Project/PaperMaker/TokMem_OP8_composable_20261110/i1_launch.py
-# 只看资源判断：加 --dry-run
+# 只看资源判断：加 --dry-run；退出码 3 = 显存不足，4 = 已有同名挂载记录
+# 分道挂载：--gpus 2 --max-gpus 1 --record LAUNCH_X --jobs '[{"seed":20270225,"arm":"shared","cells":"L,O"}, ...]'
 ```
 
-产物在 `runs/OP15_I1_LOCAL/S{seed}_{arm}/`：`PREFLIGHT.json`、`TRAIN.json`、`UPDATES.jsonl`、`checkpoint_*.pt`、`{L,Z,P,N,O}_DEV.jsonl`、`EVALUATION.json`、`EXIT.json`；日志在 `runs/OP15_I1_LOCAL/logs/`。回收后用 `clean_panel_rescore.py` 的同一套口径在干净面板上重评。
+产物在 `runs/OP15_I1_LOCAL/S{seed}_{arm}/`：`PREFLIGHT.json`、`TRAIN.json`、`UPDATES.jsonl`、`checkpoint_*.pt`、`{L,Z,P,N,O}_DEV.jsonl`、`EVALUATION.json`、`EXIT.json`；日志在 `runs/OP15_I1_LOCAL/logs/`。
+
+## 六、挂载记录与早期观察（2026-12-11）
+
+- **道 A**：`S20270211_shared`（L,Z,P,N,O）→ `S20270211_experts`（L,Z,P,N,O），runner pid 289602。
+- **道 B**：`S20270225_shared`（L,O）→ `S20270225_experts`（L,O），runner pid 317772。
+- 两道同在 GPU 2（与他人 7 个进程共享）：我方每个训练进程约 11GB，步速约 1 秒/步，与独占显卡时相同。
+- **训练动态**：答案交叉熵在最初 100 步明显高于冻结布局（均值 1.22；冻结布局第 100 步为 0.20）——状态位置对基座是陌生的输入；随后迅速回落，第 101–300 步均值 0.145，第 301–600 步 0.077，与冻结布局同级。辅助损失（router / inclusion / copy / bind）在同一步上与冻结 run 逐位相同，说明数据顺序、初始化与损失项一致，只有布局不同。
+- **首个验证点（1219 步，VAL 335 题）**：I1 shared **279**，同种子冻结布局同期 272。训练健康，注入式推理可用。
