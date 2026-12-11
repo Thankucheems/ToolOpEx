@@ -98,7 +98,8 @@ def main():
     for gpu, lane in lanes.items():
         cmd = [PY, "-u", __file__, "--runner-gpu", gpu, "--runner-jobs", json.dumps(lane)]
         with open(RUN / "logs" / f"runner_gpu{gpu}.log", "w") as log:
-            proc = subprocess.Popen(cmd, cwd=PARENT, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+            proc = subprocess.Popen(cmd, cwd=PARENT, stdout=log, stderr=subprocess.STDOUT, start_new_session=True,
+                                    env=dict(os.environ, I1_RECORD=a.record))   # 队列汇总文件名带道名，同卡多道不互相覆盖
         handles.append(dict(pid=proc.pid, start_ticks=start_ticks(proc.pid), gpu=gpu, lane=lane, command=cmd))
     record = dict(at=time.time(), min_free_mib=a.min_free_mib, free_mib=free, runners=handles,
                   cells=dict(L="正常注入", Z="注入零向量", P="注入错位字段状态", N="不注入", O="金标计划+注入"))

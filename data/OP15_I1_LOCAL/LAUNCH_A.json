@@ -1,0 +1,42 @@
+{
+ "at": 1796920477.5658636,
+ "min_free_mib": 30000,
+ "free_mib": {
+  "2": 34013
+ },
+ "runners": [
+  {
+   "pid": 289602,
+   "start_ticks": 273122792,
+   "gpu": "2",
+   "lane": [
+    {
+     "seed": 20270211,
+     "arm": "shared",
+     "cells": "L,Z,P,N,O"
+    },
+    {
+     "seed": 20270211,
+     "arm": "experts",
+     "cells": "L,Z,P,N,O"
+    }
+   ],
+   "command": [
+    "/opt/anaconda3/bin/python3",
+    "-u",
+    "/user_home/<SERVER_USER>/Project/PaperMaker/TokMem_OP8_composable_20261110/i1_launch.py",
+    "--runner-gpu",
+    "2",
+    "--runner-jobs",
+    "[{\"seed\": 20270211, \"arm\": \"shared\", \"cells\": \"L,Z,P,N,O\"}, {\"seed\": 20270211, \"arm\": \"experts\", \"cells\": \"L,Z,P,N,O\"}]"
+   ]
+  }
+ ],
+ "cells": {
+  "L": "正常注入",
+  "Z": "注入零向量",
+  "P": "注入错位字段状态",
+  "N": "不注入",
+  "O": "金标计划+注入"
+ }
+}

@@ -1,0 +1,16 @@
+[
+ {
+  "run": "S20270211_shared",
+  "gpu": "2",
+  "cells": "L,Z,P,N,O",
+  "exit_code": 0,
+  "seconds": 19311
+ },
+ {
+  "run": "S20270211_experts",
+  "gpu": "2",
+  "cells": "L,Z,P,N,O",
+  "exit_code": 0,
+  "seconds": 18799
+ }
+]

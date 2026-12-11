@@ -1,0 +1,1 @@
+{"peak_reserved_GiB_after_train":12.49,"selected":3659,"steps":4879,"validation":[{"class_macro":0.7296048949833928,"n":335,"semantic":283,"step":1219},{"class_macro":0.6624673379057672,"n":335,"semantic":278,"step":2439},{"class_macro":0.7915223518160072,"n":335,"semantic":289,"step":3659},{"class_macro":0.7460189263804954,"n":335,"semantic":288,"step":4879}]}

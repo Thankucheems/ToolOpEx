@@ -176,7 +176,7 @@ schema 有: limit(默认50), price_max(默认250000), sort, offset
 
 ```
 Host: <SERVER_USER>@<SERVER_HOST>
-Port: 13690
+Port: <SERVER_PORT>
 认证: SSH 密钥（BatchMode）
 ```
 

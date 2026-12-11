@@ -10,7 +10,7 @@ import sys
 import time
 from pathlib import Path
 
-HOST, PORT = "<SERVER_USER>@<SERVER_HOST>", 13690
+HOST, PORT = "<SERVER_USER>@<SERVER_HOST>", <SERVER_PORT>
 STATUS = ("/opt/anaconda3/bin/python3 /user_home/<SERVER_USER>/Project/PaperMaker/"
           "TokMem_OP8_composable_20261110/i1_status.py")
 LOG = Path(__file__).with_name("I1_POLL.log")

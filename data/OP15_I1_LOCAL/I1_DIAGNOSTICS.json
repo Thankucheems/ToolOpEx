@@ -1,0 +1,1281 @@
+{
+ "paired": {
+  "全量_I1L_vs_冻结F": {
+   "win": 468,
+   "lose": 319,
+   "net": 149,
+   "pp": 0.9,
+   "p_merged": 0.0,
+   "runs": [
+    "211s  +13(65/52,p=0.27)",
+    "211e  +12(118/106,p=0.46)",
+    "225s  +44(81/37,p=0.00)",
+    "225e  +80(204/124,p=0.00)"
+   ]
+  },
+  "全量_I1L_vs_冻结A": {
+   "win": 388,
+   "lose": 280,
+   "net": 108,
+   "pp": 0.65,
+   "p_merged": 0.0,
+   "runs": [
+    "211s  -10(42/52,p=0.35)",
+    "211e  +50(124/74,p=0.00)",
+    "225s  +17(54/37,p=0.09)",
+    "225e  +51(168/117,p=0.00)"
+   ]
+  },
+  "全量_I1O_vs_冻结O": {
+   "win": 232,
+   "lose": 192,
+   "net": 40,
+   "pp": 0.24,
+   "p_merged": 0.0581,
+   "runs": [
+    "211s   +2(41/39,p=0.91)",
+    "211e  +16(57/41,p=0.13)",
+    "225s  +20(55/35,p=0.04)",
+    "225e   +2(79/77,p=0.94)"
+   ]
+  },
+  "全量_冻结F_vs_冻结A": {
+   "win": 330,
+   "lose": 371,
+   "net": -41,
+   "pp": -0.25,
+   "p_merged": 0.1308,
+   "runs": [
+    "211s  -23(39/62,p=0.03)",
+    "211e  +38(132/94,p=0.01)",
+    "225s  -27(30/57,p=0.01)",
+    "225e  -29(129/158,p=0.10)"
+   ]
+  },
+  "干净_I1L_vs_冻结F": {
+   "win": 341,
+   "lose": 225,
+   "net": 116,
+   "pp": 0.8,
+   "p_merged": 0.0,
+   "runs": [
+    "211s   +3(40/37,p=0.82)",
+    "211e  +38(103/65,p=0.00)",
+    "225s  +55(75/20,p=0.00)",
+    "225e  +20(123/103,p=0.21)"
+   ]
+  },
+  "干净_I1L_vs_冻结A": {
+   "win": 296,
+   "lose": 198,
+   "net": 98,
+   "pp": 0.68,
+   "p_merged": 0.0,
+   "runs": [
+    "211s   +0(33/33,p=1.00)",
+    "211e  +61(105/44,p=0.00)",
+    "225s  +22(40/18,p=0.01)",
+    "225e  +15(118/103,p=0.35)"
+   ]
+  },
+  "干净_I1O_vs_冻结O": {
+   "win": 171,
+   "lose": 129,
+   "net": 42,
+   "pp": 0.29,
+   "p_merged": 0.0178,
+   "runs": [
+    "211s   +3(30/27,p=0.79)",
+    "211e  +17(45/28,p=0.06)",
+    "225s  +36(50/14,p=0.00)",
+    "225e  -14(46/60,p=0.21)"
+   ]
+  },
+  "干净_冻结F_vs_冻结A": {
+   "win": 270,
+   "lose": 288,
+   "net": -18,
+   "pp": -0.12,
+   "p_merged": 0.4718,
+   "runs": [
+    "211s   -3(31/34,p=0.80)",
+    "211e  +23(107/84,p=0.11)",
+    "225s  -33(19/52,p=0.00)",
+    "225e   -5(113/118,p=0.79)"
+   ]
+  }
+ },
+ "anatomy": {
+  "S20270211_shared_Z": {
+   "invalid": 202,
+   "value": 181,
+   "gain": 43
+  },
+  "S20270211_shared_P": {
+   "invalid": 0,
+   "value": 12,
+   "gain": 10
+  },
+  "S20270211_shared_N": {
+   "invalid": 0,
+   "value": 52,
+   "gain": 29
+  },
+  "S20270211_experts_Z": {
+   "invalid": 163,
+   "value": 180,
+   "gain": 29
+  },
+  "S20270211_experts_P": {
+   "invalid": 1,
+   "value": 48,
+   "gain": 16
+  },
+  "S20270211_experts_N": {
+   "invalid": 27,
+   "value": 60,
+   "gain": 35
+  }
+ },
+ "multi": {
+  "S20270211_shared_全部": {
+   "n": 4140,
+   "rate": {
+    "L": 87.1256038647343,
+    "Z": 79.03381642512078,
+    "P": 87.07729468599034,
+    "N": 86.57004830917874
+   },
+   "L_minus": {
+    "Z": 8.091787439613526,
+    "P": 0.048309178743963344,
+    "N": 0.5555555555555571
+   },
+   "same": {
+    "Z": 13.57487922705314,
+    "P": 98.71980676328502,
+    "N": 94.7584541062802
+   }
+  },
+  "S20270211_shared_字段>=2": {
+   "n": 2627,
+   "rate": {
+    "L": 82.94632660829843,
+    "Z": 72.5542443852303,
+    "P": 82.87019413779977,
+    "N": 82.14693566806243
+   },
+   "L_minus": {
+    "Z": 10.39208222306813,
+    "P": 0.07613247049866345,
+    "N": 0.7993909402360089
+   },
+   "same": {
+    "Z": 10.963075751808146,
+    "P": 97.9824895317853,
+    "N": 93.75713741910926
+   }
+  },
+  "S20270211_shared_字段=1": {
+   "n": 1513,
+   "rate": {
+    "L": 94.38202247191012,
+    "Z": 90.28420356906808,
+    "P": 94.38202247191012,
+    "N": 94.24983476536683
+   },
+   "L_minus": {
+    "Z": 4.097818902842036,
+    "P": 0.0,
+    "N": 0.13218770654329148
+   },
+   "same": {
+    "Z": 18.109715796430933,
+    "P": 100.0,
+    "N": 96.49702577660278
+   }
+  },
+  "S20270211_experts_全部": {
+   "n": 4140,
+   "rate": {
+    "L": 87.43961352657004,
+    "Z": 80.0,
+    "P": 86.64251207729468,
+    "N": 86.18357487922705
+   },
+   "L_minus": {
+    "Z": 7.439613526570042,
+    "P": 0.7971014492753596,
+    "N": 1.25603864734299
+   },
+   "same": {
+    "Z": 25.579710144927535,
+    "P": 95.57971014492753,
+    "N": 93.84057971014492
+   }
+  },
+  "S20270211_experts_字段>=2": {
+   "n": 2627,
+   "rate": {
+    "L": 83.25085649029312,
+    "Z": 73.04910544347165,
+    "P": 81.9946707270651,
+    "N": 81.34754472782642
+   },
+   "L_minus": {
+    "Z": 10.201751046821471,
+    "P": 1.256185763228018,
+    "N": 1.9033117624667
+   },
+   "same": {
+    "Z": 21.888085268366957,
+    "P": 93.03387894937191,
+    "N": 91.81575942139322
+   }
+  },
+  "S20270211_experts_字段=1": {
+   "n": 1513,
+   "rate": {
+    "L": 94.71249173826834,
+    "Z": 92.06873760740251,
+    "P": 94.71249173826834,
+    "N": 94.58030403172505
+   },
+   "L_minus": {
+    "Z": 2.6437541308658297,
+    "P": 0.0,
+    "N": 0.13218770654329148
+   },
+   "same": {
+    "Z": 31.989424983476535,
+    "P": 100.0,
+    "N": 97.35624586913417
+   }
+  }
+ },
+ "l_class": {
+  "S20270211_shared_L": {
+   "total": 239,
+   "miss": {
+    "transform": 17,
+    "base_copy": 36,
+    "infer_symbol": 45,
+    "default_omit": 6,
+    "infer_number": 4,
+    "nested_structure": 2
+   },
+   "wrong": {
+    "infer_symbol": 29,
+    "base_copy": 67,
+    "nested_structure": 14,
+    "infer_number": 9,
+    "default_omit": 3,
+    "transform": 7
+   },
+   "fields": {
+    "nested_structure": 1126,
+    "base_copy": 4431,
+    "infer_number": 134,
+    "transform": 257,
+    "infer_symbol": 419,
+    "default_omit": 129
+   },
+   "item_ok": {
+    "nested_structure": [
+     890,
+     910
+    ],
+    "base_copy": [
+     2674,
+     2880
+    ],
+    "infer_number": [
+     96,
+     126
+    ],
+    "transform": [
+     224,
+     245
+    ],
+    "infer_symbol": [
+     296,
+     372
+    ],
+    "default_omit": [
+     118,
+     125
+    ]
+   }
+  },
+  "S20270211_shared_F": {
+   "total": 247,
+   "miss": {
+    "transform": 17,
+    "base_copy": 53,
+    "infer_symbol": 43,
+    "default_omit": 7,
+    "infer_number": 3
+   },
+   "wrong": {
+    "infer_symbol": 29,
+    "base_copy": 70,
+    "infer_number": 7,
+    "nested_structure": 11,
+    "transform": 6,
+    "default_omit": 1
+   },
+   "fields": {
+    "nested_structure": 1126,
+    "base_copy": 4431,
+    "infer_number": 134,
+    "transform": 257,
+    "infer_symbol": 419,
+    "default_omit": 129
+   },
+   "item_ok": {
+    "nested_structure": [
+     891,
+     910
+    ],
+    "base_copy": [
+     2672,
+     2880
+    ],
+    "infer_number": [
+     100,
+     126
+    ],
+    "transform": [
+     225,
+     245
+    ],
+    "infer_symbol": [
+     297,
+     372
+    ],
+    "default_omit": [
+     120,
+     125
+    ]
+   }
+  },
+  "S20270211_experts_L": {
+   "total": 232,
+   "miss": {
+    "transform": 17,
+    "base_copy": 35,
+    "infer_number": 5,
+    "infer_symbol": 42,
+    "default_omit": 6,
+    "nested_structure": 8
+   },
+   "wrong": {
+    "infer_symbol": 30,
+    "base_copy": 47,
+    "infer_number": 5,
+    "default_omit": 2,
+    "nested_structure": 30,
+    "transform": 5
+   },
+   "fields": {
+    "nested_structure": 1126,
+    "base_copy": 4431,
+    "infer_number": 134,
+    "transform": 257,
+    "infer_symbol": 419,
+    "default_omit": 129
+   },
+   "item_ok": {
+    "nested_structure": [
+     878,
+     910
+    ],
+    "base_copy": [
+     2700,
+     2880
+    ],
+    "infer_number": [
+     98,
+     126
+    ],
+    "transform": [
+     226,
+     245
+    ],
+    "infer_symbol": [
+     299,
+     372
+    ],
+    "default_omit": [
+     119,
+     125
+    ]
+   }
+  },
+  "S20270211_experts_F": {
+   "total": 211,
+   "miss": {
+    "base_copy": 36,
+    "default_omit": 11,
+    "infer_symbol": 14,
+    "transform": 7,
+    "infer_number": 1
+   },
+   "wrong": {
+    "infer_symbol": 39,
+    "base_copy": 72,
+    "infer_number": 7,
+    "nested_structure": 15,
+    "transform": 6,
+    "default_omit": 3
+   },
+   "fields": {
+    "nested_structure": 1126,
+    "base_copy": 4431,
+    "infer_number": 134,
+    "transform": 257,
+    "infer_symbol": 419,
+    "default_omit": 129
+   },
+   "item_ok": {
+    "nested_structure": [
+     883,
+     910
+    ],
+    "base_copy": [
+     2661,
+     2880
+    ],
+    "infer_number": [
+     104,
+     126
+    ],
+    "transform": [
+     221,
+     245
+    ],
+    "infer_symbol": [
+     302,
+     372
+    ],
+    "default_omit": [
+     120,
+     125
+    ]
+   }
+  },
+  "S20270225_shared_L": {
+   "total": 245,
+   "miss": {
+    "transform": 18,
+    "base_copy": 41,
+    "infer_symbol": 40,
+    "default_omit": 8,
+    "infer_number": 3
+   },
+   "wrong": {
+    "infer_number": 11,
+    "infer_symbol": 30,
+    "base_copy": 70,
+    "nested_structure": 13,
+    "transform": 8,
+    "default_omit": 3
+   },
+   "fields": {
+    "nested_structure": 1126,
+    "base_copy": 4431,
+    "infer_number": 134,
+    "transform": 257,
+    "infer_symbol": 419,
+    "default_omit": 129
+   },
+   "item_ok": {
+    "nested_structure": [
+     891,
+     910
+    ],
+    "base_copy": [
+     2675,
+     2880
+    ],
+    "infer_number": [
+     96,
+     126
+    ],
+    "transform": [
+     221,
+     245
+    ],
+    "infer_symbol": [
+     297,
+     372
+    ],
+    "default_omit": [
+     117,
+     125
+    ]
+   }
+  },
+  "S20270225_shared_F": {
+   "total": 291,
+   "miss": {
+    "base_copy": 42,
+    "transform": 19,
+    "infer_symbol": 42,
+    "default_omit": 9,
+    "infer_number": 6
+   },
+   "wrong": {
+    "infer_symbol": 29,
+    "base_copy": 76,
+    "nested_structure": 54,
+    "infer_number": 7,
+    "transform": 6,
+    "default_omit": 1
+   },
+   "fields": {
+    "nested_structure": 1126,
+    "base_copy": 4431,
+    "infer_number": 134,
+    "transform": 257,
+    "infer_symbol": 419,
+    "default_omit": 129
+   },
+   "item_ok": {
+    "nested_structure": [
+     869,
+     910
+    ],
+    "base_copy": [
+     2622,
+     2880
+    ],
+    "infer_number": [
+     98,
+     126
+    ],
+    "transform": [
+     221,
+     245
+    ],
+    "infer_symbol": [
+     292,
+     372
+    ],
+    "default_omit": [
+     116,
+     125
+    ]
+   }
+  },
+  "S20270225_experts_L": {
+   "total": 327,
+   "miss": {
+    "transform": 18,
+    "base_copy": 53,
+    "infer_number": 6,
+    "nested_structure": 82,
+    "infer_symbol": 39,
+    "default_omit": 6
+   },
+   "wrong": {
+    "infer_symbol": 28,
+    "base_copy": 57,
+    "nested_structure": 25,
+    "infer_number": 6,
+    "default_omit": 2,
+    "transform": 5
+   },
+   "fields": {
+    "nested_structure": 1126,
+    "base_copy": 4431,
+    "infer_number": 134,
+    "transform": 257,
+    "infer_symbol": 419,
+    "default_omit": 129
+   },
+   "item_ok": {
+    "nested_structure": [
+     840,
+     910
+    ],
+    "base_copy": [
+     2648,
+     2880
+    ],
+    "infer_number": [
+     95,
+     126
+    ],
+    "transform": [
+     224,
+     245
+    ],
+    "infer_symbol": [
+     299,
+     372
+    ],
+    "default_omit": [
+     119,
+     125
+    ]
+   }
+  },
+  "S20270225_experts_F": {
+   "total": 222,
+   "miss": {
+    "base_copy": 30,
+    "default_omit": 12,
+    "infer_symbol": 11,
+    "transform": 5,
+    "infer_number": 2
+   },
+   "wrong": {
+    "infer_symbol": 50,
+    "base_copy": 78,
+    "infer_number": 9,
+    "nested_structure": 14,
+    "transform": 8,
+    "default_omit": 3
+   },
+   "fields": {
+    "nested_structure": 1126,
+    "base_copy": 4431,
+    "infer_number": 134,
+    "transform": 257,
+    "infer_symbol": 419,
+    "default_omit": 129
+   },
+   "item_ok": {
+    "nested_structure": [
+     875,
+     910
+    ],
+    "base_copy": [
+     2614,
+     2880
+    ],
+    "infer_number": [
+     94,
+     126
+    ],
+    "transform": [
+     225,
+     245
+    ],
+    "infer_symbol": [
+     290,
+     372
+    ],
+    "default_omit": [
+     116,
+     125
+    ]
+   }
+  }
+ },
+ "l_by_shape": {
+  "金标字段数=1": [
+   [
+    -2,
+    1655
+   ],
+   [
+    5,
+    1655
+   ],
+   [
+    -2,
+    1655
+   ],
+   [
+    14,
+    1655
+   ]
+  ],
+  "金标字段数=2": [
+   [
+    3,
+    1388
+   ],
+   [
+    36,
+    1388
+   ],
+   [
+    28,
+    1388
+   ],
+   [
+    28,
+    1388
+   ]
+  ],
+  "金标字段数>=3": [
+   [
+    12,
+    1067
+   ],
+   [
+    -29,
+    1067
+   ],
+   [
+    17,
+    1067
+   ],
+   [
+    36,
+    1067
+   ]
+  ],
+  "全部字段为 base_copy": [
+   [
+    26,
+    2162
+   ],
+   [
+    23,
+    2162
+   ],
+   [
+    18,
+    2162
+   ],
+   [
+    87,
+    2162
+   ]
+  ],
+  "含 infer/transform/nested": [
+   [
+    -13,
+    1978
+   ],
+   [
+    -11,
+    1978
+   ],
+   [
+    26,
+    1978
+   ],
+   [
+    -7,
+    1978
+   ]
+  ]
+ },
+ "o_family": {
+  "S20270211_shared_I1": {
+   "fails": 135,
+   "families": 73,
+   "top": [
+    [
+     "find_minimum_rotated_sorted_array",
+     6
+    ],
+    [
+     "open_high_low_close_ohlc_price",
+     5
+    ],
+    [
+     "image_search",
+     5
+    ],
+    [
+     "get_pokemon_move_info",
+     5
+    ],
+    [
+     "verify_plate_number_location",
+     5
+    ],
+    [
+     "ema",
+     5
+    ],
+    [
+     "detail",
+     4
+    ],
+    [
+     "topic_headlines",
+     3
+    ]
+   ]
+  },
+  "S20270211_shared_冻结": {
+   "fails": 138,
+   "families": 68,
+   "top": [
+    [
+     "chi_square_independence_test",
+     7
+    ],
+    [
+     "fights",
+     7
+    ],
+    [
+     "find_minimum_rotated_sorted_array",
+     6
+    ],
+    [
+     "open_high_low_close_ohlc_price",
+     5
+    ],
+    [
+     "image_search",
+     5
+    ],
+    [
+     "get_pokemon_move_info",
+     5
+    ],
+    [
+     "ema",
+     5
+    ],
+    [
+     "detail",
+     4
+    ]
+   ]
+  },
+  "S20270211_experts_I1": {
+   "fails": 120,
+   "families": 57,
+   "top": [
+    [
+     "euclidean_distance",
+     12
+    ],
+    [
+     "chi_square_independence_test",
+     7
+    ],
+    [
+     "find_minimum_rotated_sorted_array",
+     6
+    ],
+    [
+     "open_high_low_close_ohlc_price",
+     5
+    ],
+    [
+     "get_pokemon_move_info",
+     5
+    ],
+    [
+     "image_search",
+     4
+    ],
+    [
+     "verify_plate_number_location",
+     4
+    ],
+    [
+     "detail",
+     4
+    ]
+   ]
+  },
+  "S20270211_experts_冻结": {
+   "fails": 137,
+   "families": 69,
+   "top": [
+    [
+     "open_high_low_close_ohlc_price",
+     7
+    ],
+    [
+     "image_search",
+     6
+    ],
+    [
+     "verify_plate_number_location",
+     6
+    ],
+    [
+     "find_minimum_rotated_sorted_array",
+     6
+    ],
+    [
+     "get_pokemon_move_info",
+     5
+    ],
+    [
+     "ema",
+     5
+    ],
+    [
+     "detail",
+     4
+    ],
+    [
+     "v1_qrcode",
+     3
+    ]
+   ]
+  },
+  "S20270225_shared_I1": {
+   "fails": 137,
+   "families": 68,
+   "top": [
+    [
+     "verify_plate_number_location",
+     6
+    ],
+    [
+     "find_minimum_rotated_sorted_array",
+     6
+    ],
+    [
+     "open_high_low_close_ohlc_price",
+     5
+    ],
+    [
+     "image_search",
+     5
+    ],
+    [
+     "get_pokemon_move_info",
+     5
+    ],
+    [
+     "local_weather_api",
+     5
+    ],
+    [
+     "keyword_search_at_coordinate_point",
+     4
+    ],
+    [
+     "get_date_fact",
+     4
+    ]
+   ]
+  },
+  "S20270225_shared_冻结": {
+   "fails": 173,
+   "families": 72,
+   "top": [
+    [
+     "independent_samples_t_test",
+     21
+    ],
+    [
+     "chi_square_independence_test",
+     7
+    ],
+    [
+     "fights",
+     7
+    ],
+    [
+     "verify_plate_number_location",
+     6
+    ],
+    [
+     "find_minimum_rotated_sorted_array",
+     6
+    ],
+    [
+     "open_high_low_close_ohlc_price",
+     5
+    ],
+    [
+     "image_search",
+     5
+    ],
+    [
+     "get_pokemon_move_info",
+     5
+    ]
+   ]
+  },
+  "S20270225_experts_I1": {
+   "fails": 166,
+   "families": 64,
+   "top": [
+    [
+     "euclidean_distance",
+     41
+    ],
+    [
+     "chi_square_independence_test",
+     10
+    ],
+    [
+     "verify_plate_number_location",
+     6
+    ],
+    [
+     "find_minimum_rotated_sorted_array",
+     6
+    ],
+    [
+     "open_high_low_close_ohlc_price",
+     5
+    ],
+    [
+     "get_pokemon_move_info",
+     5
+    ],
+    [
+     "get_date_fact",
+     4
+    ],
+    [
+     "detail",
+     4
+    ]
+   ]
+  },
+  "S20270225_experts_冻结": {
+   "fails": 152,
+   "families": 72,
+   "top": [
+    [
+     "verify_plate_number_location",
+     6
+    ],
+    [
+     "find_minimum_rotated_sorted_array",
+     6
+    ],
+    [
+     "open_high_low_close_ohlc_price",
+     5
+    ],
+    [
+     "image_search",
+     5
+    ],
+    [
+     "get_pokemon_move_info",
+     5
+    ],
+    [
+     "ema",
+     5
+    ],
+    [
+     "chi_square_independence_test",
+     5
+    ],
+    [
+     "stickers_trending",
+     5
+    ]
+   ]
+  }
+ },
+ "scoring_sens": {
+  "全量": {
+   "S20270211_shared_I1 L": {
+    "v2": 3607,
+    "v2b": 3657,
+    "gain": 50
+   },
+   "S20270211_shared_I1 O": {
+    "v2": 3751,
+    "v2b": 3751,
+    "gain": 0
+   },
+   "S20270211_shared_冻结F": {
+    "v2": 3594,
+    "v2b": 3666,
+    "gain": 72
+   },
+   "S20270211_shared_冻结A": {
+    "v2": 3617,
+    "v2b": 3663,
+    "gain": 46
+   },
+   "S20270211_shared_冻结O": {
+    "v2": 3749,
+    "v2b": 3749,
+    "gain": 0
+   },
+   "S20270211_experts_I1 L": {
+    "v2": 3620,
+    "v2b": 3687,
+    "gain": 67
+   },
+   "S20270211_experts_I1 O": {
+    "v2": 3782,
+    "v2b": 3782,
+    "gain": 0
+   },
+   "S20270211_experts_冻结F": {
+    "v2": 3608,
+    "v2b": 3693,
+    "gain": 85
+   },
+   "S20270211_experts_冻结A": {
+    "v2": 3570,
+    "v2b": 3612,
+    "gain": 42
+   },
+   "S20270211_experts_冻结O": {
+    "v2": 3766,
+    "v2b": 3766,
+    "gain": 0
+   },
+   "S20270225_shared_I1 L": {
+    "v2": 3625,
+    "v2b": 3667,
+    "gain": 42
+   },
+   "S20270225_shared_I1 O": {
+    "v2": 3752,
+    "v2b": 3752,
+    "gain": 0
+   },
+   "S20270225_shared_冻结F": {
+    "v2": 3581,
+    "v2b": 3649,
+    "gain": 68
+   },
+   "S20270225_shared_冻结A": {
+    "v2": 3608,
+    "v2b": 3651,
+    "gain": 43
+   },
+   "S20270225_shared_冻结O": {
+    "v2": 3732,
+    "v2b": 3732,
+    "gain": 0
+   },
+   "S20270225_experts_I1 L": {
+    "v2": 3575,
+    "v2b": 3650,
+    "gain": 75
+   },
+   "S20270225_experts_I1 O": {
+    "v2": 3743,
+    "v2b": 3743,
+    "gain": 0
+   },
+   "S20270225_experts_冻结F": {
+    "v2": 3495,
+    "v2b": 3661,
+    "gain": 166
+   },
+   "S20270225_experts_冻结A": {
+    "v2": 3524,
+    "v2b": 3592,
+    "gain": 68
+   },
+   "S20270225_experts_冻结O": {
+    "v2": 3741,
+    "v2b": 3741,
+    "gain": 0
+   }
+  },
+  "干净": {
+   "S20270211_shared_I1 L": {
+    "v2": 3360,
+    "v2b": 3396,
+    "gain": 36
+   },
+   "S20270211_shared_I1 O": {
+    "v2": 3473,
+    "v2b": 3473,
+    "gain": 0
+   },
+   "S20270211_shared_冻结F": {
+    "v2": 3357,
+    "v2b": 3399,
+    "gain": 42
+   },
+   "S20270211_shared_冻结A": {
+    "v2": 3360,
+    "v2b": 3399,
+    "gain": 39
+   },
+   "S20270211_shared_冻结O": {
+    "v2": 3470,
+    "v2b": 3470,
+    "gain": 0
+   },
+   "S20270211_experts_I1 L": {
+    "v2": 3377,
+    "v2b": 3408,
+    "gain": 31
+   },
+   "S20270211_experts_I1 O": {
+    "v2": 3488,
+    "v2b": 3488,
+    "gain": 0
+   },
+   "S20270211_experts_冻结F": {
+    "v2": 3339,
+    "v2b": 3410,
+    "gain": 71
+   },
+   "S20270211_experts_冻结A": {
+    "v2": 3316,
+    "v2b": 3344,
+    "gain": 28
+   },
+   "S20270211_experts_冻结O": {
+    "v2": 3471,
+    "v2b": 3471,
+    "gain": 0
+   },
+   "S20270225_shared_I1 L": {
+    "v2": 3361,
+    "v2b": 3396,
+    "gain": 35
+   },
+   "S20270225_shared_I1 O": {
+    "v2": 3471,
+    "v2b": 3471,
+    "gain": 0
+   },
+   "S20270225_shared_冻结F": {
+    "v2": 3306,
+    "v2b": 3367,
+    "gain": 61
+   },
+   "S20270225_shared_冻结A": {
+    "v2": 3339,
+    "v2b": 3375,
+    "gain": 36
+   },
+   "S20270225_shared_冻结O": {
+    "v2": 3435,
+    "v2b": 3435,
+    "gain": 0
+   },
+   "S20270225_experts_I1 L": {
+    "v2": 3294,
+    "v2b": 3362,
+    "gain": 68
+   },
+   "S20270225_experts_I1 O": {
+    "v2": 3442,
+    "v2b": 3442,
+    "gain": 0
+   },
+   "S20270225_experts_冻结F": {
+    "v2": 3274,
+    "v2b": 3388,
+    "gain": 114
+   },
+   "S20270225_experts_冻结A": {
+    "v2": 3279,
+    "v2b": 3321,
+    "gain": 42
+   },
+   "S20270225_experts_冻结O": {
+    "v2": 3456,
+    "v2b": 3456,
+    "gain": 0
+   }
+  }
+ }
+}
