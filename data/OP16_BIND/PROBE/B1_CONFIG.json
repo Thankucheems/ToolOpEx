@@ -1,0 +1,12 @@
+{
+ "field_encode": true,
+ "context": 1,
+ "chosen": "B2_d4_param__d4_loss__field_encode",
+ "margin": 0.02,
+ "dev_mass": {
+  "B2_d4_param__d4_loss__field_encode": 0.6771,
+  "B3_d4_param__d4_loss__binder_only": 0.6094,
+  "B4_d4_param__d4_loss__binder_only_unigram": 0.5606
+ },
+ "rule": "DEV 跨度质量最高者；与最高者相差不足 margin 时取优先级高者（B3 > B2 > B4）"
+}

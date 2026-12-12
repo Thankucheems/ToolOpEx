@@ -79,7 +79,7 @@ def main():
             out["probe"] = dict(
                 steps=p["steps"], seconds=p.get("seconds"), b1_config=p.get("b1_config"),
                 cells={c["name"]: dict(dev=c["history"][-1]["dev"], dev_nopos=c["history"][-1].get("dev_nopos"),
-                                       train=c["history"][-1]["train"], tau=c["tau"]) for c in p["cells"]})
+                                       train=c["history"][-1]["train_sample"], tau=c["tau"]) for c in p["cells"]})
         except Exception as exc:
             out["probe"] = dict(err=str(exc)[:100])
     out["workers"], out["launchers"] = count(WORKERS), count(LAUNCHERS)
