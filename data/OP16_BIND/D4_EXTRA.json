@@ -1,0 +1,480 @@
+{
+ "first_token_hit": {
+  "I1 (D3 §5.2)": {
+   "shared": 99.18,
+   "experts": 99.01
+  },
+  "S20270211_experts_VB": 99.22,
+  "S20270211_shared_VB": 99.29,
+  "S20270211_shared_VC": 99.15,
+  "S20270211_shared_VD": 99.33
+ },
+ "same_text": {
+  "D4:S20270211_experts_VB": {
+   "P": 96.67,
+   "G": 93.91
+  },
+  "D4:S20270211_shared_VB": {
+   "P": 97.9,
+   "G": 97.63
+  },
+  "D4:S20270211_shared_VC": {
+   "P": 97.71,
+   "G": 96.71
+  },
+  "D4:S20270211_shared_VD": {
+   "P": 94.06,
+   "G": 95.0
+  },
+  "I1:S20270211_experts": {
+   "P": 95.58,
+   "G": 94.86
+  },
+  "I1:S20270211_shared": {
+   "P": 98.72,
+   "G": 98.07
+  }
+ },
+ "anatomy_L": {
+  "D4:S20270211_experts_VB": {
+   "items": {
+    "ok": 3402,
+    "missing": 25,
+    "wrong": 106,
+    "extra": 57,
+    "mixed": 17,
+    "invalid": 1
+   },
+   "fields": {
+    "missing": 36,
+    "extra": 95,
+    "wrong": 128
+   },
+   "wrong_items": 206
+  },
+  "D4:S20270211_shared_VB": {
+   "items": {
+    "ok": 3402,
+    "mixed": 19,
+    "extra": 60,
+    "wrong": 101,
+    "missing": 25,
+    "invalid": 1
+   },
+   "fields": {
+    "missing": 38,
+    "extra": 96,
+    "wrong": 124
+   },
+   "wrong_items": 206
+  },
+  "D4:S20270211_shared_VC": {
+   "items": {
+    "ok": 3387,
+    "missing": 21,
+    "wrong": 122,
+    "extra": 60,
+    "mixed": 18
+   },
+   "fields": {
+    "missing": 34,
+    "extra": 98,
+    "wrong": 143
+   },
+   "wrong_items": 221
+  },
+  "D4:S20270211_shared_VD": {
+   "items": {
+    "ok": 3405,
+    "missing": 34,
+    "wrong": 91,
+    "extra": 61,
+    "invalid": 2,
+    "mixed": 15
+   },
+   "fields": {
+    "missing": 48,
+    "extra": 96,
+    "wrong": 108
+   },
+   "wrong_items": 203
+  },
+  "I1:S20270211_experts": {
+   "items": {
+    "ok": 3410,
+    "missing": 25,
+    "extra": 59,
+    "wrong": 92,
+    "invalid": 5,
+    "mixed": 17
+   },
+   "fields": {
+    "missing": 36,
+    "extra": 102,
+    "wrong": 119
+   },
+   "wrong_items": 198
+  },
+  "I1:S20270211_shared": {
+   "items": {
+    "ok": 3400,
+    "missing": 27,
+    "wrong": 105,
+    "extra": 55,
+    "mixed": 20,
+    "invalid": 1
+   },
+   "fields": {
+    "missing": 43,
+    "extra": 86,
+    "wrong": 129
+   },
+   "wrong_items": 208
+  },
+  "I1:S20270225_experts": {
+   "items": {
+    "ok": 3365,
+    "extra": 54,
+    "wrong": 101,
+    "invalid": 42,
+    "missing": 31,
+    "mixed": 15
+   },
+   "fields": {
+    "missing": 43,
+    "extra": 83,
+    "wrong": 123
+   },
+   "wrong_items": 243
+  },
+  "I1:S20270225_shared": {
+   "items": {
+    "ok": 3398,
+    "missing": 29,
+    "wrong": 113,
+    "extra": 51,
+    "mixed": 17
+   },
+   "fields": {
+    "missing": 40,
+    "extra": 81,
+    "wrong": 135
+   },
+   "wrong_items": 210
+  }
+ },
+ "family": {
+  "S20270211_shared_VD:L": {
+   "win": 36,
+   "lose": 29,
+   "net": 7,
+   "families_changed": 41,
+   "top": [
+    [
+     "video_search",
+     2
+    ],
+    [
+     "get_draw_result",
+     2
+    ],
+    [
+     "order_by_ascending",
+     2
+    ],
+    [
+     "verify_plate_number_location",
+     2
+    ],
+    [
+     "search_agents",
+     2
+    ]
+   ],
+   "bottom": [
+    [
+     "v1_covid19",
+     -3
+    ],
+    [
+     "short_ticker",
+     -2
+    ],
+    [
+     "getlistings",
+     -2
+    ],
+    [
+     "totd_tracks_by_page",
+     -2
+    ],
+    [
+     "local_weather_api",
+     -2
+    ]
+   ],
+   "positive_total": 32,
+   "top3_share": 0.188
+  },
+  "S20270211_shared_VD:O": {
+   "win": 33,
+   "lose": 17,
+   "net": 16,
+   "families_changed": 33,
+   "top": [
+    [
+     "get_draw_result",
+     2
+    ],
+    [
+     "keyword_search_at_coordinate_point",
+     2
+    ],
+    [
+     "order_by_ascending",
+     2
+    ],
+    [
+     "verify_plate_number_location",
+     2
+    ],
+    [
+     "search_agents",
+     2
+    ]
+   ],
+   "bottom": [
+    [
+     "get_year_fact",
+     -2
+    ],
+    [
+     "v1_mortgagecalculator",
+     -2
+    ],
+    [
+     "totd_tracks_by_page",
+     -2
+    ],
+    [
+     "chi_square_independence_test",
+     -2
+    ],
+    [
+     "kompas_search",
+     -2
+    ]
+   ],
+   "positive_total": 30,
+   "top3_share": 0.2
+  },
+  "S20270211_shared_VB:L": {
+   "win": 24,
+   "lose": 22,
+   "net": 2,
+   "families_changed": 29,
+   "top": [
+    [
+     "euclidean_distance",
+     2
+    ],
+    [
+     "geocodingsearch",
+     2
+    ],
+    [
+     "search_countries_by_idd",
+     2
+    ],
+    [
+     "map_image_get",
+     2
+    ],
+    [
+     "find_n_largest_numbers",
+     1
+    ]
+   ],
+   "bottom": [
+    [
+     "reverse_geocoding",
+     -2
+    ],
+    [
+     "getlistings",
+     -2
+    ],
+    [
+     "fights",
+     -2
+    ],
+    [
+     "short_ticker",
+     -1
+    ],
+    [
+     "mfs_list",
+     -1
+    ]
+   ],
+   "positive_total": 18,
+   "top3_share": 0.333
+  },
+  "S20270211_shared_VB:O": {
+   "win": 16,
+   "lose": 17,
+   "net": -1,
+   "families_changed": 24,
+   "top": [
+    [
+     "euclidean_distance",
+     2
+    ],
+    [
+     "map_image_get",
+     2
+    ],
+    [
+     "find_n_largest_numbers",
+     1
+    ],
+    [
+     "detalhes_empresa",
+     1
+    ],
+    [
+     "playlist_videos",
+     1
+    ]
+   ],
+   "bottom": [
+    [
+     "fights",
+     -3
+    ],
+    [
+     "reverse_geocoding",
+     -2
+    ],
+    [
+     "top_players_by_matchmaking",
+     -1
+    ],
+    [
+     "local_weather_api",
+     -1
+    ],
+    [
+     "mfs_list",
+     -1
+    ]
+   ],
+   "positive_total": 13,
+   "top3_share": 0.385
+  },
+  "S20270211_experts_VB:L": {
+   "win": 28,
+   "lose": 38,
+   "net": -10,
+   "families_changed": 35,
+   "top": [
+    [
+     "euclidean_distance",
+     11
+    ],
+    [
+     "search_countries_by_idd",
+     3
+    ],
+    [
+     "chi_square_independence_test",
+     2
+    ],
+    [
+     "getlistings",
+     1
+    ],
+    [
+     "get_year_fact",
+     1
+    ]
+   ],
+   "bottom": [
+    [
+     "specific_transactions",
+     -4
+    ],
+    [
+     "search_agents",
+     -3
+    ],
+    [
+     "product_id",
+     -3
+    ],
+    [
+     "main_endpoint",
+     -3
+    ],
+    [
+     "stock_get_financial_stmts",
+     -2
+    ]
+   ],
+   "positive_total": 25,
+   "top3_share": 0.64
+  },
+  "S20270211_experts_VB:O": {
+   "win": 18,
+   "lose": 27,
+   "net": -9,
+   "families_changed": 21,
+   "top": [
+    [
+     "euclidean_distance",
+     11
+    ],
+    [
+     "chi_square_independence_test",
+     3
+    ],
+    [
+     "company_balance_sheet",
+     1
+    ],
+    [
+     "map_image_get",
+     1
+    ],
+    [
+     "find_minimum_rotated_sorted_array",
+     1
+    ]
+   ],
+   "bottom": [
+    [
+     "specific_transactions",
+     -4
+    ],
+    [
+     "stock_get_financial_stmts",
+     -3
+    ],
+    [
+     "main_endpoint",
+     -3
+    ],
+    [
+     "image_search",
+     -2
+    ],
+    [
+     "verify_plate_number_location",
+     -2
+    ]
+   ],
+   "positive_total": 17,
+   "top3_share": 0.882
+  }
+ }
+}

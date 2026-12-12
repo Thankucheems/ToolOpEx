@@ -257,6 +257,9 @@ def t7(model, its):
     assert all(summary[c]["n"] == len(dev) for c in "LZPNOG")
     stats = bind.binding_stats(model, dev)
     assert stats["copy_fields"]["with_pos"]["n"] == stats["copy_fields"]["without_pos"]["n"] > 0
+    nrm = stats["stats"]["norms_per_field"]             # composer 状态 = 字段编码 + 证据读取 + 专家输出：范数应各不相同，
+    assert len(set(nrm.values())) == 4 and nrm["composer_state"] <= sum(       # 且合向量的范数不超过各分量范数之和
+        nrm[k] for k in ("field_encode", "evidence_read", "expert_out")) + 1e-3, nrm
     sens = bind.sensitivity(model, tok_global, dev, dev[::2], bind.states_table(model, dev), bind.schema_pairs(dev))
     assert stats["fields"] > 0 and sens
     return dict(b1_mass=[h["train"]["mass"] for h in history], steps=info["steps"], items_without_target=no_target,

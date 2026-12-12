@@ -1,0 +1,1 @@
+{"at": 1797066198.4262278, "gpu": "0", "lane": 1, "command": ["/opt/anaconda3/bin/python3", "-u", "-m", "TokMem_OP8_composable_20261110.operation_bind.worker_bind", "experts", "20270211", "--variant", "I1", "--cells", "G", "--no-diag"]}

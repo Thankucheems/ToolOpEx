@@ -1,0 +1,1 @@
+{"at": 1797066198.4226813, "gpu": "2", "lane": 0, "command": ["/opt/anaconda3/bin/python3", "-u", "/user_home/<SERVER_USER>/Project/PaperMaker/TokMem_OP8_composable_20261110/d4_probe.py", "--seed", "20270211", "--arm", "shared"]}

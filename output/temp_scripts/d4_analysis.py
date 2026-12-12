@@ -234,9 +234,11 @@ def main():
             print(f"  {kind}:{d:22s}" + "".join(parts))
     for d in names("D4"):
         if d in out["g2"] and "free" in out["g2"][d] and "L_minus_G" in out["g2"][d]["free"]:
-            e = out["g2"][d]["free"]["L_minus_G"]["full"]
-            ok = e["diff"] >= G2_FREE and (e["invalid_cell"] - e["invalid_L"]) <= e["win"] / 3
+            f = out["g2"][d]["free"]["L_minus_G"]
+            e = f["full"]
+            ok = e["diff"] >= G2_FREE and (f["invalid_cell"] - f["invalid_L"]) <= e["win"] / 3
             out["g2"][d]["pass_b"] = bool(ok)
+            out["g2"][d]["invalid_delta"] = f["invalid_cell"] - f["invalid_L"]
 
     # ------------------------------------------------------------ 4) G3
     print(f"\n4) G3 端到端（干净面板 v2.1；门槛：L 或 O 对同臂 I1 两种子均值 ≥ +{G3_GAIN}pp）")

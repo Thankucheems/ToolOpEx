@@ -1,0 +1,1 @@
+{"argv":["experts","20270211","--variant","VB","--cells","L,P,O,G"],"b1":{"context":1,"field_encode":true,"source":"probe"},"cells":["L","P","O","G"],"error":null,"exit_code":0,"gpu":"0","pid":2954604,"read":"embedding","run_id":"OP16_BIND/S20270211_experts_VB","seconds":18008.196248782333,"start_ticks":"287996724","uid":1007,"variant":"VB"}

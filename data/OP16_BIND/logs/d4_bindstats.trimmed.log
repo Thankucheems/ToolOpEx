@@ -1,0 +1,6 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+REBIND S20270211_shared_VB {"same_as_old": {"mass_copy": true, "norm_entropy": true, "first_mass": true, "argmax_in_span": true, "att_cos_across_fields": true}, "norms_per_field": {"field_encode": 2.2248, "evidence_read": 0.8487, "expert_out": 0.2253, "composer_state": 2.4697}, "mass_copy": 0.7202, "entropy": 0.1356}
+REBIND S20270211_shared_VC {"same_as_old": {"mass_copy": true, "norm_entropy": true, "first_mass": true, "argmax_in_span": true, "att_cos_across_fields": true}, "norms_per_field": {"field_encode": 2.1626, "evidence_read": 0.6402, "expert_out": 0.2089, "composer_state": 2.3585}, "mass_copy": 0.7199, "entropy": 0.1357}
+REBIND S20270211_shared_VD {"same_as_old": {"mass_copy": true, "norm_entropy": true, "first_mass": true, "argmax_in_span": true, "att_cos_across_fields": true}, "norms_per_field": {"field_encode": 1.4533, "evidence_read": 0.7195, "expert_out": 0.2455, "composer_state": 1.8155}, "mass_copy": 1.0, "entropy": 0.0}
+REBIND S20270211_experts_VB {"same_as_old": {"mass_copy": true, "norm_entropy": true, "first_mass": true, "argmax_in_span": true, "att_cos_across_fields": true}, "norms_per_field": {"field_encode": 2.2362, "evidence_read": 0.8486, "expert_out": 0.216, "composer_state": 2.447}, "mass_copy": 0.7202, "entropy": 0.1356}
+REBIND_EXIT 0

@@ -51,7 +51,7 @@ def job_row(run, name):
             lines = upd.read_text().strip().splitlines()
             last = json.loads(lines[-1]) if lines else {}
             row.update(steps=len(lines), ce=round(last.get("ce", 0), 4), bind=round(last.get("bind", 0), 4),
-                       seconds=round(last.get("seconds", 0)))
+                       train_seconds=round(last.get("seconds", 0)))     # 只是训练循环的耗时；作业总时长在 seconds 里
             row["cells"] = sorted(p.name[:1] for p in d.glob("*_DEV.jsonl"))
         elif (d / "HANDLE.json").exists():
             row["files"] = sorted(p.name for p in d.glob("*.json"))        # 还在预阶段 / 预检 / 载模型

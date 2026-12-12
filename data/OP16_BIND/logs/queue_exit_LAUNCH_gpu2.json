@@ -1,0 +1,26 @@
+[
+ {
+  "name": "PROBE",
+  "gpu": "2",
+  "exit_code": 0,
+  "seconds": 550
+ },
+ {
+  "name": "S20270211_shared_VB",
+  "gpu": "2",
+  "exit_code": 0,
+  "seconds": 18133
+ },
+ {
+  "name": "S20270211_shared_VD",
+  "gpu": "2",
+  "exit_code": 0,
+  "seconds": 18366
+ },
+ {
+  "name": "S20270211_shared_I1",
+  "gpu": "2",
+  "exit_code": 0,
+  "seconds": 2975
+ }
+]

@@ -1,0 +1,1 @@
+{"argv":["shared","20270211","--variant","VC","--cells","L,P,O,G"],"b1":{"context":1,"field_encode":true,"source":"probe"},"cells":["L","P","O","G"],"gpu":"0","pid":2622204,"read":"value","run_id":"OP16_BIND/S20270211_shared_VC","start_ticks":"289798131","uid":1007,"variant":"VC"}

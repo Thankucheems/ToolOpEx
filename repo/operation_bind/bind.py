@@ -383,9 +383,9 @@ def binding_stats(model, items):
                     S["spec_rel_dist"].append(rel(sp[a], sp[b]))
                     S["field_encode_cos"].append(cos(st[a], st[b]))
                     S["field_encode_rel_dist"].append(rel(st[a], st[b]))
-            norms += torch.stack([parts["states"].norm(dim=-1).sum(), parts["read"].norm(dim=-1).sum(),
-                                  (cs - parts["states"] - parts["read"]).norm(dim=-1).sum(), cs.norm(dim=-1).sum()]
-                                 ).double().cpu().sum(0)
+            norms += torch.stack([parts["states"].norm(dim=-1), parts["read"].norm(dim=-1),
+                                  (cs - parts["states"] - parts["read"]).norm(dim=-1), cs.norm(dim=-1)]
+                                 ).double().cpu().sum(1)                        # (4, 字段数) → 四个分量的范数和
         for a in range(len(cs)):
             for b in range(a + 1, len(cs)):
                 S["within_cos_" + ("sameclass" if cls[a] == cls[b] else "diffclass")].append(cos(cs64[a], cs64[b]))
