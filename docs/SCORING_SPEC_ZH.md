@@ -1,6 +1,6 @@
-# 评分口径规范（D1，2026-12-10 定稿）
+# 评分口径规范（D1，2026-12-10 定稿；2026-12-12 修订为 v2.1）
 
-本文件规定自 Round 9 起本研究线采用的评分口径 **v2**，及其与历史冻结口径 **v1** 的关系。实现：`repo/operation_pyramid/scoring_v2.py`（v1 `scoring.py` 原样保留）。
+本文件规定自 Round 9 起本研究线采用的评分口径 **v2** 及其修订 **v2.1**（当前主判据，见 §八），及其与历史冻结口径 **v1** 的关系。实现：`repo/operation_pyramid/scoring_v2.py`（v1 `scoring.py` 原样保留）。
 
 ## 一、主判据 v2
 
@@ -81,4 +81,56 @@ res = S2.evaluate(text, gold, schema)
 - 数值形字符串与数值等价、`'true' ≡ True` 是 v1 既有行为，为保持历史可比而沿用；严格类型检查可用 `strict` 之外的类型审计脚本单独统计（量级很小）。
 - `semantic` 只看单个调用；多调用、调用间依赖不在本口径内（本线任务是单调用）。
 - 本口径只处理"表面惯例"；"金标本身不可由请求+schema 推出"的问题由 D2 干净面板在数据层面解决，评分器不负责。
-- **description 里声明的默认值不在豁免范围**（2026-12-11 D3 发现，待定）：程序层只认 schema 的 `default` 键。DEV 上有四个家族的字段默认值只写在 description 里——`calculate_electric_field.permitivity`（"default is 8.854e-12"）、`independent_samples_t_test.alpha`（"Defaults to 0.05"）、`probability_of_consecutive_rolls.num_sides`（"Defaults to 6"）、`bacterial_growth.doubling_time`（"Defaults to 20"）——共 457 题（干净面板 270 题）。把这类也按"显式填充 ≡ 省略"双向处理时，两个方向都会改判：(a) 金标省略、模型显式写出默认值；(b) 金标写了取默认值的字段、模型省略（如"六面骰"的 `num_sides: 6`）。干净面板上逐 run 的改判数——冻结 F：(a) 23 / 55 / 41 / 105，(b) 19 / 16 / 20 / 9；I1 L：(a) 19 / 12 / 16 / 48，(b) 17 / 19 / 19 / 20。(b) 方向对各格大致相同，(a) 方向因布局与臂而异。这些题的请求里没有"不要填写"一类措辞。涉及自由生成包含决策的布局间对比会因此变号（I1 L − 冻结 F：v2 +0.90pp → −0.05pp；见 `docs/D3_RESULTS_ZH.md` §三）。是否纳入规范待用户决定；O 格（键集合由金标计划约束）不受影响。
+- 模型给金标省略的字段写 `null`（而非省略）不在豁免范围：A 格每 run 约 8 题、E 格 28 题（附注，未采纳；`data/OP13_MULTI_SEED/RESCORE_V21.json`）。
+
+## 八、v2.1 修订（2026-12-12）：description 声明的默认值纳入豁免
+
+**规则**：§一第 2–3 条不变，"schema 默认值"扩为"**字段声明的默认值**" = schema `default` 键 ∪ description 文本里声明的默认值。即：输出多写的字段若等于任一声明的默认值，剥除；金标字段若等于任一声明的默认值，输出省略也判对。
+
+**识别的 description 写法**（`scoring_v2.desc_defaults`）：
+
+| 写法 | 例 | 解析为 |
+|---|---|---|
+| `default(s) [value] (is\|to\|of\|=\|:\|set to) <数值>` | `Defaults to 0.05`、`default is 8.854e-12`、`Defaults to 1e9` | float |
+| 同上，`true` / `false` | `Defaults to False` | bool |
+| 同上，引号字符串（`"` `'` `` ` ``） | `Defaults to "static"` | str |
+| `<引号字符串> (default)` | `"copper" (default) or "aluminum"` | str |
+
+不识别：`defaults to none`（没有显式值；DEV+TRAIN 的 468 个此类字段全部带 `default` 键）、不带引号的裸词。判等沿用 §一的 `value_eq`（`'0.05' ≡ 0.05`、`'false' ≡ False`、`False ≠ 0`）。**与 `default` 键规则一样不看请求文本**；DEV 上相关 270 题的请求里没有"不要填写"一类措辞。
+
+**审计**：DEV + TRAIN 共 2423 个工具、5436 个字段；description 提到 default 且被识别的 1479 个，其中 1464 个本来就带 `default` 键，**落在缺口里的是 17 个字段**（15 个属前三行写法，2 个属第四行），已逐一核对。DEV 上出现其中 4 个：`calculate_electric_field.permitivity`、`independent_samples_t_test.alpha`、`probability_of_consecutive_rolls.num_sides`、`bacterial_growth.doubling_time`——457 题，干净面板 270 题。
+
+**实现**：`evaluate` / `program_layer` / `score_semantic` 新增参数 `desc_defaults`，默认 `True`（v2.1）；`False` 逐题复现 v2——在 54 个历史输出文件、223,560 条输出上验证两种实现在 `desc_defaults=False` 时完全一致。`scoring_v2.VERSION == "v2.1"`。
+
+**历史分数**：v1、v2 口径下的记录照旧不回写。同一批历史输出的重评（`output/temp_scripts/rescore_v21.py`，数据 `data/OP13_MULTI_SEED/RESCORE_V21.json`）：
+
+| 格 | 臂 | 全量 v2 → v2.1（Δpp） | 干净 v2 → v2.1（Δpp） |
+|---|---|---|---|
+| A 裸基座 | shared | 86.98 → 88.36（+1.38） | 92.71 → 93.91（+1.20） |
+| A 裸基座 | experts | 84.96 → 86.89（+1.93） | 90.75 → 92.23（+1.48） |
+| E 预测路由 | shared | 86.76 → 88.50（+1.74） | 92.38 → 93.96（+1.58） |
+| E 预测路由 | experts | 81.46 → 84.98（+3.52） | 87.29 → 90.20（+2.91） |
+| F 金标路由 | shared | 86.81 → 88.64（+1.83） | 92.41 → 94.03（+1.62） |
+| F 金标路由 | experts | 85.71 → 89.12（+3.41） | 91.84 → **94.60**（+2.76） |
+| G 金标许可集 | shared | 89.40 → 90.02（+0.62） | 94.82 → 95.49（+0.67） |
+| G 金标许可集 | experts | 89.81 → 90.30（+0.49） | 95.26 → 95.79（+0.53） |
+| O 金标计划 | shared | 90.49 → 90.66（+0.17） | 95.86 → 96.05（+0.19） |
+| O 金标计划 | experts | 90.66 → 90.81（+0.15） | 96.03 → 96.19（+0.16） |
+
+（冻结 OP13：4 种子均值。）I1（D3，2 种子均值）：L 87.34 / 86.90 → 88.61 / 88.76，干净 93.14 / 92.45 → 94.28 / 93.96；O 90.62 / 90.88 → 90.74 / 90.99，干净 96.23 / 96.04 → 96.37 / 96.12。改判是双向的：模型显式写出金标省略的默认值字段，以及金标写了取默认值的字段而模型省略；后者在自由生成各格每 run 15–27 题、与布局无关。O 格并非完全不受影响（每 run +2–8 题：计划约束下模型仍会提前结束而漏掉取默认值的字段）。
+
+**既有结论在 v2.1 下的状态**（干净面板）：
+
+| 结论 | v2 | v2.1 | 状态 |
+|---|---|---|---|
+| 完美计划下两臂相等（O 格） | +0.17pp | +0.14pp | 不变 |
+| 包含是最大单项头寸（O − A） | +3.15 / +5.28pp | +2.14 / +3.96pp | 方向不变，小约 1pp |
+| 预测路由下 experts 大幅落后（E 格） | −5.09pp | −3.76pp | 方向不变 |
+| 裸基座 experts 落后（A 格） | −1.96pp | −1.68pp | 不变 |
+| **金标路由下 experts 对 shared（F 格）** | **−0.57pp** | **+0.57pp** | **翻转**（四种子皆正，合并 p=0.0001） |
+| I1 L 对冻结 F | +0.80pp | −0.03pp | 持平 |
+
+F 格的翻转来自包含纪律，不是值质量：experts 臂"缺字段"19.8 对 31.5、"多字段"32.2 对 44.5，但"纯值错"98.0 对 85.0（4 run 均值）；在字段全为抄写类的题与含推断/变换/嵌套类的题上增幅相同（各 +0.62pp）。即金标路由下 inclusion 专家改善了包含，**仍未看到专家在自己类别上的值优势**。P1 专家矩阵（F 对 off / shuffle 等）与 P2 计划分析的细格尚未在 v2.1 下重跑，引用时须注明口径。
+
+**自 2026-12-12 起主判据为 v2.1**；需要复现 v2 数字时传 `desc_defaults=False`。Round 9 以前的分数沿用原口径并注明。
+- **description 里声明的默认值**（2026-12-11 D3 发现）：v2 的程序层只认 schema `default` 键，这类字段不在豁免范围。**2026-12-12 已采纳为 v2.1，见 §八。**

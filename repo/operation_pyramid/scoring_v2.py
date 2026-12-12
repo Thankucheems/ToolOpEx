@@ -1,5 +1,5 @@
 
-"""Cycle-3 scoring v2 (adopted 2026-12-10; v1 `scoring.py` stays frozen, history not rewritten).
+"""Cycle-3 scoring v2（2026-12-10 采用；v1 `scoring.py` 原样冻结，历史分数不回写）。
 
 主判据 v2：JSON 值等价 + 显式默认值豁免（双向）。
   - JSON 值等价：**数值按值比较**（30 ≡ 30.0 ≡ 3e1，含数组/对象内部）——JSON 不区分整数/浮点，
@@ -8,6 +8,11 @@
     str() 相等剥除默认值、score_semantic 却用 JSON 规范化比较，gold='True'(str) 遇 schema 默认值
     True(bool) 时任何输出都被判错（DEV 18 题）。
   - `semantic_strictnum`：数值按字面比较的变体（30 ≠ 30.0），仅作透明度对照。
+
+v2.1（2026-12-12）："声明的默认值"扩到 description 文本：schema 没有 default 键、但 description 写了
+"Defaults to 0.05" / "default is 8.854e-12" / 'Defaults to "static"' / '"copper" (default)' 的字段，
+其显式填充同样 ≡ 省略（双向）。evaluate / program_layer / score_semantic 的 desc_defaults=True 为 v2.1，
+False 逐题复现 v2。与 default 键规则一样，不看请求文本。
 
 敏感性附注 conv（逐级叠加，仅作附注，不作主判据）：
   level 1 金标表达式字符串求值（'4 * 60' ≡ 240）
@@ -49,14 +54,62 @@ def strictnum_eq(a, b):
 norm_eq = value_eq
 
 
-def program_layer(gen, schema, eq=value_eq):
-    """Schema filter + strip explicit-default fills, using the scorer's own comparison."""
+VERSION = "v2.1"
+
+# description 文本里声明的默认值（schema 可以没有 default 键）。识别两种写法：
+#   default(s) [value] (is|to|of|=|:|set to) <数值 | true/false | 引号字符串>
+#   "<值>" (default)
+# 不识别：defaults to none（无显式值）、不带引号的裸词。DEV+TRAIN 的 17 个缺口字段里 15 个属第一种、2 个属第二种。
+_DESC_DEFAULT = re.compile(
+    r"\bdefault(?:s)?\b(?:\s+value)?\s*(?:is|to|of|=|:|set\s+to)\s*"
+    r"(?P<v>[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?|true|false|\"[^\"\n]{1,80}\"|'[^'\n]{1,80}'|`[^`\n]{1,80}`)"
+    r"|(?P<w>[\"'`])(?P<s>[^\"'`\n]{1,80})(?P=w)\s*\(\s*default\s*\)", re.I)
+
+
+def desc_defaults(spec):
+    """description 里声明的默认值列表（数值→float，true/false→bool，引号内→str）。"""
+    d = spec.get("description") if isinstance(spec, dict) else None
+    if not isinstance(d, str) or "default" not in d.lower():
+        return []
+    out = []
+    for m in _DESC_DEFAULT.finditer(d):
+        if m.group("w"):
+            out.append(m.group("s"))
+            continue
+        v = m.group("v")
+        if v[0] in "\"'`":
+            out.append(v[1:-1])
+        elif v.lower() == "true":
+            out.append(True)
+        elif v.lower() == "false":
+            out.append(False)
+        else:
+            out.append(float(v))
+    return out
+
+
+def declared_defaults(spec, desc=True):
+    """字段声明的全部默认值：schema 的 default 键（沿用 v2：null 不算）+ description 声明（v2.1）。"""
+    if not isinstance(spec, dict):
+        return []
+    out = [spec["default"]] if "default" in spec and spec["default"] is not None else []
+    return (out + desc_defaults(spec)) if desc else out
+
+
+def _is_default(value, spec, eq, desc):
+    return any(eq(value, d) for d in declared_defaults(spec, desc))
+
+
+def program_layer(gen, schema, eq=value_eq, desc_defaults=True):
+    """Schema filter + strip explicit-default fills, using the scorer's own comparison.
+
+    desc_defaults=True（v2.1）时，等于 description 声明的默认值的显式填充同样剥除；False 复现 v2。"""
     out = {}
     for f, v in (gen or {}).items():
         spec = schema.get(f)
         if spec is None:
             continue
-        if isinstance(spec, dict) and "default" in spec and eq(v, spec["default"]):
+        if _is_default(v, spec, eq, desc_defaults):
             continue
         out[f] = v
     return out
@@ -125,23 +178,20 @@ def conv_eq(a, b, level=3):
     return False
 
 
-def score_semantic(gen, gold, schema, eq=value_eq):
+def score_semantic(gen, gold, schema, eq=value_eq, desc_defaults=True):
     """Exact values under `eq`; explicit default == omitted, both directions."""
     gen = gen or {}
     for f, v in gold.items():
         spec = schema.get(f, {})
-        default = spec.get("default") if isinstance(spec, dict) else None
         if f in gen:
             if not eq(gen[f], v):
                 return False
-        elif not (default is not None and eq(default, v)):
+        elif not _is_default(v, spec, eq, desc_defaults):
             return False
     for f, v in gen.items():
         if f in gold:
             continue
-        spec = schema.get(f, {})
-        default = spec.get("default") if isinstance(spec, dict) else None
-        if default is None or not eq(default, v):
+        if not _is_default(v, schema.get(f, {}), eq, desc_defaults):
             return False
     return True
 
@@ -152,20 +202,23 @@ def score_strict(gen, gold, eq=value_eq):
     return all(eq(gen[f], v) for f, v in gold.items())
 
 
-def evaluate(text, gold, schema):
-    """v2 full evaluation: primary (P1-consistent, JSON value equality) + convention ladder."""
+def evaluate(text, gold, schema, desc_defaults=True):
+    """Full evaluation: primary (P1-consistent, JSON value equality, declared-default exemption) + convention ladder.
+
+    desc_defaults=True 为 v2.1 主判据（2026-12-12 起）；False 逐题复现 v2（2026-12-10）。"""
     raw = parse_output(text)
     valid = raw is not None
     gen = raw or {}
-    processed = program_layer(gen, schema)
+    processed = program_layer(gen, schema, desc_defaults=desc_defaults)
     return dict(
         valid=valid,
-        semantic=score_semantic(processed, gold, schema),
+        semantic=score_semantic(processed, gold, schema, desc_defaults=desc_defaults),
         strict=score_strict(processed, gold),
-        semantic_strictnum=score_semantic(program_layer(gen, schema, strictnum_eq), gold, schema, strictnum_eq),
-        semantic_raw=score_semantic(gen, gold, schema),
-        semantic_conv_l1=score_semantic(gen, gold, schema, lambda a, b: conv_eq(a, b, 1)),
-        semantic_conv_l2=score_semantic(gen, gold, schema, lambda a, b: conv_eq(a, b, 2)),
-        semantic_conv=score_semantic(gen, gold, schema, lambda a, b: conv_eq(a, b, 3)),
-        semantic_conv_l4=score_semantic(gen, gold, schema, lambda a, b: conv_eq(a, b, 4)),
+        semantic_strictnum=score_semantic(program_layer(gen, schema, strictnum_eq, desc_defaults), gold, schema,
+                                          strictnum_eq, desc_defaults),
+        semantic_raw=score_semantic(gen, gold, schema, desc_defaults=desc_defaults),
+        semantic_conv_l1=score_semantic(gen, gold, schema, lambda a, b: conv_eq(a, b, 1), desc_defaults),
+        semantic_conv_l2=score_semantic(gen, gold, schema, lambda a, b: conv_eq(a, b, 2), desc_defaults),
+        semantic_conv=score_semantic(gen, gold, schema, lambda a, b: conv_eq(a, b, 3), desc_defaults),
+        semantic_conv_l4=score_semantic(gen, gold, schema, lambda a, b: conv_eq(a, b, 4), desc_defaults),
     )

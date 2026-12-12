@@ -2,6 +2,8 @@
 
 设计与预注册判读见 `docs/D3_I1_LOCAL_PREFIX_ZH.md`。数据 `data/OP15_I1_LOCAL/`（四个 run 的产物、`I1_ANALYSIS.json`、`I1_DIAGNOSTICS.json`、`STATE_DIAG/`）；分析脚本在 `output/temp_scripts/`：`i1_analysis.py`、`i1_diagnostics.py`（本地），`i1_state_diag.py`、`i1_state_diag2.py`（服务器端只读诊断，自检 `i1_state_diag_selftest.py`），`i1_state_summary.py`（汇总）。
 
+> **评分注记（2026-12-12）**：本文分数为 v2 口径。§三的敏感性处理已采纳为正式口径 v2.1（`docs/SCORING_SPEC_ZH.md` §八）；v2.1 下 I1 L 对冻结 F 为 −0.03pp（干净面板），本文结论不变。
+
 ## 结论先行
 
 1. **运行正常**：2 种子 × 2 臂四个 run 全部 exit 0，各 4879 步、无 NaN，GPU 预检通过，每格 4140 题、无 error 行，产物校验和与服务器一致。

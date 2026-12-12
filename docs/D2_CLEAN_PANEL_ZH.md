@@ -2,6 +2,8 @@
 
 构建器 `output/temp_scripts/build_clean_panel.py`；产物 `data/CYCLE3_DATA/DEV_CLEAN.jsonl`、`TEST_CLEAN_SEALED.jsonl`（各带 `_MANIFEST.json` 与 `*_JUDGMENT.json` 逐题判定）；干净面板重评 `output/temp_scripts/clean_panel_rescore.py` → `data/OP13_MULTI_SEED/RESCORE_V2_CLEAN.json`。评分口径为 D1 的 v2（`docs/SCORING_SPEC_ZH.md`）。
 
+> **评分注记（2026-12-12）**：本文分数为 v2 口径。v2.1（纳入 description 声明的默认值）下的干净面板重评见 `docs/SCORING_SPEC_ZH.md` §八：A 93.91 / 92.23、E 93.96 / 90.20、F 94.03 / 94.60、G 95.49 / 95.79、O 96.05 / 96.19（shared / experts）。面板规则与逐题判定不受评分口径影响。
+
 ## 一、为什么需要
 
 P2 表明：完美计划（O 格）在全量 DEV 上的上限只有 90.5%，残余误差里混有大量**模型无从得知**的东西——未声明的大小写惯例、表达式字符串金标、外部文档里的 ID。只要这些题留在面板里，"值专家有没有用"这个问题就被噪声稀释：专家再好也赢不了抽签题。干净面板的目标是把"金标不可由 请求+schema 推出"的题剔除，让残余误差反映模型能力而非标注抽签。
