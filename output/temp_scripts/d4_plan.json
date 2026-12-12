@@ -1,0 +1,93 @@
+{
+  "name": "OP16_BIND",
+  "lanes": [
+    [
+      {
+        "name": "PROBE",
+        "script": "d4_probe.py",
+        "args": [
+          "--seed",
+          "20270211",
+          "--arm",
+          "shared"
+        ]
+      },
+      {
+        "name": "S20270211_shared_VB",
+        "module": "operation_bind.worker_bind",
+        "argv": [
+          "shared",
+          "20270211",
+          "--variant",
+          "VB",
+          "--cells",
+          "L,P,O,G"
+        ]
+      },
+      {
+        "name": "S20270211_shared_VD",
+        "module": "operation_bind.worker_bind",
+        "argv": [
+          "shared",
+          "20270211",
+          "--variant",
+          "VD",
+          "--cells",
+          "L,P,O,G"
+        ]
+      },
+      {
+        "name": "S20270211_shared_I1",
+        "module": "operation_bind.worker_bind",
+        "argv": [
+          "shared",
+          "20270211",
+          "--variant",
+          "I1",
+          "--cells",
+          "G",
+          "--no-diag"
+        ]
+      }
+    ],
+    [
+      {
+        "name": "S20270211_experts_I1",
+        "module": "operation_bind.worker_bind",
+        "argv": [
+          "experts",
+          "20270211",
+          "--variant",
+          "I1",
+          "--cells",
+          "G",
+          "--no-diag"
+        ]
+      },
+      {
+        "name": "S20270211_experts_VB",
+        "module": "operation_bind.worker_bind",
+        "argv": [
+          "experts",
+          "20270211",
+          "--variant",
+          "VB",
+          "--cells",
+          "L,P,O,G"
+        ]
+      },
+      {
+        "name": "S20270211_shared_VC",
+        "module": "operation_bind.worker_bind",
+        "argv": [
+          "shared",
+          "20270211",
+          "--variant",
+          "VC",
+          "--cells",
+          "L,P,O,G"
+        ]
+      }
+    ]
+  ]
+}

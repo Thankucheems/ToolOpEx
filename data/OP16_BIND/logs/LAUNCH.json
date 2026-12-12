@@ -1,0 +1,152 @@
+{
+ "at": 1797066198.3861244,
+ "plan": {
+  "name": "OP16_BIND",
+  "lanes": [
+   [
+    {
+     "name": "PROBE",
+     "script": "d4_probe.py",
+     "args": [
+      "--seed",
+      "20270211",
+      "--arm",
+      "shared"
+     ]
+    },
+    {
+     "name": "S20270211_shared_VB",
+     "module": "operation_bind.worker_bind",
+     "argv": [
+      "shared",
+      "20270211",
+      "--variant",
+      "VB",
+      "--cells",
+      "L,P,O,G"
+     ]
+    },
+    {
+     "name": "S20270211_shared_VD",
+     "module": "operation_bind.worker_bind",
+     "argv": [
+      "shared",
+      "20270211",
+      "--variant",
+      "VD",
+      "--cells",
+      "L,P,O,G"
+     ]
+    },
+    {
+     "name": "S20270211_shared_I1",
+     "module": "operation_bind.worker_bind",
+     "argv": [
+      "shared",
+      "20270211",
+      "--variant",
+      "I1",
+      "--cells",
+      "G",
+      "--no-diag"
+     ]
+    }
+   ],
+   [
+    {
+     "name": "S20270211_experts_I1",
+     "module": "operation_bind.worker_bind",
+     "argv": [
+      "experts",
+      "20270211",
+      "--variant",
+      "I1",
+      "--cells",
+      "G",
+      "--no-diag"
+     ]
+    },
+    {
+     "name": "S20270211_experts_VB",
+     "module": "operation_bind.worker_bind",
+     "argv": [
+      "experts",
+      "20270211",
+      "--variant",
+      "VB",
+      "--cells",
+      "L,P,O,G"
+     ]
+    },
+    {
+     "name": "S20270211_shared_VC",
+     "module": "operation_bind.worker_bind",
+     "argv": [
+      "shared",
+      "20270211",
+      "--variant",
+      "VC",
+      "--cells",
+      "L,P,O,G"
+     ]
+    }
+   ]
+  ]
+ },
+ "plan_path": "/user_home/<SERVER_USER>/Project/PaperMaker/TokMem_OP8_composable_20261110/d4_plan.json",
+ "min_free_mib": 30000,
+ "free_mib": {
+  "0": 33042,
+  "1": 22868,
+  "2": 34712,
+  "3": 19324
+ },
+ "runners": [
+  {
+   "pid": 2738396,
+   "start_ticks": 287694874,
+   "gpu": "2",
+   "lane": 0,
+   "jobs": [
+    "PROBE",
+    "S20270211_shared_VB",
+    "S20270211_shared_VD",
+    "S20270211_shared_I1"
+   ],
+   "command": [
+    "/opt/anaconda3/bin/python3",
+    "-u",
+    "/user_home/<SERVER_USER>/Project/PaperMaker/TokMem_OP8_composable_20261110/queue_launch.py",
+    "--plan",
+    "/user_home/<SERVER_USER>/Project/PaperMaker/TokMem_OP8_composable_20261110/d4_plan.json",
+    "--lane",
+    "0",
+    "--runner-gpu",
+    "2"
+   ]
+  },
+  {
+   "pid": 2738397,
+   "start_ticks": 287694874,
+   "gpu": "0",
+   "lane": 1,
+   "jobs": [
+    "S20270211_experts_I1",
+    "S20270211_experts_VB",
+    "S20270211_shared_VC"
+   ],
+   "command": [
+    "/opt/anaconda3/bin/python3",
+    "-u",
+    "/user_home/<SERVER_USER>/Project/PaperMaker/TokMem_OP8_composable_20261110/queue_launch.py",
+    "--plan",
+    "/user_home/<SERVER_USER>/Project/PaperMaker/TokMem_OP8_composable_20261110/d4_plan.json",
+    "--lane",
+    "1",
+    "--runner-gpu",
+    "0"
+   ]
+  }
+ ],
+ "deferred": []
+}
