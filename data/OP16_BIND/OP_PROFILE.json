@@ -1,0 +1,122 @@
+{
+ "run": "S20270211_shared_VB",
+ "note": "值错 = 该字段缺失或值不等；O 格 = 金标计划约束解码（包含决策完美）；L 格 = 自由生成；DEV 全量 4140 题",
+ "percent_of_unit_convert": [
+  {
+   "kind": "percent",
+   "dev_fields": 87,
+   "wrong_O": 0
+  },
+  {
+   "kind": "other",
+   "dev_fields": 57,
+   "wrong_O": 9
+  }
+ ],
+ "table": [
+  {
+   "cls": "base_copy",
+   "subtype": "numeric_copy",
+   "train_fields": 14106,
+   "dev_fields": 3326,
+   "wrong_O": 40,
+   "wrong_L": 79
+  },
+  {
+   "cls": "base_copy",
+   "subtype": "case_variant_copy",
+   "train_fields": 12190,
+   "dev_fields": 2053,
+   "wrong_O": 141,
+   "wrong_L": 152
+  },
+  {
+   "cls": "base_copy",
+   "subtype": "partial_copy",
+   "train_fields": 1526,
+   "dev_fields": 210,
+   "wrong_O": 21,
+   "wrong_L": 26
+  },
+  {
+   "cls": "default_omit",
+   "subtype": "bool_choice",
+   "train_fields": 855,
+   "dev_fields": 85,
+   "wrong_O": 2,
+   "wrong_L": 1
+  },
+  {
+   "cls": "default_omit",
+   "subtype": "numeric_other",
+   "train_fields": 277,
+   "dev_fields": 77,
+   "wrong_O": 21,
+   "wrong_L": 30
+  },
+  {
+   "cls": "default_omit",
+   "subtype": "omit_null",
+   "train_fields": 69,
+   "dev_fields": 4,
+   "wrong_O": 4,
+   "wrong_L": 4
+  },
+  {
+   "cls": "infer_number",
+   "subtype": "number_absent",
+   "train_fields": 1523,
+   "dev_fields": 276,
+   "wrong_O": 118,
+   "wrong_L": 124
+  },
+  {
+   "cls": "infer_symbol",
+   "subtype": "string_absent",
+   "train_fields": 4240,
+   "dev_fields": 607,
+   "wrong_O": 130,
+   "wrong_L": 172
+  },
+  {
+   "cls": "nested_structure",
+   "subtype": "type_other",
+   "train_fields": 3071,
+   "dev_fields": 1141,
+   "wrong_O": 20,
+   "wrong_L": 20
+  },
+  {
+   "cls": "transform",
+   "subtype": "unit_convert",
+   "train_fields": 991,
+   "dev_fields": 144,
+   "wrong_O": 9,
+   "wrong_L": 12
+  },
+  {
+   "cls": "transform",
+   "subtype": "date_reformat",
+   "train_fields": 753,
+   "dev_fields": 87,
+   "wrong_O": 0,
+   "wrong_L": 0
+  },
+  {
+   "cls": "transform",
+   "subtype": "computed_pair",
+   "train_fields": 428,
+   "dev_fields": 79,
+   "wrong_O": 15,
+   "wrong_L": 30
+  },
+  {
+   "cls": "transform",
+   "subtype": "num_list",
+   "train_fields": 105,
+   "dev_fields": 1,
+   "wrong_O": 0,
+   "wrong_L": 0
+  }
+ ]
+}

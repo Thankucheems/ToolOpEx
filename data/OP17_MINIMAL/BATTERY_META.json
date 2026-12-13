@@ -1,0 +1,85 @@
+{
+ "note": "底座操作体检集（合成、未见工具）。每题另有一个应省略的可选字段 note。",
+ "n": 116,
+ "ops": {
+  "pct_to_dec": {
+   "title": "百分数 → 小数（请求写 2%，字段要 0.02）",
+   "items": 20,
+   "variants": {
+    "loan": 7,
+    "growth_two_percents": 7,
+    "tax_word_percent": 6
+   }
+  },
+  "dec_to_pct": {
+   "title": "小数 → 百分数数值（请求写 0.02，字段要 2）",
+   "items": 11,
+   "variants": {
+    "deposit": 7,
+    "battery": 4
+   }
+  },
+  "scale_1000": {
+   "title": "千倍换算（2.5 千米 → 2500 米；2500 克 → 2.5 千克；分钟 / 小时换算）",
+   "items": 19,
+   "variants": {
+    "km_to_m": 5,
+    "g_to_kg": 5,
+    "min_to_s": 5,
+    "h_to_min": 4
+   }
+  },
+  "ratio_nonround": {
+   "title": "非整数比例换算（英里→千米、千克→磅、摄氏→华氏；换算式写在字段说明里）",
+   "items": 17,
+   "variants": {
+    "mile_to_km": 6,
+    "kg_to_lb": 5,
+    "c_to_f": 6
+   }
+  },
+  "arith_pair": {
+   "title": "两数四则（相加、相减、相乘）",
+   "items": 10,
+   "variants": {
+    "sum_hours": 4,
+    "budget_left": 3,
+    "price_times_qty": 3
+   }
+  },
+  "percent_of": {
+   "title": "取百分比（15% of 2000 → 300）",
+   "items": 8,
+   "variants": {
+    "discount": 5,
+    "sales_tax": 3
+   }
+  },
+  "date_compact": {
+   "title": "日期重排（September 9, 2015 → 20150909；2015-09-09 → 09/09/2015）",
+   "items": 9,
+   "variants": {
+    "to_yyyymmdd": 5,
+    "to_us": 4
+   }
+  },
+  "case_norm": {
+   "title": "大小写 / 格式规范化（→ 全小写、→ 大写、→ 连字符串）",
+   "items": 13,
+   "variants": {
+    "lower": 4,
+    "lower_dotted": 3,
+    "slug": 3,
+    "upper": 3
+   }
+  },
+  "copy_ctrl": {
+   "title": "对照：直接抄写，请求里有形状相似的干扰信息",
+   "items": 9,
+   "variants": {
+    "among_numbers": 5,
+    "among_strings": 4
+   }
+  }
+ }
+}
