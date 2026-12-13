@@ -4,16 +4,16 @@
 不训练、不改任何 checkpoint。要回答的是：现有底座在各类受控操作上到底错在哪——用来选"最小专家"的靶子。
 
 配置（--configs，逗号分隔）：
-  base_chat  裸底座（LoRA 增量为 0），对话模板提示词，model.generate 贪心
-  base_text  裸底座，栈内原始提示词，runtime.generate
-  stageA     阶段 A 的 LoRA（S{seed}_plain；训练量是阶段 B 的一半），栈内提示词
-  stageB     阶段 B shared 臂的 LoRA + 旁路（S{seed}_shared），栈内提示词，不注入状态
+  base_chat  纯基模（LoRA 增量为 0），对话模板提示词，model.generate 贪心
+  base_text  纯基模，栈内原始提示词，runtime.generate
+  b0         D5 的基座 B0：干净的 q/v LoRA（runs/OP17_MINIMAL/S{seed}_B0），栈内提示词，只有答案损失训出来的
+不用旧的阶段 A / 阶段 B checkpoint：它们是带着旁路训练的，不代表新设计里的基座（用户 2026-12-13）。
 每题记录：操作、变体、目标字段是否正确、对照字段是否正确、整题语义分（v2.1）、是否多填 note、输出文本。
 汇总：按操作 × 配置。产物 runs/OP17_MINIMAL/<配置>_BATTERY.jsonl 与 SUMMARY.json。
 
 用法（服务器，项目父目录）：
   CUDA_VISIBLE_DEVICES=<卡> PYTHONPATH=<deps> /opt/anaconda3/bin/python3 -u \
-      TokMem_OP8_composable_20261110/minimal_probe.py --configs base_chat,base_text,stageA,stageB
+      TokMem_OP8_composable_20261110/minimal_probe.py --configs base_chat,base_text
 不占 GPU 的自检（服务器或本地都行）：python minimal_probe.py --selftest --battery <BATTERY.jsonl>
 """
 import argparse
@@ -88,15 +88,12 @@ def generate(cfg, model, tok, it, W, runtime):
 
 
 def load(cfg, seed, W, ROOT):
-    """裸底座：刚加载的模型里 LoRA 的 b 为 0、copy_mix 为 0，输出即裸底座。"""
+    """纯基模：刚加载的模型里 LoRA 的 b 为 0、copy_mix 为 0，输出即纯基模。"""
     import torch
     model, tok, _ = W.load_model("plain")
-    base = ROOT / "runs" / "OP13_PYRAMID_V1"
-    if cfg == "stageA":
-        W.load_lora(model, torch.load(base / f"S{seed}_plain" / "checkpoint_final.pt", map_location="cpu", weights_only=True)["lora"])
-    elif cfg == "stageB":
-        ck = torch.load(base / f"S{seed}_shared" / "checkpoint_final.pt", map_location="cpu", weights_only=True)
-        model.pyramid.load_state_dict(ck["pyramid"])
+    if cfg == "b0":
+        ck = torch.load(ROOT / "runs" / "OP17_MINIMAL" / f"S{seed}_B0" / "checkpoint_final.pt",
+                        map_location="cpu", weights_only=True)
         W.load_lora(model, ck["lora"])
     elif cfg not in ("base_chat", "base_text"):
         raise SystemExit(f"未知配置 {cfg}")
@@ -125,7 +122,7 @@ def selftest(battery):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--configs", default="base_chat,base_text,stageA,stageB")
+    ap.add_argument("--configs", default="base_chat,base_text")
     ap.add_argument("--seed", type=int, default=20270211)
     ap.add_argument("--battery", default="")
     ap.add_argument("--out", default="")
