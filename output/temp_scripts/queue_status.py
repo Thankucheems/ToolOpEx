@@ -13,7 +13,7 @@ from pathlib import Path
 
 PKG_DIR = Path("/user_home/<SERVER_USER>/Project/PaperMaker/TokMem_OP8_composable_20261110")
 # 模式用 [x] 写法：正则匹配进程名本身，但不匹配"把自己的命令行也写出来"的包装 shell（否则会自匹配）
-WORKERS = "[o]peration_bind.worker_bind|[o]peration_local.worker_local|[d]4_probe.py"
+WORKERS = "[o]peration_bind.worker_bind|[o]peration_local.worker_local|[o]peration_expert.worker_|[d]4_probe.py|[m]inimal_probe.py"
 LAUNCHERS = "[q]ueue_launch.py"
 
 

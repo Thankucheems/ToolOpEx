@@ -3,6 +3,7 @@
 计划文件（JSON）：{"name": "<run 目录名，如 OP16_BIND>", "lanes": [[job, ...], [job, ...]]}，每条道占一张卡、道内串行。
   job = {"name": "<作业名>", "module": "<包内模块，如 operation_bind.worker_bind>", "argv": [...]}
       或 {"name": "<作业名>", "script": "<包根目录下的脚本，如 d4_probe.py>", "args": [...]}        （可选 "dir": 日志与队列汇总所在目录）
+  两类作业都可以带 "env": {名: 值}，追加到该作业的环境变量里（如 D5_MODEL 指向本地盘上的权重副本）。
 
 用法（服务器，任意目录）：
   /opt/anaconda3/bin/python3 queue_launch.py --plan <计划文件> [--dry-run] [--gpus 0,1,2,3] [--max-gpus 2]
@@ -58,7 +59,7 @@ def runner(plan_path, lane_no, gpu, record):
         out = job_dir(plan, job)
         (out / "logs").mkdir(parents=True, exist_ok=True)
         cmd = job_command(job)
-        env = dict(os.environ, CUDA_VISIBLE_DEVICES=gpu, PYTHONPATH=DEPS)
+        env = dict(os.environ, CUDA_VISIBLE_DEVICES=gpu, PYTHONPATH=DEPS, **job.get("env", {}))   # job 可带 env（如 D5_MODEL）
         started = time.time()
         (out / "logs" / f"{job['name']}.START.json").write_text(
             json.dumps(dict(at=started, gpu=gpu, lane=lane_no, command=cmd), ensure_ascii=False), encoding="utf-8")

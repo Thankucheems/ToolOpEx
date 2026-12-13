@@ -1,0 +1,24 @@
+{
+  "name": "OP17_MINIMAL",
+  "lanes": [
+    [
+      {
+        "name": "S20270211_B0",
+        "module": "operation_expert.worker_b0",
+        "argv": [
+          "20270211"
+        ]
+      }
+    ],
+    [
+      {
+        "name": "BASE",
+        "script": "minimal_probe.py",
+        "args": [
+          "--configs",
+          "base_chat,base_text"
+        ]
+      }
+    ]
+  ]
+}

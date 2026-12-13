@@ -1,0 +1,250 @@
+{
+ "note": "D5 构造数据。tools 计的是工具名数（同题材的变体名字不同、字段顺序不同）。",
+ "sizes": {
+  "train": {
+   "items": 1968,
+   "tools": 328
+  },
+  "val": {
+   "items": 180,
+   "tools": 45
+  },
+  "sel": {
+   "items": 480,
+   "tools": 60
+  },
+  "test": {
+   "items": 1440,
+   "tools": 240
+  }
+ },
+ "ops": {
+  "train": {
+   "pct_convert": {
+    "items": 384,
+    "tools": 64,
+    "variants": {
+     "d2p": 199,
+     "p2d": 185
+    }
+   },
+   "unit_convert": {
+    "items": 432,
+    "tools": 72,
+    "variants": {
+     "x1000": 96,
+     "d1000": 96,
+     "x60": 96,
+     "x24": 48,
+     "x7": 48,
+     "kg_to_lb": 48
+    }
+   },
+   "arith_pair": {
+    "items": 384,
+    "tools": 64,
+    "variants": {
+     "sum": 96,
+     "diff": 144,
+     "mul": 48,
+     "div": 48,
+     "percent_of": 48
+    }
+   },
+   "date_reformat": {
+    "items": 384,
+    "tools": 64,
+    "variants": {
+     "written_to_yyyymmdd": 27,
+     "us_to_yyyymmdd": 15,
+     "iso_to_yyyymmdd": 24,
+     "written2_to_yyyymmdd": 30,
+     "us_to_iso": 50,
+     "written_to_iso": 48,
+     "written2_to_iso": 46,
+     "written_to_us": 31,
+     "iso_to_us": 35,
+     "written2_to_us": 30,
+     "written_to_long": 18,
+     "us_to_long": 18,
+     "iso_to_long": 12
+    }
+   },
+   "case_norm": {
+    "items": 384,
+    "tools": 64,
+    "variants": {
+     "lower": 144,
+     "upper": 144,
+     "slug": 96
+    }
+   }
+  },
+  "val": {
+   "pct_convert": {
+    "items": 36,
+    "tools": 9,
+    "variants": {
+     "p2d": 20,
+     "d2p": 16
+    }
+   },
+   "unit_convert": {
+    "items": 36,
+    "tools": 9,
+    "variants": {
+     "kmh_to_ms": 12,
+     "cm_to_in": 12,
+     "x60": 12
+    }
+   },
+   "arith_pair": {
+    "items": 36,
+    "tools": 9,
+    "variants": {
+     "mul": 12,
+     "div": 12,
+     "percent_of": 12
+    }
+   },
+   "date_reformat": {
+    "items": 36,
+    "tools": 9,
+    "variants": {
+     "us_to_yyyymmdd": 3,
+     "written_to_yyyymmdd": 4,
+     "iso_to_yyyymmdd": 4,
+     "written2_to_yyyymmdd": 1,
+     "written_to_us": 5,
+     "iso_to_us": 3,
+     "written2_to_us": 4,
+     "us_to_long": 5,
+     "written_to_long": 3,
+     "iso_to_long": 4
+    }
+   },
+   "case_norm": {
+    "items": 36,
+    "tools": 9,
+    "variants": {
+     "slug": 12,
+     "upper": 12,
+     "lower": 12
+    }
+   }
+  },
+  "sel": {
+   "pct_convert": {
+    "items": 96,
+    "tools": 12,
+    "variants": {
+     "d2p": 38,
+     "p2d": 58
+    }
+   },
+   "unit_convert": {
+    "items": 96,
+    "tools": 12,
+    "variants": {
+     "mile_to_km": 32,
+     "c_to_f": 32,
+     "x100": 32
+    }
+   },
+   "arith_pair": {
+    "items": 96,
+    "tools": 12,
+    "variants": {
+     "diff": 32,
+     "percent_of": 32,
+     "sum": 32
+    }
+   },
+   "date_reformat": {
+    "items": 96,
+    "tools": 12,
+    "variants": {
+     "written2_to_iso": 13,
+     "written_to_iso": 9,
+     "us_to_iso": 10,
+     "written_to_us": 11,
+     "written2_to_us": 13,
+     "iso_to_us": 8,
+     "iso_to_yyyymmdd": 8,
+     "written2_to_yyyymmdd": 9,
+     "written_to_yyyymmdd": 10,
+     "us_to_yyyymmdd": 5
+    }
+   },
+   "case_norm": {
+    "items": 96,
+    "tools": 12,
+    "variants": {
+     "slug": 64,
+     "upper": 32
+    }
+   }
+  },
+  "test": {
+   "pct_convert": {
+    "items": 288,
+    "tools": 48,
+    "variants": {
+     "p2d": 151,
+     "d2p": 137
+    }
+   },
+   "unit_convert": {
+    "items": 288,
+    "tools": 48,
+    "variants": {
+     "ft_to_m": 48,
+     "lb_to_kg": 48,
+     "x3600": 48,
+     "d60": 48,
+     "f_to_c": 48,
+     "d1000": 48
+    }
+   },
+   "arith_pair": {
+    "items": 288,
+    "tools": 48,
+    "variants": {
+     "sum": 96,
+     "percent_of": 48,
+     "diff": 96,
+     "div": 48
+    }
+   },
+   "date_reformat": {
+    "items": 288,
+    "tools": 48,
+    "variants": {
+     "us_to_iso": 24,
+     "written_to_iso": 43,
+     "written2_to_iso": 29,
+     "us_to_long": 37,
+     "iso_to_long": 29,
+     "written_to_long": 30,
+     "iso_to_yyyymmdd": 11,
+     "us_to_yyyymmdd": 15,
+     "written2_to_yyyymmdd": 13,
+     "written_to_yyyymmdd": 9,
+     "written2_to_us": 18,
+     "written_to_us": 13,
+     "iso_to_us": 17
+    }
+   },
+   "case_norm": {
+    "items": 288,
+    "tools": 48,
+    "variants": {
+     "lower": 96,
+     "slug": 96,
+     "upper": 96
+    }
+   }
+  }
+ },
+ "problems": 0
+}

@@ -27,8 +27,16 @@ SERVER_PKG = "TokMem_OP8_composable_20261110"
 LOCAL_REPO = Path(__file__).resolve().parents[2] / "repo"      # 本地布局：<仓库>/output/temp_scripts/本文件
 
 
+def pkg_parent():
+    """以脚本方式运行时，包的父目录不在 sys.path 上（sys.path[0] 是脚本自己的目录）。"""
+    parent = str(Path(__file__).resolve().parent.parent)
+    if parent not in sys.path:
+        sys.path.insert(0, parent)
+
+
 def scoring():
     """评分器：服务器上从部署包导入，本地从 repo/ 导入。"""
+    pkg_parent()
     try:
         from TokMem_OP8_composable_20261110.operation_pyramid import scoring_v2 as S2
     except ImportError:
@@ -38,6 +46,7 @@ def scoring():
 
 
 def stack():
+    pkg_parent()
     from TokMem_OP8_composable_20261110.op_direct.common import E, ROOT
     from TokMem_OP8_composable_20261110.operation_pyramid import items as ITEMS, runtime, worker as W
     return E, ROOT, ITEMS, runtime, W
@@ -80,16 +89,19 @@ def summarize(records):
 
 def generate(cfg, model, tok, it, W, runtime):
     if cfg == "base_chat":
-        ids = tok.apply_chat_template([{"role": "user", "content": it["prompt"]}], add_generation_prompt=True,
-                                      return_tensors="pt").to(model.device)
-        out = model.generate(ids, max_new_tokens=W.MAX_TOKENS, do_sample=False, pad_token_id=tok.eos_token_id)
-        return tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True)
+        enc = tok.apply_chat_template([{"role": "user", "content": it["prompt"]}], add_generation_prompt=True,
+                                      return_tensors="pt", return_dict=True)
+        enc = {k: v.to(model.device) for k, v in enc.items()}
+        out = model.generate(**enc, max_new_tokens=W.MAX_TOKENS, do_sample=False, pad_token_id=tok.eos_token_id)
+        return tok.decode(out[0, enc["input_ids"].shape[1]:], skip_special_tokens=True)
     return runtime.generate(model, tok, it, W.MAX_TOKENS, stops=[tok.eos_token_id])["text"]
 
 
 def load(cfg, seed, W, ROOT):
     """纯基模：刚加载的模型里 LoRA 的 b 为 0、copy_mix 为 0，输出即纯基模。"""
+    import os
     import torch
+    W.MODEL = os.environ.get("D5_MODEL", W.MODEL)   # 共享盘慢时可把权重拷到本地盘，用 D5_MODEL 指过去
     model, tok, _ = W.load_model("plain")
     if cfg == "b0":
         ck = torch.load(ROOT / "runs" / "OP17_MINIMAL" / f"S{seed}_B0" / "checkpoint_final.pt",

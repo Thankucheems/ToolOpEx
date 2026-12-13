@@ -1,6 +1,6 @@
-# 操作专家研究接管入口（2026-12-13 更新，外部审查复核后）
+# 操作专家研究接管入口（2026-12-13 20:10 更新，D5 执行中）
 
-**当前节点**：外部 AI 对 D4 的审查意见已复核（五条全部成立，更正见 `docs/D4_RESULTS_ZH.md` 与历史 §二十八）。**方向（用户 2026-12-13）：回到干净的最小起点**，先验证"专家这种路线能不能生效"。**设计稿 `docs/D5_MINIMAL_EXPERT_DESIGN_ZH.md` 待用户审阅**——由我自行设计（最小结构这一步不请外部 AI，扩展到完整设计时再请）；未写实现，未启动任何 GPU 作业。用户的两点更正：旧基座（带旁路训练的那个）不代表新设计里的基座，不拿它做前置测量，原定的四配置体检不跑；"底座已经全对"只对旧模型成立。
+**当前节点（2026-12-13 20:10）**：**D5 最小操作专家已获批，执行中**。用户同意了结构选型、靶子选法（先量后定）、预算（约 10 GPU 小时）与先启动第 0、1 步；设计稿 `docs/D5_MINIMAL_EXPERT_DESIGN_ZH.md` 已定稿，实现期间补充的事先约定写在该稿 §十二（写于任何结果出来之前）。进度：第 0 步（纯基模推理）已出初步结果，第 1 步（基座 B0）在服务器上训练，预计 12 月 13 日 23:30 到 14 日 00:00 之间跑完；第 2 步（定靶子）等它跑完。详见下面「D5 执行状态」一节。用户的两点更正仍然有效：旧基座（带旁路训练的那个）不代表新设计里的基座，不拿它做前置测量；「底座已经全对」只对旧模型成立。
 
 ## 状态速览
 
@@ -43,15 +43,17 @@
 - 旁路共 6648 万参数（专家 2831 万），是 LoRA 的 29 倍；底座一层前馈网络是 7550 万。
 - 方法说明 `METHOD_DESIGN_ZH.md` 与代码的两处出入：它写"阶段 B 冻结 LoRA"（代码继续更新）、"纯硬路由"（shared 臂是软门控的对照）。
 
-## D5：最小操作专家（设计稿，待审）
+## D5 执行状态（最小操作专家）
 
-- **结构**：基座 B0（新训的干净 q/v LoRA，秩 8，只有答案损失）一次写完调用；专家 = 同一底座 + 自己的 LoRA，只练"读工具说明与请求、写出指定字段的值"；路由器 = 冒号位置隐状态上的线性头；推理时路由器决定是否把某一格交给专家写（切 LoRA → 写值 → 切回 → 继续）。
-- **与旧架构的三处不同**：专家看得到请求；专家直接写值（不是一个可读可不读的向量）；推理时只用预测路由。
-- **对照与判据**：P0 / P1 / D0 / S1 / E-gold / E-pred 六组，加关掉 / 换错的归因检验；四道预注册判据 G-E1–G-E4 写在实现之前（详见设计稿 §七）。
-- **靶子操作**：先量后定（P0 在未见工具上的值正确率 30%–92%、测试字段 ≥ 200、优先自然数据里也有错的）；找不到就加难，不削弱基座。
-- **步骤**：0 纯基模推理（选靶子，格式用两个口径报）→ 1 训 B0 → 2 定靶子、生成构造数据 → 3 训专家与 S1 并单独验收 → 4 路由器与端到端对照。约 10 GPU 小时；第 3 步不过就停。
-- **已备好**：合成操作体检集（`data/OP17_MINIMAL/BATTERY.jsonl`，116 题）与只读探针（`output/temp_scripts/minimal_probe.py`，配置为纯基模的两种提示词与 B0，不用旧 checkpoint；本地与服务器自检通过）。
-- **用户待确认**：结构选型是否符合设想；靶子选法；预算；是否先启动第 0、1 步。
+- **结构**：基座 B0（新训的干净 q/v LoRA，秩 8，只有答案损失）一次写完调用；专家 = 同一底座 + 自己的 LoRA，只练「读工具说明与请求、写出指定字段的值」；路由器 = 冒号位置隐状态上的线性头；推理时路由器决定是否把某一格交给专家写（切 LoRA → 写值 → 切回 → 继续）。与旧架构的三处不同：专家看得到请求；专家直接写值（不是一个可读可不读的向量）；推理时只用预测路由。
+- **对照与判据**：P0 / P1 / D0 / S1 / E-gold / E-pred 六组，加关掉 / 换错的归因检验；判据 G-E1–G-E4 在设计稿 §七，实现口径的补充在该稿 §十二。
+- **代码**（新模块 `repo/operation_expert/`，不改冻结栈）：`b0.py`（基座：训练循环、贪心解码、LoRA 存取与扩秩）、`writer.py`（写值样本、写值训练与单独评测）、`router.py`（冒号位置取特征、线性头、阈值）、`delegate.py`（分派解码与写值时切换 LoRA）、`profile.py`（操作类别判定）、`common.py`（服务器作业共用部分）；服务器作业 `worker_b0.py`（训基座）、`worker_expert.py`（E1 / E2 / S1）、`worker_p1.py`（P1）、`worker_router.py`、`worker_eval.py`（各组端到端评测）。
+- **本地脚本**（`output/temp_scripts/`）：`d5_tests.py`（14 项 CPU 测试，全部通过）、`d5_construct.py`（构造数据生成器，带自检）、`d5_targets.py`（按规则量靶子）、`d5_readout.py`（端到端读数与判据）、`d5_plan_*.json`（挂载计划）。
+- **数据**（`data/OP17_MINIMAL/`）：`BATTERY.jsonl`（原 116 题小体检集）；`CONSTRUCT_{train,val,sel,test}.jsonl`（五个候选操作 × 四个划分，共 4,068 题；四份的工具与句式互不重叠）；`TARGETS.json`（靶子操作——**定靶前是冒烟用的临时值**）。
+- **服务器产物**（`runs/OP17_MINIMAL/`）：`S20270211_B0/`（基座正式训练，GPU 1，19:58 启动）、`S20270211_B0_SMOKE/`（冒烟，通过）、`base_chat_BATTERY.jsonl` / `base_text_BATTERY.jsonl` / `SUMMARY.json`（纯基模在小体检集上）、`RAW_SEL/`（纯基模在构造选靶集上）。权重副本在服务器本地盘 `/tmp/<SERVER_USER>_d5_model`（共享盘当晚极慢；D5 的作业用环境变量 `D5_MODEL` 指过去；**做完要删**）。
+- **已出的初步数字**（只是纯基模在小体检集上的，不是选靶依据）：116 题输出全部是合法 JSON，整题正确 41，被考察字段正确 85；最弱的是非整数比例换算 2 / 17、取百分比 3 / 8、小数→百分数 8 / 11；百分数→小数 20 / 20、日期 9 / 9。
+- **接下来的顺序**：B0 跑完 → 回收 `FINAL_DEV.jsonl` → `d5_targets.py` 量自然开发集、再用 `minimal_probe.py --configs b0` 量构造选靶集 → 按规则重写 `TARGETS.json` → 第 3 步（E1 / E2 / S1，单独验收，不过就停）→ 第 4 步（P1、路由器、六组 + 关掉 / 换错）→ `d5_readout.py` → 报告、历史、交接页。
+- **挂载**：`queue_launch.py --plan <计划>`（计划里的作业可带 `env`，例如 `D5_MODEL`）；挂后用 `queue_status.py --name OP17_MINIMAL --record <记录名>` 确认。
 
 ## 已定稿的评估基础（一律使用）
 
@@ -60,7 +62,7 @@
 
 ## 恢复工作入口
 
-1. **读本目录**：`docs/D4_RESULTS_ZH.md`（先看"更正记录"）→ `docs/RESEARCH_HISTORY_ZH.md` §二十六–二十八 → `docs/protocols/OPERATION_EXPERTS_PROTOCOL_ZH.md`（最初的设想）→ `docs/P0_CODE_AUDIT_ZH.md` → `docs/P1_EXPERT_MATRIX_ZH.md` → `docs/D3_RESULTS_ZH.md` → `docs/SCORING_SPEC_ZH.md`（§八为 v2.1）→ `docs/D2_CLEAN_PANEL_ZH.md`。
+1. **读本目录**：`docs/D5_MINIMAL_EXPERT_DESIGN_ZH.md`（当前实验，§十二是实现口径）→ `docs/D4_RESULTS_ZH.md`（先看"更正记录"）→ `docs/RESEARCH_HISTORY_ZH.md` §二十六–二十九 → `docs/protocols/OPERATION_EXPERTS_PROTOCOL_ZH.md`（最初的设想）→ `docs/P0_CODE_AUDIT_ZH.md` → `docs/P1_EXPERT_MATRIX_ZH.md` → `docs/D3_RESULTS_ZH.md` → `docs/SCORING_SPEC_ZH.md`（§八为 v2.1）→ `docs/D2_CLEAN_PANEL_ZH.md`。
 2. **外部反馈归档**：`EXTERNAL_SURVEY2_FEEDBACK_ZH.md`、`EXTERNAL_SURVEY3_FEEDBACK_ZH.md`；2026-12-13 的 D4 审查意见由用户转述，复核结果在历史 §二十八。
 3. **代码**：冻结栈 `repo/operation_pyramid/`；I1 `repo/operation_local/`；D4 `repo/operation_bind/`。分析脚本在 `output/temp_scripts/`：`op_profile.py`（按操作细类统计值错误）、`d4_analysis.py`、`d4_extra.py`、`d4_bindstats.py`、`d4_probe.py`、`d4_tests.py`、`queue_launch.py` / `queue_status.py` / `queue_poll.py`、`i1_*.py`、`rescore_v21.py` 等。
 4. **数据**：`data/OP16_BIND/`（D4 产物、`D4_ANALYSIS.json`、`D4_EXTRA.json`、`OP_PROFILE.json`）；`data/OP13_MULTI_SEED/`（冻结栈 8 个 run、`RESCORE_V21.json`、`S2027021{1,5}_plain/` 阶段 A 输出）；`data/OP15_I1_LOCAL/`（D3）；`data/CYCLE3_DATA/`。checkpoint（`.pt`）只在服务器。
