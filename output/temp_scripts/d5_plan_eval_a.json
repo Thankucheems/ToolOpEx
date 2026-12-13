@@ -1,0 +1,27 @@
+{
+ "name": "OP17_MINIMAL",
+ "lanes": [
+  [
+   {
+    "name": "EV_EPRED",
+    "module": "operation_expert.worker_eval",
+    "argv": [
+     "EPRED"
+    ],
+    "env": {
+     "D5_MODEL": "/tmp/<SERVER_USER>_d5_model"
+    }
+   },
+   {
+    "name": "EV_P1",
+    "module": "operation_expert.worker_eval",
+    "argv": [
+     "P1"
+    ],
+    "env": {
+     "D5_MODEL": "/tmp/<SERVER_USER>_d5_model"
+    }
+   }
+  ]
+ ]
+}

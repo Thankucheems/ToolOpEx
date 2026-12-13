@@ -1,0 +1,13 @@
+{
+  "name": "OP17_MINIMAL",
+  "lanes": [
+    [
+      {
+        "name": "B0SEL",
+        "script": "minimal_probe.py",
+        "args": ["--configs", "b0", "--battery", "/user_home/<SERVER_USER>/Project/PaperMaker/TokMem_OP8_composable_20261110/runs/OP17_MINIMAL/CONSTRUCT_sel.jsonl", "--out", "/user_home/<SERVER_USER>/Project/PaperMaker/TokMem_OP8_composable_20261110/runs/OP17_MINIMAL/B0_SEL"],
+        "env": {"D5_MODEL": "/tmp/<SERVER_USER>_d5_model"}
+      }
+    ]
+  ]
+}

@@ -77,14 +77,15 @@ def fit(states, n, seed=20270212, epochs=5, lr=1e-3, size=512):
 
 
 def decide_with(router, tau=0.0):
-    """返回 decide(slot, hidden) → key（0 = 不交，k = 第 k 个专家）。最大类概率不足 tau 时不交。"""
+    """返回 decide(slot, hidden) → key（k = 第 k 个专家；None = 不交，与 delegate.decode 的约定一致）。
+    最大类是"不交"、或它的概率不足 tau 时不交。"""
     router.eval()
 
     @torch.inference_mode()
     def decide(slot, hidden):
         prob = router(hidden.to(router.head.weight.device)[None]).softmax(-1)[0]
         k = int(prob.argmax(-1))
-        return k if k and float(prob[k]) >= tau else 0
+        return k if k and float(prob[k]) >= tau else None
     return decide
 
 

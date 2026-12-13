@@ -8,6 +8,8 @@
   * decide 返回 None 时冒号 token 同样已被喂进去，由基座照常写。
 路由器只看请求、工具说明和已经生成的内容；金标路由（D0 / S1 / E-gold）是调用方用标准答案类别构造的 decide，属于诊断。
 """
+import json
+
 import torch
 
 try:                                   # 服务器：包位于 TokMem_OP8_composable_20261110 之下
@@ -76,6 +78,31 @@ def decode(model, tok, item, max_tokens, decide=None, write=None, tbytes=None, c
             prev_len = len(buf)
     return dict(text=tok.decode(gen[:-1] if ended else gen, skip_special_tokens=False), terminated=ended,
                 output_tokens=len(gen), events=events, ids=list(gen))
+
+
+@torch.inference_mode()
+def oracle_check(model, tok, items, tbytes):
+    """拼接自检（评测前跑一次）：金标路径上把每个标量字段都交给"金标写值模块"（返回完整调用里落在值范围内的 token），
+    拼出来的 token 序列必须与金标答案逐 token 相同。依赖服务器端的分词，所以放在服务器上跑。返回检查的字段数。"""
+    checked = 0
+    for it in items:
+        values = json.loads(it["answer"])
+        if len(it["answer_ids"]) < 2 or it["answer_ids"][-1] != tok.eos_token_id:
+            continue
+
+        def want(slot, hidden, values=values, it=it):
+            field = it["schema_fields"][slot]
+            return "gold" if field in values and writer.scalar(values[field]) else None
+
+        def write(key, slot, it=it):
+            return writer.inline_ids(it, it["schema_fields"][slot], tok) or []
+
+        res = decode(model, tok, it, len(it["answer_ids"]), decide=want, write=write, tbytes=tbytes,
+                     choose=lambda step, logits, it=it: it["answer_ids"][step])
+        checked += sum(1 for e in res["events"] if e["key"])
+        if res["ids"] != it["answer_ids"]:
+            raise AssertionError(f"拼接自检失败 {it['query_id']}: {res['text']!r} != {it['answer']!r}")
+    return checked
 
 
 def prompts_of(item, tok):

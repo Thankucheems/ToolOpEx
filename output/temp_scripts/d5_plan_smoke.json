@@ -3,7 +3,7 @@
  "lanes": [
   [
    {
-    "name": "XE1",
+    "name": "T_E1",
     "module": "operation_expert.worker_expert",
     "argv": [
      "E1",
@@ -18,11 +18,12 @@
     ],
     "env": {
      "D5_MODEL": "/tmp/<SERVER_USER>_d5_model",
-     "D5_B0_RUN": "S20270211_B0_SMOKE"
+     "D5_B0_RUN": "S20270211_B0_SMOKE",
+     "D5_MAX_TOKENS": "40"
     }
    },
    {
-    "name": "XE2",
+    "name": "T_E2",
     "module": "operation_expert.worker_expert",
     "argv": [
      "E2",
@@ -37,11 +38,12 @@
     ],
     "env": {
      "D5_MODEL": "/tmp/<SERVER_USER>_d5_model",
-     "D5_B0_RUN": "S20270211_B0_SMOKE"
+     "D5_B0_RUN": "S20270211_B0_SMOKE",
+     "D5_MAX_TOKENS": "40"
     }
    },
    {
-    "name": "XS1",
+    "name": "T_S1",
     "module": "operation_expert.worker_expert",
     "argv": [
      "S1",
@@ -56,11 +58,32 @@
     ],
     "env": {
      "D5_MODEL": "/tmp/<SERVER_USER>_d5_model",
-     "D5_B0_RUN": "S20270211_B0_SMOKE"
+     "D5_B0_RUN": "S20270211_B0_SMOKE",
+     "D5_MAX_TOKENS": "40"
     }
    },
    {
-    "name": "XROUTER",
+    "name": "T_S1B",
+    "module": "operation_expert.worker_expert",
+    "argv": [
+     "S1B",
+     "--tag",
+     "_SMOKE",
+     "--limit",
+     "300",
+     "--lrs",
+     "1e-4",
+     "--epochs",
+     "1"
+    ],
+    "env": {
+     "D5_MODEL": "/tmp/<SERVER_USER>_d5_model",
+     "D5_B0_RUN": "S20270211_B0_SMOKE",
+     "D5_MAX_TOKENS": "40"
+    }
+   },
+   {
+    "name": "T_ROUTER",
     "module": "operation_expert.worker_router",
     "argv": [
      "--tag",
@@ -70,11 +93,12 @@
     ],
     "env": {
      "D5_MODEL": "/tmp/<SERVER_USER>_d5_model",
-     "D5_B0_RUN": "S20270211_B0_SMOKE"
+     "D5_B0_RUN": "S20270211_B0_SMOKE",
+     "D5_MAX_TOKENS": "40"
     }
    },
    {
-    "name": "XP1",
+    "name": "T_P1",
     "module": "operation_expert.worker_p1",
     "argv": [
      "--tag",
@@ -90,11 +114,12 @@
     ],
     "env": {
      "D5_MODEL": "/tmp/<SERVER_USER>_d5_model",
-     "D5_B0_RUN": "S20270211_B0_SMOKE"
+     "D5_B0_RUN": "S20270211_B0_SMOKE",
+     "D5_MAX_TOKENS": "40"
     }
    },
    {
-    "name": "XP0",
+    "name": "E_P0",
     "module": "operation_expert.worker_eval",
     "argv": [
      "P0",
@@ -105,11 +130,12 @@
     ],
     "env": {
      "D5_MODEL": "/tmp/<SERVER_USER>_d5_model",
-     "D5_B0_RUN": "S20270211_B0_SMOKE"
+     "D5_B0_RUN": "S20270211_B0_SMOKE",
+     "D5_MAX_TOKENS": "40"
     }
    },
    {
-    "name": "XP1",
+    "name": "E_P1",
     "module": "operation_expert.worker_eval",
     "argv": [
      "P1",
@@ -120,11 +146,12 @@
     ],
     "env": {
      "D5_MODEL": "/tmp/<SERVER_USER>_d5_model",
-     "D5_B0_RUN": "S20270211_B0_SMOKE"
+     "D5_B0_RUN": "S20270211_B0_SMOKE",
+     "D5_MAX_TOKENS": "40"
     }
    },
    {
-    "name": "XD0",
+    "name": "E_D0",
     "module": "operation_expert.worker_eval",
     "argv": [
      "D0",
@@ -135,11 +162,12 @@
     ],
     "env": {
      "D5_MODEL": "/tmp/<SERVER_USER>_d5_model",
-     "D5_B0_RUN": "S20270211_B0_SMOKE"
+     "D5_B0_RUN": "S20270211_B0_SMOKE",
+     "D5_MAX_TOKENS": "40"
     }
    },
    {
-    "name": "XS1",
+    "name": "E_S1",
     "module": "operation_expert.worker_eval",
     "argv": [
      "S1",
@@ -150,11 +178,28 @@
     ],
     "env": {
      "D5_MODEL": "/tmp/<SERVER_USER>_d5_model",
-     "D5_B0_RUN": "S20270211_B0_SMOKE"
+     "D5_B0_RUN": "S20270211_B0_SMOKE",
+     "D5_MAX_TOKENS": "40"
     }
    },
    {
-    "name": "XEGOLD",
+    "name": "E_S1B",
+    "module": "operation_expert.worker_eval",
+    "argv": [
+     "S1B",
+     "--tag",
+     "_SMOKE",
+     "--limit",
+     "12"
+    ],
+    "env": {
+     "D5_MODEL": "/tmp/<SERVER_USER>_d5_model",
+     "D5_B0_RUN": "S20270211_B0_SMOKE",
+     "D5_MAX_TOKENS": "40"
+    }
+   },
+   {
+    "name": "E_EGOLD",
     "module": "operation_expert.worker_eval",
     "argv": [
      "EGOLD",
@@ -165,11 +210,12 @@
     ],
     "env": {
      "D5_MODEL": "/tmp/<SERVER_USER>_d5_model",
-     "D5_B0_RUN": "S20270211_B0_SMOKE"
+     "D5_B0_RUN": "S20270211_B0_SMOKE",
+     "D5_MAX_TOKENS": "40"
     }
    },
    {
-    "name": "XEPRED",
+    "name": "E_EPRED",
     "module": "operation_expert.worker_eval",
     "argv": [
      "EPRED",
@@ -182,11 +228,12 @@
     ],
     "env": {
      "D5_MODEL": "/tmp/<SERVER_USER>_d5_model",
-     "D5_B0_RUN": "S20270211_B0_SMOKE"
+     "D5_B0_RUN": "S20270211_B0_SMOKE",
+     "D5_MAX_TOKENS": "40"
     }
    },
    {
-    "name": "XOFF",
+    "name": "E_OFF",
     "module": "operation_expert.worker_eval",
     "argv": [
      "OFF",
@@ -197,11 +244,12 @@
     ],
     "env": {
      "D5_MODEL": "/tmp/<SERVER_USER>_d5_model",
-     "D5_B0_RUN": "S20270211_B0_SMOKE"
+     "D5_B0_RUN": "S20270211_B0_SMOKE",
+     "D5_MAX_TOKENS": "40"
     }
    },
    {
-    "name": "XSWAP",
+    "name": "E_SWAP",
     "module": "operation_expert.worker_eval",
     "argv": [
      "SWAP",
@@ -212,7 +260,8 @@
     ],
     "env": {
      "D5_MODEL": "/tmp/<SERVER_USER>_d5_model",
-     "D5_B0_RUN": "S20270211_B0_SMOKE"
+     "D5_B0_RUN": "S20270211_B0_SMOKE",
+     "D5_MAX_TOKENS": "40"
     }
    }
   ]

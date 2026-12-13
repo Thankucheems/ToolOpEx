@@ -1,0 +1,55 @@
+{
+ "name": "OP17_MINIMAL",
+ "lanes": [
+  [
+   {
+    "name": "E1",
+    "module": "operation_expert.worker_expert",
+    "argv": [
+     "E1"
+    ],
+    "env": {
+     "D5_MODEL": "/tmp/<SERVER_USER>_d5_model"
+    }
+   },
+   {
+    "name": "E2",
+    "module": "operation_expert.worker_expert",
+    "argv": [
+     "E2"
+    ],
+    "env": {
+     "D5_MODEL": "/tmp/<SERVER_USER>_d5_model"
+    }
+   },
+   {
+    "name": "S1B",
+    "module": "operation_expert.worker_expert",
+    "argv": [
+     "S1B"
+    ],
+    "env": {
+     "D5_MODEL": "/tmp/<SERVER_USER>_d5_model"
+    }
+   },
+   {
+    "name": "S1",
+    "module": "operation_expert.worker_expert",
+    "argv": [
+     "S1"
+    ],
+    "env": {
+     "D5_MODEL": "/tmp/<SERVER_USER>_d5_model"
+    }
+   },
+   {
+    "name": "P1",
+    "module": "operation_expert.worker_p1",
+    "argv": [],
+    "env": {
+     "D5_MODEL": "/tmp/<SERVER_USER>_d5_model"
+    }
+   }
+  ]
+ ]
+}

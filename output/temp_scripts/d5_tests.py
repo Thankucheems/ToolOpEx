@@ -328,6 +328,8 @@ def t12_writer(model, its):
     assert writer.parse_value(" 0.02") == 0.02 and writer.parse_value(" true") is True
     assert writer.parse_value(' "a b', "a b") == "a b" and writer.parse_value(' "a b"') == "a b"
     assert writer.parse_value("x y z") is None and writer.parse_value("x y z", "x") is None
+    assert writer.parse_value(" 0.75,") is None and writer.parse_value(" 0.75 and more") is None    # 值后面有别的内容 = 失败
+    assert writer.parse_value(' "a b", ') is None and writer.parse_value(" 0.75 \n") == 0.75
     assert writer.correct(0.02, 0.02, S2) and not writer.correct(0.02, 0.03, S2) and not writer.correct([1], [1], S2)
     return dict(pairs=len(pairs), kinds=sorted(kinds), text_vs_token_rule=match, ce=ces, accuracy=dict(total))
 
@@ -345,7 +347,11 @@ def t13_router_and_chain(model, its):
     assert len(probs) == len(states) and all(abs(float(p.sum()) - 1) < 1e-5 for p in probs)
     decide = router.decide_with(net)
     got = [decide(s, h) for h, s, _ in states]
-    assert all(k in (0, 1, 2) for k in got) and set(got) != {0}, set(got)
+    assert all(k in (None, 1, 2) for k in got) and set(got) != {None}, set(got)     # 不交 = None（decode 的约定）
+    for tau in (0.3, 0.5, 0.7, 0.9):                       # 阈值只可能让更多字段变成"不交"
+        gated = [router.decide_with(net, tau)(s, h) for h, s, _ in states]
+        assert all(g is None or g == k for g, k in zip(gated, got))
+    assert all(k is None for k in [router.decide_with(net, 1.5)(s, h) for h, s, _ in states])
     before = b0.lora_state(model)
     pairs = [writer.pair(it, f, tok_global) for it in its[:40] for _, f in scalar_fields(it)]
     m = fresh(tok_global)
@@ -368,8 +374,15 @@ def t13_router_and_chain(model, its):
         assert all(e.get("tokens", 0) >= 0 and "tokens" in e for e in res["events"])    # 每次都真的调用了写值模块
         assert all(torch.equal(b0.lora_state(model)[k], before[k]) for k in before)     # 解码结束后是基座的 LoRA
     assert delegated > 0
-    return dict(states=len(states), loss=[round(l["loss"], 3) for l in log], delegated=delegated,
-                predicted=sorted(set(got)))
+    routed = 0                                            # 路由器自己的 decide 直接接进 decode（不交时不能报错）：
+    for it in its[:6]:                                    # 服务器冒烟抓到过约定不一致——路由器用 0 表示不交，decode 只认 None
+        w = delegate.Writers(model, tok_global, {1: expert, 2: perturbed(model, 0.5)}, delegate.prompts_of(it, tok_global))
+        res = delegate.decode(model, tok_global, it, 80, decide=router.decide_with(net), write=w, tbytes=tbytes_global,
+                              choose=choose)
+        assert all(e["key"] in (None, 1, 2) for e in res["events"])
+        routed += sum(1 for e in res["events"] if e["key"])
+    return dict(states=len(states), loss=[round(l["loss"], 3) for l in log], delegated=delegated, routed=routed,
+                predicted=sorted(str(k) for k in set(got)))
 
 
 def t14_profile():
@@ -389,9 +402,60 @@ def t14_profile():
     assert PF.op_of(row, "rate") == "pct_convert" and PF.op_of(row, "principal") is None
     assert PF.op_of(dict(row, _op="pct_convert", _targets=["rate"]), "rate") == "pct_convert"
     assert PF.op_of(dict(row, _op="pct_convert", _targets=["principal"]), "rate") is None
+    geo = dict(row, query="Geocode Berlin in Germany for user 2043.", arguments={"city": "berlin", "country": "Germany"},
+               tool=dict(name="g", description="d", parameters={"city": {"type": "str", "description": "lowercase"},
+                                                                "country": {"type": "str", "description": "as written"}}))
+    assert PF.op_of(geo, "city") == "case_norm" and PF.op_of(geo, "country") is None     # 改了大小写的才算规范化
+    assert set(PF.SELECTABLE) <= set(PF.CANDIDATES)
     counts = collections.Counter(PF.natural(r, f) for r in rows for f in PF.scalar_fields(r))
     assert counts["case_variant_copy"] > 20 and counts["verbatim_copy"] == 0     # 规则标注器把原样抄的字符串也算进 case_variant_copy
     return dict(fields=sum(counts.values()), copy_strings=counts["case_variant_copy"])
+
+
+def t15_oracle_check(model, its):
+    """评测前的拼接自检在本地也能过：金标路径 + 金标写值模块 → 与金标答案逐 token 相同。"""
+    n = delegate.oracle_check(model, tok_global, its[:10], tbytes_global)
+    assert n == sum(len(scalar_fields(it)) for it in its[:10]), n
+    return dict(checked_fields=n, items=len(its[:10]))
+
+
+def t16_gold_route(its):
+    """金标路由（评测作业用标准答案的操作类别造判断函数）：金标里省略的字段不能报错——服务器冒烟第二轮
+    所有金标路由的组都栽在这上面（KeyError）；只给靶子操作的字段派专家；换错时给另一个专家；
+    构造数据按 _op / _targets 判。最后把判断函数直接接进分派解码走一遍。"""
+    from operation_expert import profile as PF, worker_eval as WE
+    rows = T.rows("TRAIN", 120)
+    items = [ITEMS.tokenize_item(ITEMS.build_item(r, tok_global), tok_global) for r in rows]
+    omitted = sum(1 for it in items for f in it["schema_fields"] if f not in json.loads(it["answer"]))
+    assert omitted > 0, "这批题里要有金标省略的字段，才测得到这种情况"
+    common = collections.Counter(PF.op_of(it, f) for it in items for f in PF.scalar_fields(it))
+    ops = [op for op, _ in common.most_common() if op in PF.SELECTABLE][:2]
+    assert len(ops) == 2, common
+    routed = 0
+    for it in items:
+        values = json.loads(it["answer"])
+        decide = {k: WE.gold_route(it, ops, PF, k) for k in ("normal", "swap", "base")}
+        for slot, field in enumerate(it["schema_fields"]):
+            op = PF.op_of(it, field) if field in values and writer.scalar(values[field]) else None
+            want = ops.index(op) + 1 if op in ops else None
+            assert decide["normal"](slot, None) == want, (it["query_id"], field, op)
+            assert decide["swap"](slot, None) == (3 - want if want else None)
+            assert decide["base"](slot, None) == ("base" if want else None)
+            routed += int(bool(want))
+    assert routed > 0
+    rows = [json.loads(line) for line in open(ROOT + "/data/OP17_MINIMAL/CONSTRUCT_val.jsonl", encoding="utf-8")]
+    it = ITEMS.tokenize_item(ITEMS.build_item(rows[0], tok_global), tok_global)
+    it.update({k: rows[0][k] for k in ("_op", "_variant", "_targets", "_controls")})
+    ops = [it["_op"], "case_norm"]
+    decide = WE.gold_route(it, ops, PF, "normal")
+    for slot, field in enumerate(it["schema_fields"]):
+        assert decide(slot, None) == (1 if field in it["_targets"] else None), field
+    model = fresh(tok_global)
+    seen = []
+    res = delegate.decode(model, tok_global, items[0], 80, decide=lambda slot, hidden: seen.append(slot) or None,
+                          tbytes=tbytes_global)
+    assert seen == [e["slot"] for e in res["events"]] and all(e["key"] is None for e in res["events"])
+    return dict(items=len(items), omitted_fields=omitted, ops=ops, routed=routed, events=len(seen))
 
 
 tok_global, tbytes_global, model_global = None, None, None
@@ -419,6 +483,8 @@ def main():
     r["T12"] = t12_writer(model, its); print("T12 写值样本与训练", r["T12"])
     r["T13"] = t13_router_and_chain(model, its); print("T13 路由器与全链路", r["T13"])
     r["T14"] = t14_profile(); print("T14 类别判定", r["T14"])
+    r["T15"] = t15_oracle_check(fresh(tok_global), its); print("T15 拼接自检", r["T15"])
+    r["T16"] = t16_gold_route(its); print("T16 金标路由", r["T16"])
     print("全部通过")
 
 

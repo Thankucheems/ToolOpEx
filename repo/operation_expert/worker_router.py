@@ -54,7 +54,7 @@ def run(args, out, started):
 
     train_states, y = collect(items)
     counts = collections.Counter(y)
-    net, log = router.fit([(h, c) for h, c in zip(train_states, y)], len(ops) + 1, seed=args.seed)
+    net, log = router.fit([(h[0], c) for h, c in zip(train_states, y)], len(ops) + 1, seed=args.seed)
     val_states, yv = collect(val_items)
     probs = router.probabilities(net, val_states)
     argmax = [int(p.argmax()) for p in probs]
@@ -67,12 +67,19 @@ def run(args, out, started):
     tau = max(table, key=lambda t: (table[t]["macro_f1"], t))
     torch.save(dict(state=net.state_dict(), tau=tau, ops=ops, hidden=int(net.head.in_features), n=len(ops) + 1),
                out / "router.pt")
+    dev_states, yd = collect(common.cut(common.natural_dev(tok), args.limit))        # DEV 上的路由诊断（金标前缀下）
+    dev_probs = router.probabilities(net, dev_states)
+    dev_pred = [k if k and float(p[k]) >= tau else 0 for p, k in zip(dev_probs, [int(p.argmax()) for p in dev_probs])]
+    dev = dict(states=len(yd), label_counts=dict(collections.Counter(yd)),
+               at_tau={k: prf(yd, dev_pred, k) for k in range(len(ops) + 1)},
+               argmax={k: prf(yd, [int(p.argmax()) for p in dev_probs], k) for k in range(len(ops) + 1)},
+               delegated=sum(1 for k in dev_pred if k))
     info = dict(ops=ops, train_items=len(items), train_states=len(y), train_label_counts=dict(counts), loss=log,
                 val_items=len(val_items), val_states=len(yv), val_label_counts=dict(collections.Counter(yv)),
-                val_argmax={k: prf(yv, argmax, k) for k in range(len(ops) + 1)}, by_tau=table, tau=tau)
+                val_argmax={k: prf(yv, argmax, k) for k in range(len(ops) + 1)}, by_tau=table, tau=tau, dev=dev)
     (out / "ROUTER.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
     print("ROUTER", json.dumps(dict(tau=tau, macro_f1=table[tau]["macro_f1"], val_label_counts=info["val_label_counts"],
-                                    val_argmax=info["val_argmax"]), ensure_ascii=False), flush=True)
+                                    val_argmax=info["val_argmax"], dev=dev), ensure_ascii=False), flush=True)
 
 
 def main():

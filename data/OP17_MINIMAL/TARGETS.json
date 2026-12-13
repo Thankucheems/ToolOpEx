@@ -1,0 +1,12 @@
+{
+ "ops": [
+  "unit_convert",
+  "pct_convert"
+ ],
+ "files": {
+  "train": "CONSTRUCT_train.jsonl",
+  "val": "CONSTRUCT_val.jsonl",
+  "test": "CONSTRUCT_test.jsonl"
+ },
+ "decision": "TARGETS_DECISION.json"
+}

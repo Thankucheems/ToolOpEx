@@ -19,7 +19,7 @@
 
 输出 data/OP17_MINIMAL/CONSTRUCT_{train,val,sel,test}.jsonl 与 CONSTRUCT_META.json。
 自检（有问题即退出码 1）：金标文本按 v2.1 评分全对；目标字段的金标不曾在请求里原样出现；对照字段的金标都在请求里；
-note 不在金标里；带四舍五入的金标不落在进位的歧义点上。
+note 不在金标里；带四舍五入的金标不落在进位的歧义点上；百分数题里两个率"谁的数归谁"（只看请求原文与金标）。
 用法：python output/temp_scripts/d5_construct.py [--show N]
 """
 import collections
@@ -242,8 +242,14 @@ def gen_pct(m):
                     a, b, dec, pct = str(p1), str(p2), p1 / 100.0, p2
                     targets, lures = [f_dec], [f_pct]
                 else:                                  # 请求写小数：百分数字段要换算，小数字段原样抄
-                    a, b, dec, pct = num(p1 / 100.0, 6), num(p2 / 100.0, 6), p2 / 100.0, p1
+                    a, b, dec, pct = num(p1 / 100.0, 6), num(p2 / 100.0, 6), p1 / 100.0, p2
                     targets, lures = [f_pct], [f_dec]
+                # 量 1（q1）说的是小数字段（f_dec），量 2（q2）说的是百分数字段（f_pct）：谁的数归谁。
+                # 2026-12-13 22:10 更正：d2p 一支原来写的是 dec, pct = p2 / 100, p1——两个数的归属互换了，
+                # 请求说"手续费 0.099、返现 0.12"，金标却把 9.9 记到返现、把 0.12 记给手续费。
+                own = (same(dec, float(a)) and same(pct, 100 * float(b))) if kind == "d2p" \
+                    else (same(100 * dec, float(a)) and same(pct, float(b)))
+                assert own, (kind, a, b, dec, pct)
                 cs = [ctx_value(rng, spec, [dec, pct]) for spec in ctx]
                 query = rng.choice(PCT_SAY[(m.split, kind)]).format(
                     q1=q1, q2=q2, a=a, b=b, c1=cs[0][1], c2=cs[1][1], C1=cap(cs[0][1]))
@@ -251,6 +257,7 @@ def gen_pct(m):
                           (f_pct, "float", f"{cap(q2)} {rng.choice(PCT_DESC)}")] + [s[:3] for s in ctx]
                 gold = {f_dec: dec, f_pct: pct, **{s[0]: v for s, (v, _) in zip(ctx, cs)}}
                 m.add("pct_convert", stem, desc, fields, query, gold, kind, targets, lures + [s[0] for s in ctx])
+                m.rows[-1].update(_q1=q1, _q2=q2)      # 自检用：请求里两个量名各自带着哪个数
 
 
 # ---------------------------------------------------------------- 单位换算
@@ -651,6 +658,68 @@ def numbers_in(query):
     return [float(x.replace(",", "")) for x in _NUM.findall(query)]
 
 
+def gap(query_span, phrase_span):
+    """两个字符区间之间的字符数（相交或相接为 0）。"""
+    return max(phrase_span[0] - query_span[1], query_span[0] - phrase_span[1], 0)
+
+
+def rate_numbers(query, q1, q2, skip=(), near=14, margin=1.5):
+    """请求里量名 1、量名 2 各自带着哪个数：在离任一量名 near 个字符以内、且不等于上下文字段取值（skip）的数里，
+    找一组"一个数只归一个量名"的分配，使两个距离之和最小；次优分配与最优相差不足 margin 个字符时算分不清，
+    返回 (None, None)。候选不足两个时不去掉上下文字段的数再找一次。"""
+    numbers = [(m.start(), m.end(), float(m.group().replace(",", ""))) for m in _NUM.finditer(query)]
+    spans = {q: [(m.start(), m.end()) for m in re.finditer(re.escape(q), query)] for q in (q1, q2)}
+    if not all(spans.values()):
+        return None, None
+    for excluded in (skip, ()):
+        cand = [n for n in numbers if not any(same(n[2], s) for s in excluded)]
+        if len(cand) < 2:
+            continue
+        d = [{i: min(gap((s, e), p) for p in spans[q]) for i, (s, e, _) in enumerate(cand)} for q in (q1, q2)]
+        best = sorted(((d[0][i] + d[1][j], i, j) for i in range(len(cand)) for j in range(len(cand))
+                       if i != j and d[0][i] <= near and d[1][j] <= near))
+        if best and not (len(best) > 1 and best[1][0] - best[0][0] < margin):
+            return cand[best[0][1]][2], cand[best[0][2]][2]
+    return None, None
+
+
+def template_problems():
+    """每个请求句式里，量名 1 旁边必须是数 a、量名 2 旁边必须是数 b：按出现顺序排开（QONE、QTWO、ANEW、BNEW 四个记号），
+    QONE 与 ANEW 必须相邻、QTWO 与 BNEW 必须相邻（中间不夹另一个量名或另一个数）。用字母当占位值把句式渲染出来查，
+    与具体数字无关。"""
+    problems = []
+    marks = ("QONE", "QTWO", "ANEW", "BNEW")
+    for (split, kind), templates in PCT_SAY.items():
+        for t in templates:
+            text = t.format(q1="QONE", q2="QTWO", a="ANEW", b="BNEW", c1="CONE", c2="CTWO", C1="CONE")
+            order = sorted((text.index(m), m) for m in marks)
+            seq = [m for _, m in order]
+            ok = all(abs(seq.index(phrase) - seq.index(own)) == 1 for phrase, own in (("QONE", "ANEW"), ("QTWO", "BNEW")))
+            if len(set(seq)) < 4 or not ok:
+                problems.append(("", f"句式里量名与数的归属不清（出现顺序 {seq}）", text))
+    return problems
+
+
+def role_problem(x):
+    """百分数题：两个率同时在请求里，谁的数归谁。小数字段的说明用的是量 1 的名字，百分数字段用的是量 2 的；
+    请求写百分数时小数字段 = 量 1 ÷ 100、百分数字段 = 量 2；请求写小数时小数字段 = 量 1、百分数字段 = 量 2 × 100。
+    只看请求原文和金标，不用生成器里的变量。（2026-12-13 的归属互换就是因为没有这一条检查。）"""
+    if x["_op"] != "pct_convert" or "_q1" not in x:
+        return None
+    args = x["arguments"]
+    context = [args[c] for c in x["_controls"][1:]]          # 上下文字段（原样抄的数字）不是率
+    n1, n2 = rate_numbers(x["query"], x["_q1"], x["_q2"], skip=context)
+    lure = x["_controls"][0]                               # 诱饵字段排在对照字段最前
+    dec_f, pct_f = (lure, x["_targets"][0]) if x["_variant"] == "d2p" else (x["_targets"][0], lure)
+    ok = None not in (n1, n2) and (
+        same(args[dec_f], n1) and same(args[pct_f], 100 * n2) if x["_variant"] == "d2p"
+        else same(args[dec_f], n1 / 100) and same(args[pct_f], n2))
+    if not ok:
+        return (x["query_id"], f"两个率的归属不对（或从请求里分不清）：{x['_q1']}={n1}、{x['_q2']}={n2}；"
+                               f"金标 {dec_f}={args[dec_f]}、{pct_f}={args[pct_f]}", x["query"])
+    return None
+
+
 def check(rows):
     problems = []
     for x in rows:
@@ -658,6 +727,8 @@ def check(rows):
         res = S2.evaluate(json.dumps(args, ensure_ascii=False), args, x["tool"]["parameters"])
         if not res["semantic"]:
             problems.append((x["query_id"], "金标文本按 v2.1 评分不为对", res))
+        if role_problem(x):
+            problems.append(role_problem(x))
         if "note" in args:
             problems.append((x["query_id"], "应省略的 note 出现在金标里", ""))
         for f in x["_targets"]:
@@ -689,7 +760,7 @@ def main(show=0):
     rows, meta = {}, collections.OrderedDict()
     for split in ("train", "val", "sel", "test"):
         rows[split] = generate(split, 20261213 + len(rows))
-    problems = check([r for k in rows for r in rows[k]])
+    problems = check([r for k in rows for r in rows[k]]) + template_problems()
     ids = [r["query_id"] for k in rows for r in rows[k]]
     tools = collections.defaultdict(set)
     for k in rows:

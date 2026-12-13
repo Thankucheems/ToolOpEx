@@ -6,7 +6,8 @@
 配置（--configs，逗号分隔）：
   base_chat  纯基模（LoRA 增量为 0），对话模板提示词，model.generate 贪心
   base_text  纯基模，栈内原始提示词，runtime.generate
-  b0         D5 的基座 B0：干净的 q/v LoRA（runs/OP17_MINIMAL/S{seed}_B0），栈内提示词，只有答案损失训出来的
+  b0         D5 的基座 B0：干净的 q/v LoRA（runs/OP17_MINIMAL/S{seed}_B0），栈内提示词，只有答案损失训出来的；
+             解码走 D5 自己的 b0.greedy（与 D5 的端到端评测同一条路径）
 不用旧的阶段 A / 阶段 B checkpoint：它们是带着旁路训练的，不代表新设计里的基座（用户 2026-12-13）。
 每题记录：操作、变体、目标字段是否正确、对照字段是否正确、整题语义分（v2.1）、是否多填 note、输出文本。
 汇总：按操作 × 配置。产物 runs/OP17_MINIMAL/<配置>_BATTERY.jsonl 与 SUMMARY.json。
@@ -88,6 +89,10 @@ def summarize(records):
 
 
 def generate(cfg, model, tok, it, W, runtime):
+    if cfg == "b0":                 # 与 D5 的评测走同一条解码路径（b0.greedy；不分派时的 delegate.decode 与它逐 token 相同）
+        import importlib
+        b0 = importlib.import_module(f"{SERVER_PKG}.operation_expert.b0")
+        return b0.greedy(model, tok, it, W.MAX_TOKENS)["text"]
     if cfg == "base_chat":
         enc = tok.apply_chat_template([{"role": "user", "content": it["prompt"]}], add_generation_prompt=True,
                                       return_tensors="pt", return_dict=True)

@@ -1,0 +1,67 @@
+{
+ "name": "OP17_MINIMAL",
+ "lanes": [
+  [
+   {
+    "name": "EV_EGOLD",
+    "module": "operation_expert.worker_eval",
+    "argv": [
+     "EGOLD"
+    ],
+    "env": {
+     "D5_MODEL": "/tmp/<SERVER_USER>_d5_model"
+    }
+   },
+   {
+    "name": "EV_SWAP",
+    "module": "operation_expert.worker_eval",
+    "argv": [
+     "SWAP"
+    ],
+    "env": {
+     "D5_MODEL": "/tmp/<SERVER_USER>_d5_model"
+    }
+   },
+   {
+    "name": "EV_OFF",
+    "module": "operation_expert.worker_eval",
+    "argv": [
+     "OFF"
+    ],
+    "env": {
+     "D5_MODEL": "/tmp/<SERVER_USER>_d5_model"
+    }
+   },
+   {
+    "name": "EV_D0",
+    "module": "operation_expert.worker_eval",
+    "argv": [
+     "D0"
+    ],
+    "env": {
+     "D5_MODEL": "/tmp/<SERVER_USER>_d5_model"
+    }
+   },
+   {
+    "name": "EV_S1",
+    "module": "operation_expert.worker_eval",
+    "argv": [
+     "S1"
+    ],
+    "env": {
+     "D5_MODEL": "/tmp/<SERVER_USER>_d5_model"
+    }
+   },
+   {
+    "name": "EV_S1B",
+    "module": "operation_expert.worker_eval",
+    "argv": [
+     "S1B"
+    ],
+    "env": {
+     "D5_MODEL": "/tmp/<SERVER_USER>_d5_model"
+    }
+   }
+  ]
+ ]
+}

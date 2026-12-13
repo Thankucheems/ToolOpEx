@@ -1,0 +1,353 @@
+{
+ "rule": {
+  "low": 0.3,
+  "high": 0.92,
+  "note": "选靶集上的被考察字段正确率；自然开发集数字不参与决定"
+ },
+ "dev_output": "D:/Project/PaperMaker/Tool-Use Agent Research/ToolOpEx/data/OP17_MINIMAL/S20270211_B0/FINAL_DEV.jsonl",
+ "sel_dir": "D:/Project/PaperMaker/Tool-Use Agent Research/ToolOpEx/data/OP17_MINIMAL/B0_SEL",
+ "constructed": {
+  "case_norm": {
+   "n": 96,
+   "correct": 88,
+   "accuracy": 0.9167,
+   "item_correct": 11,
+   "valid": 96,
+   "controls": "157/192",
+   "note_filled": 74,
+   "by_variant": {
+    "slug": 60,
+    "upper": 28
+   },
+   "by_variant_n": {
+    "slug": 64,
+    "upper": 32
+   }
+  },
+  "pct_convert": {
+   "n": 96,
+   "correct": 55,
+   "accuracy": 0.5729,
+   "item_correct": 33,
+   "valid": 96,
+   "controls": "236/288",
+   "note_filled": 15,
+   "by_variant": {
+    "d2p": 0,
+    "p2d": 55
+   },
+   "by_variant_n": {
+    "d2p": 38,
+    "p2d": 58
+   }
+  },
+  "unit_convert": {
+   "n": 96,
+   "correct": 49,
+   "accuracy": 0.5104,
+   "item_correct": 46,
+   "valid": 94,
+   "controls": "94/96",
+   "note_filled": 16,
+   "by_variant": {
+    "c_to_f": 15,
+    "mile_to_km": 4,
+    "x100": 30
+   },
+   "by_variant_n": {
+    "c_to_f": 32,
+    "mile_to_km": 32,
+    "x100": 32
+   }
+  },
+  "arith_pair": {
+   "n": 96,
+   "correct": 24,
+   "accuracy": 0.25,
+   "item_correct": 9,
+   "valid": 86,
+   "controls": "86/96",
+   "note_filled": 59,
+   "by_variant": {
+    "diff": 0,
+    "percent_of": 6,
+    "sum": 18
+   },
+   "by_variant_n": {
+    "diff": 32,
+    "percent_of": 32,
+    "sum": 32
+   }
+  },
+  "date_reformat": {
+   "n": 96,
+   "correct": 66,
+   "accuracy": 0.6875,
+   "item_correct": 14,
+   "valid": 96,
+   "controls": "128/192",
+   "note_filled": 23,
+   "by_variant": {
+    "iso_to_us": 7,
+    "iso_to_yyyymmdd": 1,
+    "us_to_iso": 4,
+    "us_to_yyyymmdd": 4,
+    "written2_to_iso": 10,
+    "written2_to_us": 13,
+    "written2_to_yyyymmdd": 4,
+    "written_to_iso": 9,
+    "written_to_us": 11,
+    "written_to_yyyymmdd": 3
+   },
+   "by_variant_n": {
+    "iso_to_us": 8,
+    "iso_to_yyyymmdd": 8,
+    "us_to_iso": 10,
+    "us_to_yyyymmdd": 5,
+    "written2_to_iso": 13,
+    "written2_to_us": 13,
+    "written2_to_yyyymmdd": 9,
+    "written_to_iso": 9,
+    "written_to_us": 11,
+    "written_to_yyyymmdd": 10
+   }
+  }
+ },
+ "natural": {
+  "case_norm": {
+   "op": "case_norm",
+   "dev_fields": 163,
+   "correct": 85,
+   "accuracy": 0.5215,
+   "items_with_op": 142,
+   "item_correct": 74,
+   "item_accuracy": 0.5211,
+   "families": 25,
+   "in_band": true,
+   "natural_enough": false,
+   "wrong_examples": [
+    [
+     "Can you fetch the current block number for the Binance Smart Chain?",
+     "chain",
+     "binance",
+     "Binance Smart Chain"
+    ],
+    [
+     "List all moves that Charmander can learn.",
+     "pokemon_name",
+     "charmander",
+     "Charmander"
+    ],
+    [
+     "Can Pikachu learn the move 'Thunderbolt'?",
+     "pokemon_name",
+     "pikachu",
+     "Pikachu"
+    ]
+   ]
+  },
+  "pct_convert": {
+   "op": "pct_convert",
+   "dev_fields": 85,
+   "correct": 85,
+   "accuracy": 1.0,
+   "items_with_op": 85,
+   "item_correct": 84,
+   "item_accuracy": 0.9882,
+   "families": 2,
+   "in_band": false,
+   "natural_enough": false,
+   "wrong_examples": []
+  },
+  "unit_convert": {
+   "op": "unit_convert",
+   "dev_fields": 59,
+   "correct": 46,
+   "accuracy": 0.7797,
+   "items_with_op": 58,
+   "item_correct": 42,
+   "item_accuracy": 0.7241,
+   "families": 16,
+   "in_band": true,
+   "natural_enough": false,
+   "wrong_examples": [
+    [
+     "List all recitations for Ayah 3:10 with any recitation ID.",
+     "recitation_id",
+     1,
+     0
+    ],
+    [
+     "List new arrivals from the 'men's shoes' category with a minimum price of $20 and a maximum price of $100, sor",
+     "sort",
+     10,
+     1
+    ],
+    [
+     "Obtain the funding rate history for the LTCUSD inverse derivative product category from April 15, 2022, to Sep",
+     "interval",
+     120,
+     "12H"
+    ]
+   ]
+  },
+  "arith_pair": {
+   "op": "arith_pair",
+   "dev_fields": 79,
+   "correct": 51,
+   "accuracy": 0.6456,
+   "items_with_op": 78,
+   "item_correct": 58,
+   "item_accuracy": 0.7436,
+   "families": 21,
+   "in_band": true,
+   "natural_enough": false,
+   "wrong_examples": [
+    [
+     "I need to see the rankings of the top 50 players in TrackMania. Can you provide that?",
+     "page",
+     0,
+     null
+    ],
+    [
+     "Get episodes for the show with ID '67890' on the 'android' platform, including only episodes from season 2, st",
+     "offset",
+     4,
+     5
+    ],
+    [
+     "Search for a specific address '1600 Pennsylvania Avenue NW, Washington, DC' and include detailed address infor",
+     "addressdetails",
+     "1",
+     "true"
+    ]
+   ]
+  },
+  "date_reformat": {
+   "op": "date_reformat",
+   "dev_fields": 87,
+   "correct": 86,
+   "accuracy": 0.9885,
+   "items_with_op": 77,
+   "item_correct": 65,
+   "item_accuracy": 0.8442,
+   "families": 10,
+   "in_band": false,
+   "natural_enough": false,
+   "wrong_examples": [
+    [
+     "What are the tides like at station ID '9414790' on June 1, 2023?",
+     "date",
+     "20230601",
+     "2023-06-01"
+    ]
+   ]
+  },
+  "partial_copy": {
+   "op": "partial_copy",
+   "dev_fields": 210,
+   "correct": 181,
+   "accuracy": 0.8619,
+   "items_with_op": 195,
+   "item_correct": 132,
+   "item_accuracy": 0.6769,
+   "families": 41,
+   "in_band": true,
+   "natural_enough": true,
+   "wrong_examples": [
+    [
+     "Retrieve all engine details for the 2015 Ford Mustang, including horsepower and fuel type, sorted by horsepowe",
+     "direction",
+     "desc",
+     null
+    ],
+    [
+     "Perform a geocoding search for 'Empire State Building' in New York, USA.",
+     "countrycodes",
+     "US",
+     null
+    ],
+    [
+     "Provide a list of women's jackets from H&M in the US, including only those with the 'Water Repellent' quality,",
+     "lang",
+     "en",
+     null
+    ]
+   ]
+  },
+  "number_absent": {
+   "op": "number_absent",
+   "dev_fields": 276,
+   "correct": 160,
+   "accuracy": 0.5797,
+   "items_with_op": 224,
+   "item_correct": 134,
+   "item_accuracy": 0.5982,
+   "families": 54,
+   "in_band": true,
+   "natural_enough": true,
+   "wrong_examples": [
+    [
+     "Get fixtures for the 2023 Women's Big Bash League.",
+     "series_id",
+     77889,
+     12345
+    ],
+    [
+     "Provide fixtures for the 2023 T20 Blast.",
+     "series_id",
+     11223,
+     12345
+    ],
+    [
+     "List all titles available on 'Netflix' and 'Hulu' from the 'Horror' genre released between 2000 and 2010.",
+     "genres",
+     "27",
+     "18,27"
+    ]
+   ]
+  },
+  "string_absent": {
+   "op": "string_absent",
+   "dev_fields": 607,
+   "correct": 420,
+   "accuracy": 0.6919,
+   "items_with_op": 516,
+   "item_correct": 340,
+   "item_accuracy": 0.6589,
+   "families": 98,
+   "in_band": true,
+   "natural_enough": true,
+   "wrong_examples": [
+    [
+     "What were the open, high, low, and close prices for gold on January 1, 2023?",
+     "base",
+     "USD",
+     "XAU"
+    ],
+    [
+     "Retrieve detailed engine information for a 2018 Ford Focus with a specific trim.",
+     "trim",
+     "SE",
+     "specific trim"
+    ],
+    [
+     "Provide the market trends for climate leaders in the US.",
+     "t",
+     "climate-leaders",
+     "indexes"
+    ]
+   ]
+  }
+ },
+ "band": [
+  "unit_convert",
+  "pct_convert",
+  "date_reformat",
+  "case_norm"
+ ],
+ "chosen": [
+  "unit_convert",
+  "pct_convert"
+ ]
+}

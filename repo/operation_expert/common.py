@@ -2,6 +2,7 @@
 
 服务器专用（依赖冻结栈的 worker 与部署包的目录结构）；本地测试不导入本模块。
 """
+import collections
 import json
 import os
 import sys
@@ -42,8 +43,14 @@ def items_of(rows, tok):
 
 
 def constructed(kind, tok):
-    """构造数据：kind = train / val / test。"""
-    return items_of(load(root() / targets()["files"][kind]), tok)
+    """构造数据：kind = train / val / test。各操作的题轮流排列，冒烟截短时每个操作都能取到一些。"""
+    queues = collections.OrderedDict()
+    for row in load(root() / targets()["files"][kind]):
+        queues.setdefault(row.get("_op"), []).append(row)
+    rows = []
+    while any(queues.values()):
+        rows += [q.pop(0) for q in queues.values() if q]
+    return items_of(rows, tok)
 
 
 def natural_split(tok):
@@ -66,8 +73,10 @@ def b0_state(seed=SEED):
 
 
 def model_path(W):
-    """共享盘慢时可把权重拷到本地盘，用环境变量 D5_MODEL 指过去。"""
+    """共享盘慢时可把权重拷到本地盘，用环境变量 D5_MODEL 指过去。
+    冒烟时可设 D5_MAX_TOKENS 调低生成长度上限（没怎么训的冒烟检查点会一直写到上限）。"""
     W.MODEL = os.environ.get("D5_MODEL", W.MODEL)
+    W.MAX_TOKENS = int(os.environ.get("D5_MAX_TOKENS", W.MAX_TOKENS))
 
 
 def load_b0(seed=SEED):

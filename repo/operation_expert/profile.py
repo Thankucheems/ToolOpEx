@@ -7,6 +7,7 @@ infer_number / infer_symbol 的再按原规则的先后细分。只看金标值�
 "视角"既可以是原始数据行（tool / arguments / query），也可以是冻结栈分词后的 item（schema_params / answer / request）。
 """
 import json
+import re
 
 try:                                   # 服务器：包位于 TokMem_OP8_composable_20261110 之下
     from ..operation_pyramid import taxonomy as TX
@@ -104,9 +105,17 @@ def _is_percent(view, field):
     return percent_unit(value, query) and ("%" in query or "percent" in query.lower())
 
 
-# 候选操作 → 判定规则（看自然细类；百分数比例单独从 unit_convert 里拆出来）
+def _as_written(view, field):
+    """金标字符串是否原样（区分大小写、整词）出现在请求里。"""
+    value, _, query = _parts(view, field)
+    return isinstance(value, str) and re.search(r"(?<![A-Za-z0-9_])" + re.escape(value) + r"(?![A-Za-z0-9_])", query) is not None
+
+
+# 候选操作 → 判定规则（看自然细类；百分数比例单独从 unit_convert 里拆出来）。
+# 冻结标注器把"原样抄写的字符串"也叫 case_variant_copy，所以标识符规范化要再排除原样出现的那些。
+# 前五个是设计稿 §五的候选；后三个只作统计，不参与选靶。
 CANDIDATES = {
-    "case_norm": lambda view, field, sub: sub == "case_variant_copy",
+    "case_norm": lambda view, field, sub: sub == "case_variant_copy" and not _as_written(view, field),
     "pct_convert": lambda view, field, sub: sub in ("percent_to_decimal", "decimal_to_percent")
                                          or (sub == "unit_convert" and _is_percent(view, field)),
     "unit_convert": lambda view, field, sub: sub == "unit_convert" and not _is_percent(view, field),
@@ -116,6 +125,9 @@ CANDIDATES = {
     "number_absent": lambda view, field, sub: sub == "number_absent",
     "string_absent": lambda view, field, sub: sub == "string_absent",
 }
+
+
+SELECTABLE = ("case_norm", "pct_convert", "unit_convert", "arith_pair", "date_reformat")   # 设计稿 §五的五个候选
 
 
 def load(path):

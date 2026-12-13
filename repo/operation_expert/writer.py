@@ -138,6 +138,8 @@ def train(model, pairs, seed, peak, epochs, out=None, deadline=math.inf):
     optimizer = torch.optim.AdamW(params, lr=peak, weight_decay=0.01)
     batches = schedule(pairs, seed, epochs)
     started = time.monotonic()
+    if out is not None:
+        out.mkdir(parents=True, exist_ok=True)
     log = open(out / "UPDATES.jsonl", "w", encoding="utf-8") if out else None
     try:
         model.train()
@@ -160,15 +162,16 @@ def train(model, pairs, seed, peak, epochs, out=None, deadline=math.inf):
 
 def parse_value(text, gold=None):
     """写值输出 → Python 值：去掉首尾空白后取第一个完整的 JSON 值。
-    字符串值专家不写收尾引号：金标是字符串而输出没有收尾引号时补上再解析。"""
+    字符串值专家不写收尾引号：金标是字符串而输出没有收尾引号时补上再解析。
+    值后面不许再有别的内容（写值的全部 token 都会拼进调用里，多一个字都会把调用弄坏），有则记为解析失败。"""
     s = text.strip()
     if gold is not None and isinstance(gold, str) and not s.endswith('"'):
         s += '"'
     try:
-        value, _ = json.JSONDecoder().raw_decode(s)
+        value, end = json.JSONDecoder().raw_decode(s)
     except ValueError:
         return None
-    return value
+    return value if not s[end:].strip() else None
 
 
 def correct(value, gold, S2):

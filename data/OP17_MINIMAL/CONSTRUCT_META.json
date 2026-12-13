@@ -85,8 +85,8 @@
     "items": 36,
     "tools": 9,
     "variants": {
-     "p2d": 20,
-     "d2p": 16
+     "p2d": 22,
+     "d2p": 14
     }
    },
    "unit_convert": {
@@ -111,16 +111,16 @@
     "items": 36,
     "tools": 9,
     "variants": {
-     "us_to_yyyymmdd": 3,
-     "written_to_yyyymmdd": 4,
-     "iso_to_yyyymmdd": 4,
-     "written2_to_yyyymmdd": 1,
-     "written_to_us": 5,
+     "us_to_yyyymmdd": 5,
+     "written_to_yyyymmdd": 3,
+     "iso_to_yyyymmdd": 2,
+     "written2_to_yyyymmdd": 2,
      "iso_to_us": 3,
-     "written2_to_us": 4,
+     "written2_to_us": 7,
+     "written_to_us": 2,
+     "written_to_long": 5,
      "us_to_long": 5,
-     "written_to_long": 3,
-     "iso_to_long": 4
+     "iso_to_long": 2
     }
    },
    "case_norm": {
@@ -138,8 +138,8 @@
     "items": 96,
     "tools": 12,
     "variants": {
-     "d2p": 38,
-     "p2d": 58
+     "d2p": 39,
+     "p2d": 57
     }
    },
    "unit_convert": {
