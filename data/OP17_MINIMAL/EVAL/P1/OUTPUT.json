@@ -1,0 +1,12 @@
+{
+ "group": "P1",
+ "source": "P1/P1_DEV.jsonl + P1/P1_TEST.jsonl（训练作业自带评测，解码路径与 worker_eval 相同）",
+ "splits": {
+  "DEV": {
+   "n": 143
+  },
+  "TEST": {
+   "n": 1440
+  }
+ }
+}

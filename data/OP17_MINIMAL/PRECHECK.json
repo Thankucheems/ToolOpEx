@@ -1,0 +1,84 @@
+{
+ "ops": [
+  "unit_convert",
+  "pct_convert"
+ ],
+ "rule": "专家单独写值 − P0 ≥ 5pp 且 p < 0.05（逐字段配对）",
+ "checks": {
+  "unit_convert": {
+   "expert": "E1",
+   "expert_correct": 135,
+   "p0_correct": 80,
+   "p0_missing": 1,
+   "delta": 19.09722222222222,
+   "b": 62,
+   "c": 7,
+   "p": 4.102799046681871e-12,
+   "n": 288,
+   "passed": true,
+   "by_variant": {
+    "ft_to_m": {
+     "expert": 20,
+     "p0": 15,
+     "n": 48
+    },
+    "lb_to_kg": {
+     "expert": 14,
+     "p0": 9,
+     "n": 48
+    },
+    "x3600": {
+     "expert": 14,
+     "p0": 11,
+     "n": 48
+    },
+    "d60": {
+     "expert": 22,
+     "p0": 0,
+     "n": 48
+    },
+    "f_to_c": {
+     "expert": 23,
+     "p0": 15,
+     "n": 48
+    },
+    "d1000": {
+     "expert": 42,
+     "p0": 30,
+     "n": 48
+    }
+   },
+   "E2_correct": 94
+  },
+  "pct_convert": {
+   "expert": "E2",
+   "expert_correct": 286,
+   "p0_correct": 148,
+   "p0_missing": 1,
+   "delta": 47.916666666666664,
+   "b": 138,
+   "c": 0,
+   "p": 5.739718509874451e-42,
+   "n": 288,
+   "passed": true,
+   "by_variant": {
+    "p2d": {
+     "expert": 150,
+     "p0": 146,
+     "n": 151
+    },
+    "d2p": {
+     "expert": 136,
+     "p0": 2,
+     "n": 137
+    }
+   },
+   "E1_correct": 193
+  }
+ },
+ "verdict": {
+  "unit_convert": true,
+  "pct_convert": true
+ },
+ "decision": "都过：进第 4 步"
+}

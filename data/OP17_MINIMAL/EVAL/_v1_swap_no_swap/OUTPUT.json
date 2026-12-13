@@ -1,0 +1,25 @@
+{
+ "group": "SWAP",
+ "seconds": 684.5,
+ "splice_checked_fields": 166,
+ "splits": {
+  "DEV": {
+   "n": 143,
+   "valid": 143,
+   "semantic": 129,
+   "colon_events": 449,
+   "delegated": 140,
+   "delegated_tokens": 503,
+   "terminated": 143
+  },
+  "TEST": {
+   "n": 576,
+   "valid": 576,
+   "semantic": 335,
+   "colon_events": 1787,
+   "delegated": 575,
+   "delegated_tokens": 2229,
+   "terminated": 576
+  }
+ }
+}

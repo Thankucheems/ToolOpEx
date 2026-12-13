@@ -1,0 +1,25 @@
+{
+ "group": "P0",
+ "seconds": 1335.0,
+ "splice_checked_fields": 166,
+ "splits": {
+  "DEV": {
+   "n": 143,
+   "valid": 143,
+   "semantic": 126,
+   "colon_events": 0,
+   "delegated": 0,
+   "delegated_tokens": 0,
+   "terminated": 143
+  },
+  "TEST": {
+   "n": 1440,
+   "valid": 1433,
+   "semantic": 280,
+   "colon_events": 0,
+   "delegated": 0,
+   "delegated_tokens": 0,
+   "terminated": 1440
+  }
+ }
+}

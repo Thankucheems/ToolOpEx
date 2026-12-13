@@ -1,0 +1,25 @@
+{
+ "name": "OP17_MINIMAL",
+ "lanes": [
+  [
+   {
+    "name": "S1",
+    "module": "operation_expert.worker_expert",
+    "argv": [
+     "S1"
+    ],
+    "env": {
+     "D5_MODEL": "/tmp/<SERVER_USER>_d5_model"
+    }
+   },
+   {
+    "name": "P1",
+    "module": "operation_expert.worker_p1",
+    "argv": [],
+    "env": {
+     "D5_MODEL": "/tmp/<SERVER_USER>_d5_model"
+    }
+   }
+  ]
+ ]
+}

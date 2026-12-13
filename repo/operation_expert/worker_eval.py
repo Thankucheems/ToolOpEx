@@ -13,11 +13,13 @@
   EPRED  分派写值，E1 / E2，路由器预测
   OFF    路由同 EGOLD，但写值一律用 B0 的 LoRA（与 D0 是同一回事，检验切换机构本身不带来差别）
   SWAP   路由同 EGOLD，但该给 E1 的交给 E2、反之亦然
-"金标类别路由"是诊断：用标准答案的操作类别决定交给谁，只给 D0 / S1 / EGOLD / OFF / SWAP 用；
+"金标类别路由"是诊断：用标准答案的操作类别决定交给谁，只给 D0 / S1 / S1B / EGOLD / OFF / SWAP 用；
 EPRED 只看请求、工具说明和已经生成的内容。
 评测题目：DEV 里金标含靶子操作字段的那部分（--full 则是全部 DEV）+ 构造测试集。
-  金标路由的组（D0 / S1 / EGOLD / OFF / SWAP）只评构造测试集里靶子操作那部分题——其余题上它们不会分派任何字段，
+  金标路由的组（D0 / S1 / S1B / EGOLD / OFF / SWAP）只评构造测试集里靶子操作那部分题——其余题上它们不会分派任何字段，
   输出与 P0 逐 token 相同；P0 / P1 / EPRED 评全部构造测试题（EPRED 在非靶子的题上可能误派）。
+每组"靶子字段最后由谁执笔"由 writer_names 与 gold_route 两处共同决定（换错只在 gold_route 里对调一次）；
+本地测试 T17 逐组核对，读数脚本另有一道交叉核对（端到端不应超过执笔模块单独验收的上限）。
 产物 runs/OP17_MINIMAL/EVAL/<组><tag>/：HANDLE / EXIT、OUTPUT.jsonl（逐题：文本、评分、每次冒号事件的判断）、OUTPUT.json。
 """
 import argparse
@@ -28,6 +30,22 @@ import time
 from . import writer
 
 GROUPS = ("P0", "P1", "D0", "S1", "S1B", "EGOLD", "EPRED", "OFF", "SWAP")
+
+ROUTE_KEYS = {"D0": "base", "OFF": "normal", "EGOLD": "normal", "SWAP": "swap",     # 金标路由的组用哪条规则
+              "S1": "w", "S1B": "w"}
+
+
+def writer_names(group):
+    """各键对应的写值模块：E1 / E2 / 共享写值（S1 / S1B）/ None（基座自己的 LoRA）。
+    换错（SWAP）只在 gold_route 的 "swap" 规则里对调一次——路由表把该给 E1 的字段指到键 2（E2）；
+    这里的对照不能再对调，否则两次对调相互抵消。（服务器上第一次跑 SWAP 就是这样错的，结果与 EGOLD 逐字相同。）"""
+    if group == "D0":
+        return {"base": None}
+    if group == "OFF":
+        return {1: None, 2: None}
+    if group in ("S1", "S1B"):
+        return {"w": group}
+    return {1: "E1", 2: "E2"}                      # EGOLD / SWAP / EPRED
 
 
 def gold_route(item, ops, PF, key):
@@ -52,16 +70,13 @@ def build(group, model, tok, common, b0, ops, PF, router, tag, router_tag):
         if group == "P1":
             b0.set_lora(model, common.state_of("P1", tag)["lora"])
         return None, None, None
-    if group in ("S1", "S1B"):                      # 秩 16：基座换成等价的秩 16 版本，才能与共享写值 LoRA 互换
+    names = writer_names(group)
+    if "w" in names:                                # 秩 16：基座换成等价的秩 16 版本，才能与共享写值 LoRA 互换
         base = b0.expand_state(base, 16)
         b0.set_lora(model, base)
-        return {"w": common.state_of(group, tag)["lora"]}, base, lambda item: gold_route(item, ops, PF, "w")
-    experts = {k: common.state_of(f"E{k}", tag)["lora"] for k in (1, 2)}
-    simple = {"D0": ({"base": None}, "base"), "EGOLD": (experts, "normal"),
-              "OFF": ({1: None, 2: None}, "normal"), "SWAP": ({1: experts[2], 2: experts[1]}, "swap")}
-    if group in simple:
-        states, key = simple[group]
-        return states, base, lambda item, key=key: gold_route(item, ops, PF, key)
+    states = {k: (None if name is None else common.state_of(name, tag)["lora"]) for k, name in names.items()}
+    if group in ROUTE_KEYS:
+        return states, base, lambda item, key=ROUTE_KEYS[group]: gold_route(item, ops, PF, key)
     import torch
     saved = torch.load(common.root() / f"ROUTER{router_tag}" / "router.pt", map_location="cpu", weights_only=True)
     assert saved["ops"] == ops, (saved["ops"], ops)
@@ -69,7 +84,7 @@ def build(group, model, tok, common, b0, ops, PF, router, tag, router_tag):
     net.load_state_dict(saved["state"])
     net.to(model.get_input_embeddings().weight.device)
     fixed = router.decide_with(net, saved["tau"])
-    return experts, base, lambda item: fixed
+    return states, base, lambda item: fixed
 
 
 def run(args, out, started):

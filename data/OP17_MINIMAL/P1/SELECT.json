@@ -1,0 +1,40 @@
+{
+ "ops": [
+  "unit_convert",
+  "pct_convert"
+ ],
+ "probes": [
+  {
+   "lr": 3e-05,
+   "probe": {
+    "steps": 300,
+    "lr": 3e-05,
+    "seconds": 484.7,
+    "ce_last": 0.08469931817876386,
+    "parameters": 6881280
+   },
+   "val_semantic": 403,
+   "val_n": 515
+  },
+  {
+   "lr": 0.0001,
+   "probe": {
+    "steps": 300,
+    "lr": 0.0001,
+    "seconds": 492.7,
+    "ce_last": 0.08303254516272318,
+    "parameters": 6881280
+   },
+   "val_semantic": 411,
+   "val_n": 515
+  }
+ ],
+ "chosen": 0.0001,
+ "full": {
+  "steps": 451,
+  "lr": 0.0001,
+  "seconds": 746.2,
+  "ce_last": 0.04184391946591859,
+  "parameters": 6881280
+ }
+}

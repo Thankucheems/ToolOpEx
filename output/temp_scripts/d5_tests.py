@@ -3,6 +3,8 @@
 T1–T6 是基座 B0：切法与形状、teacher forcing 与逐步解码的奇偶、梯度只到 LoRA、损失下降、LoRA 存取、训练循环与评测全链路。
 T7–T13 是分派部分：不分派时与 b0.greedy 逐 token 相同、金标值拼接位置、路由器读的位置与推理时一致、
 写值时切换与恢复 LoRA、扩秩不改函数、写值样本与训练、路由器拟合、全链路。T14 是类别判定。
+T15–T17 是评测作业的接线：拼接自检、金标路由（金标里省略的字段不报错、只给靶子字段派专家）、
+每个组每个靶子操作"最后由谁的 LoRA 执笔"（T17——服务器上换错组第一次运行时对调了两次相互抵消，就是它要防的）。
 用法：python output/temp_scripts/d5_tests.py
 """
 import collections
@@ -461,6 +463,43 @@ def t16_gold_route(its):
 tok_global, tbytes_global, model_global = None, None, None
 
 
+def t17_effective_writer():
+    """每个组、每个靶子操作，最后由谁的 LoRA 写值：把 gold_route 给出的路由键经 writer_names 翻译成模块名。
+    服务器上第一次跑换错组（SWAP），结果与给定专家组（EGOLD）逐字相同——路由表对调了一次、写值模块的对照
+    又对调了一次，相互抵消。T16 只查路由键，没查"最后是谁写"，所以没抓到。"""
+    from operation_expert import profile as PF, worker_eval as WE
+    ops = json.load(open(ROOT + "/data/OP17_MINIMAL/TARGETS.json", encoding="utf-8"))["ops"]
+    rows = [json.loads(line) for line in open(ROOT + "/data/OP17_MINIMAL/CONSTRUCT_val.jsonl", encoding="utf-8")]
+    checked = 0
+    for group in ("EGOLD", "SWAP"):
+        names, key = WE.writer_names(group), WE.ROUTE_KEYS[group]
+        for row in (r for r in rows if r["_op"] in ops):
+            it = ITEMS.tokenize_item(ITEMS.build_item(row, tok_global), tok_global)
+            it.update({k: row[k] for k in ("_op", "_variant", "_targets", "_controls")})
+            decide = WE.gold_route(it, ops, PF, key)
+            slot = it["schema_fields"].index(it["_targets"][0])
+            expect = f"E{ops.index(it['_op']) + 1}"                     # 该操作自己的专家
+            if group == "SWAP":
+                expect = next(n for n in ("E1", "E2") if n != expect)     # 换错：另一个专家
+            assert names[decide(slot, None)] == expect, (group, it["_op"], decide(slot, None), names, expect)
+            assert all(decide(s, None) is None for s in range(len(it["schema_fields"])) if s != slot)
+            checked += 1
+    assert WE.writer_names("D0") == {"base": None} and WE.writer_names("OFF") == {1: None, 2: None}
+    assert WE.writer_names("S1") == {"w": "S1"} and WE.writer_names("S1B") == {"w": "S1B"}
+    assert WE.writer_names("EPRED") == {1: "E1", 2: "E2"} and "EPRED" not in WE.ROUTE_KEYS
+    # 共享写值的组：靶子字段一律交给该组的共享模块（键 "w"）
+    for group in ("S1", "S1B"):
+        names, key = WE.writer_names(group), WE.ROUTE_KEYS[group]
+        row = next(r for r in rows if r["_op"] == ops[0])
+        it = ITEMS.tokenize_item(ITEMS.build_item(row, tok_global), tok_global)
+        it.update({k: row[k] for k in ("_op", "_variant", "_targets", "_controls")})
+        decide = WE.gold_route(it, ops, PF, key)
+        slot = it["schema_fields"].index(it["_targets"][0])
+        assert names[decide(slot, None)] == group and names == {"w": group}, (group, names)
+    return dict(fields=checked, ops=ops, swapped={op: WE.writer_names("SWAP")[WE.gold_route(
+        dict(_op=op, _targets=[op], schema_fields=[op], answer=json.dumps({op: 1})), ops, PF, "swap")(0, None)] for op in ops})
+
+
 def main():
     global tok_global, tbytes_global
     tok_global = AutoTokenizer.from_pretrained(T.TOK)
@@ -485,6 +524,7 @@ def main():
     r["T14"] = t14_profile(); print("T14 类别判定", r["T14"])
     r["T15"] = t15_oracle_check(fresh(tok_global), its); print("T15 拼接自检", r["T15"])
     r["T16"] = t16_gold_route(its); print("T16 金标路由", r["T16"])
+    r["T17"] = t17_effective_writer(); print("T17 最后由谁写值", r["T17"])
     print("全部通过")
 
 

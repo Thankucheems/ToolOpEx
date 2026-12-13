@@ -1,0 +1,376 @@
+{
+ "target_items": {
+  "P0": {
+   "t": 228,
+   "tn": 576,
+   "l": 529,
+   "ln": 576,
+   "c": 576,
+   "cn": 576,
+   "item": 163,
+   "n": 576,
+   "whole": 183,
+   "note": 48
+  },
+  "P1": {
+   "t": 395,
+   "tn": 576,
+   "l": 570,
+   "ln": 576,
+   "c": 576,
+   "cn": 576,
+   "item": 390,
+   "n": 576,
+   "whole": 390,
+   "note": 0
+  },
+  "D0": {
+   "t": 0,
+   "tn": 576,
+   "l": 337,
+   "ln": 576,
+   "c": 308,
+   "cn": 576,
+   "item": 0,
+   "n": 576,
+   "whole": 0,
+   "note": 2
+  },
+  "S1": {
+   "t": 364,
+   "tn": 576,
+   "l": 529,
+   "ln": 576,
+   "c": 576,
+   "cn": 576,
+   "item": 283,
+   "n": 576,
+   "whole": 317,
+   "note": 57
+  },
+  "S1B": {
+   "t": 415,
+   "tn": 576,
+   "l": 527,
+   "ln": 576,
+   "c": 576,
+   "cn": 576,
+   "item": 328,
+   "n": 576,
+   "whole": 368,
+   "note": 60
+  },
+  "EGOLD": {
+   "t": 420,
+   "tn": 576,
+   "l": 529,
+   "ln": 576,
+   "c": 576,
+   "cn": 576,
+   "item": 335,
+   "n": 576,
+   "whole": 373,
+   "note": 60
+  },
+  "EPRED": {
+   "t": 381,
+   "tn": 576,
+   "l": 549,
+   "ln": 576,
+   "c": 576,
+   "cn": 576,
+   "item": 320,
+   "n": 576,
+   "whole": 354,
+   "note": 56
+  },
+  "SWAP": {
+   "t": 284,
+   "tn": 576,
+   "l": 528,
+   "ln": 576,
+   "c": 576,
+   "cn": 576,
+   "item": 212,
+   "n": 576,
+   "whole": 238,
+   "note": 56
+  }
+ },
+ "other_items": {
+  "P0": {
+   "arith_pair_ok": 57,
+   "arith_pair_n": 288,
+   "ok": 117,
+   "n": 864,
+   "note": 422,
+   "date_reformat_ok": 38,
+   "date_reformat_n": 288,
+   "case_norm_ok": 22,
+   "case_norm_n": 288
+  },
+  "P1": {
+   "arith_pair_ok": 163,
+   "arith_pair_n": 288,
+   "ok": 639,
+   "n": 864,
+   "note": 14,
+   "date_reformat_ok": 238,
+   "date_reformat_n": 288,
+   "case_norm_ok": 238,
+   "case_norm_n": 288
+  },
+  "D0": {},
+  "S1": {},
+  "S1B": {},
+  "EGOLD": {},
+  "EPRED": {
+   "arith_pair_ok": 57,
+   "arith_pair_n": 288,
+   "ok": 117,
+   "n": 864,
+   "note": 422,
+   "date_reformat_ok": 38,
+   "date_reformat_n": 288,
+   "case_norm_ok": 22,
+   "case_norm_n": 288
+  },
+  "SWAP": {}
+ },
+ "failure_decomposition": {
+  "P0": {
+   "整题对": 163,
+   "靶子字段错": 348,
+   "靶子字段对、诱饵或对照字段错": 45,
+   "字段全对但多填 note": 20
+  },
+  "P1": {
+   "整题对": 390,
+   "靶子字段错": 181,
+   "靶子字段对、诱饵或对照字段错": 5
+  },
+  "D0": {
+   "靶子字段错": 576
+  },
+  "S1": {
+   "整题对": 283,
+   "靶子字段错": 212,
+   "靶子字段对、诱饵或对照字段错": 47,
+   "字段全对但多填 note": 34
+  },
+  "S1B": {
+   "整题对": 328,
+   "靶子字段错": 161,
+   "靶子字段对、诱饵或对照字段错": 47,
+   "字段全对但多填 note": 40
+  },
+  "EGOLD": {
+   "整题对": 335,
+   "靶子字段错": 156,
+   "靶子字段对、诱饵或对照字段错": 47,
+   "字段全对但多填 note": 38
+  },
+  "EPRED": {
+   "整题对": 320,
+   "靶子字段错": 195,
+   "靶子字段对、诱饵或对照字段错": 27,
+   "字段全对但多填 note": 34
+  },
+  "SWAP": {
+   "整题对": 212,
+   "靶子字段错": 292,
+   "靶子字段对、诱饵或对照字段错": 46,
+   "字段全对但多填 note": 26
+  }
+ },
+ "unit_errors": {
+  "P0": {
+   "其它": 93,
+   "正确": 80,
+   "照抄输入": 100,
+   "换算对了但没舍入": 10,
+   "用错系数": 4,
+   "没写": 1,
+   "wrong_factor": {
+    "60": 4
+   }
+  },
+  "P1": {
+   "其它": 115,
+   "正确": 124,
+   "换算对了但没舍入": 11,
+   "用错系数": 2,
+   "照抄输入": 36,
+   "wrong_factor": {
+    "60": 2
+   }
+  },
+  "D0": {
+   "不是数": 211,
+   "没写": 77,
+   "wrong_factor": {}
+  },
+  "S1": {
+   "其它": 148,
+   "正确": 96,
+   "换算对了但没舍入": 1,
+   "用错系数": 5,
+   "照抄输入": 38,
+   "wrong_factor": {
+    "60": 5
+   }
+  },
+  "S1B": {
+   "其它": 144,
+   "正确": 129,
+   "用错系数": 2,
+   "没写": 2,
+   "照抄输入": 11,
+   "wrong_factor": {
+    "60": 2
+   }
+  },
+  "EGOLD": {
+   "其它": 129,
+   "正确": 135,
+   "换算对了但没舍入": 6,
+   "用错系数": 3,
+   "照抄输入": 15,
+   "wrong_factor": {
+    "60": 3
+   }
+  },
+  "EPRED": {
+   "其它": 135,
+   "正确": 128,
+   "照抄输入": 16,
+   "换算对了但没舍入": 6,
+   "用错系数": 3,
+   "wrong_factor": {
+    "60": 3
+   }
+  },
+  "SWAP": {
+   "其它": 149,
+   "正确": 91,
+   "换算对了但没舍入": 4,
+   "用错系数": 3,
+   "没写": 2,
+   "照抄输入": 39,
+   "wrong_factor": {
+    "60": 3
+   }
+  }
+ },
+ "pct_copy": {
+  "P0": {
+   "p2d_n": 151,
+   "p2d_ok": 146,
+   "d2p_n": 137,
+   "d2p_ok": 2,
+   "d2p_copy": 134,
+   "p2d_copy": 4
+  },
+  "P1": {
+   "p2d_n": 151,
+   "p2d_ok": 149,
+   "d2p_n": 137,
+   "d2p_ok": 122,
+   "p2d_copy": 2,
+   "d2p_copy": 12
+  },
+  "D0": {
+   "p2d_n": 151,
+   "p2d_ok": 0,
+   "d2p_n": 137,
+   "d2p_ok": 0
+  },
+  "S1": {
+   "p2d_n": 151,
+   "p2d_ok": 146,
+   "d2p_n": 137,
+   "d2p_ok": 122,
+   "p2d_copy": 5,
+   "d2p_copy": 11
+  },
+  "S1B": {
+   "p2d_n": 151,
+   "p2d_ok": 151,
+   "d2p_n": 137,
+   "d2p_ok": 135,
+   "d2p_copy": 1
+  },
+  "EGOLD": {
+   "p2d_n": 151,
+   "p2d_ok": 150,
+   "d2p_n": 137,
+   "d2p_ok": 135,
+   "p2d_copy": 1
+  },
+  "EPRED": {
+   "p2d_n": 151,
+   "p2d_ok": 149,
+   "d2p_n": 137,
+   "d2p_ok": 104,
+   "p2d_copy": 2,
+   "d2p_copy": 32
+  },
+  "SWAP": {
+   "p2d_n": 151,
+   "p2d_ok": 148,
+   "d2p_n": 137,
+   "d2p_ok": 45,
+   "d2p_copy": 91,
+   "p2d_copy": 2
+  }
+ },
+ "p1_exposure": {
+  "P1（种子 20270211，451 步 × 批 16）": {
+   "seen": 7216,
+   "natural": 6538,
+   "constructed": 678,
+   "by_op": {
+    "arith_pair": 131,
+    "case_norm": 137,
+    "date_reformat": 135,
+    "pct_convert": 128,
+    "unit_convert": 147
+   },
+   "by_variant": {
+    "arith_pair|diff": 45,
+    "arith_pair|div": 21,
+    "arith_pair|mul": 11,
+    "arith_pair|percent_of": 16,
+    "arith_pair|sum": 38,
+    "case_norm|lower": 50,
+    "case_norm|slug": 35,
+    "case_norm|upper": 52,
+    "date_reformat|iso_to_long": 6,
+    "date_reformat|iso_to_us": 13,
+    "date_reformat|iso_to_yyyymmdd": 10,
+    "date_reformat|us_to_iso": 12,
+    "date_reformat|us_to_long": 9,
+    "date_reformat|us_to_yyyymmdd": 3,
+    "date_reformat|written2_to_iso": 21,
+    "date_reformat|written2_to_us": 10,
+    "date_reformat|written2_to_yyyymmdd": 9,
+    "date_reformat|written_to_iso": 13,
+    "date_reformat|written_to_long": 6,
+    "date_reformat|written_to_us": 12,
+    "date_reformat|written_to_yyyymmdd": 11,
+    "pct_convert|d2p": 73,
+    "pct_convert|p2d": 55,
+    "unit_convert|d1000": 37,
+    "unit_convert|kg_to_lb": 15,
+    "unit_convert|x1000": 30,
+    "unit_convert|x24": 15,
+    "unit_convert|x60": 36,
+    "unit_convert|x7": 14
+   },
+   "pool": {
+    "natural": 19513,
+    "constructed": 1968
+   }
+  }
+ }
+}

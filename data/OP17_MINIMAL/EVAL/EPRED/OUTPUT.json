@@ -1,0 +1,25 @@
+{
+ "group": "EPRED",
+ "seconds": 1481.4,
+ "splice_checked_fields": 166,
+ "splits": {
+  "DEV": {
+   "n": 143,
+   "valid": 143,
+   "semantic": 127,
+   "colon_events": 449,
+   "delegated": 114,
+   "delegated_tokens": 450,
+   "terminated": 143
+  },
+  "TEST": {
+   "n": 1440,
+   "valid": 1434,
+   "semantic": 437,
+   "colon_events": 4495,
+   "delegated": 621,
+   "delegated_tokens": 2413,
+   "terminated": 1440
+  }
+ }
+}

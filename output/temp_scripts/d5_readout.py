@@ -5,11 +5,14 @@
   EVAL/ROUTER.json、E1/E2/S1/SELECT.json 等只作附注
 主读数：靶子操作的金标字段上，"字段存在且按 v2.1 相等"的比例；输出不是合法 JSON 时该题所有字段记错。
 判据（设计稿 §七）在构造测试集（每个操作 288 个字段，标签干净）上判，自然开发集并列报告（规则标注，字段少）。
-配对检验：逐字段 McNemar（精确二项），只在两组都评过的字段上算。
+配对检验：逐字段 McNemar（精确二项），只在两组都评过的字段上算；另报差的 95% 区间（McNemar 区间的常用式）。
 附带三项一致性检查：P0 的输出与 B0 训练作业里 FINAL_DEV 的同题输出是否逐字相同；关掉（OFF）与 D0 是否逐字相同；
 专家写出空值（0 个 token，由基座接着写）的次数。
+交叉核对：金标路由的组，端到端写对的数量不应超过"实际执笔的写值模块"单独验收的数量（允许差 1 个，近似平局会翻转）。
+执笔对照与评测作业共用 worker_eval.writer_names / gold_route，不在这里另写一遍。
 补充读数（不进判据，设计稿 §十二第 20 条）：整题一项另报"金标字段全部写对（不计多填的字段）"的比例和多填 note 的题数——
 P1 见过构造数据、会学会省略 note，E-pred 的基座没见过，G-E4 的整题那一条可能被这件事左右。
+D0′：基座没练过"只写值"，分派后写出的是单字段调用，拼进去会把调用弄坏；D0′ 从原文里取出那个值再判，不看调用是否合法。
 
 用法：python output/temp_scripts/d5_readout.py [目录，缺省 data/OP17_MINIMAL]
 """
@@ -48,6 +51,33 @@ def classify(row, ops):
     return targets, other
 
 
+def nested_value(text, field):
+    """从拼接后的调用原文里取出"只含这一格的单字段调用"里的值，不看整条调用是否合法。
+    基座没练过"只写值"，在写值的上下文里照老习惯写出 {"字段": 值}；拼进调用后成了嵌套的对象，
+    还常把后面的逗号 / 右花括号带坏（D0 有 211 / 576 题因此不是合法 JSON）。取不到返回 None。"""
+    key = json.dumps(field, ensure_ascii=False)
+    start = 0
+    while True:
+        i = text.find(key, start)
+        if i < 0:
+            return None
+        j = i + len(key)
+        while j < len(text) and text[j] in " \t\r\n":
+            j += 1
+        if j < len(text) and text[j] == ":":
+            j += 1
+            while j < len(text) and text[j] in " \t\r\n":
+                j += 1
+            if j < len(text) and text[j] == "{":
+                try:
+                    obj, _ = json.JSONDecoder().raw_decode(text, j)
+                except ValueError:
+                    obj = None
+                if isinstance(obj, dict) and list(obj) == [field]:
+                    return obj[field]
+        start = i + len(key)
+
+
 def field_hits(rec, row, unwrap=False):
     """{字段: (有没有写, 写了且值对)}。unwrap=True 是补充读数 D0′：分派出去的字段如果被写成了"只含这个字段名的
     单字段调用"，取里面的那个值——基座没练过"只写值"，照老习惯写出一个调用（第 3 步单独验收里 B0 写值 0 / 576）。"""
@@ -55,9 +85,10 @@ def field_hits(rec, row, unwrap=False):
     gen = dict(gen) if isinstance(gen, dict) else {}
     if unwrap:
         for e in rec.get("events", []):
-            v = gen.get(e["field"])
-            if e.get("key") and isinstance(v, dict) and list(v) == [e["field"]]:
-                gen[e["field"]] = v[e["field"]]
+            if e.get("key"):
+                v = nested_value(rec.get("text") or "", e["field"])
+                if v is not None:
+                    gen[e["field"]] = v
     return {f: (f in gen, f in gen and S2.value_eq(gen[f], v))
             for f, v in row["arguments"].items() if f in row["tool"]["parameters"]}
 
@@ -75,6 +106,26 @@ def mcnemar(a, b):
         p = min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n)
     delta = 100 * (only_a - only_b) / len(keys) if keys else float("nan")
     return delta, only_a, only_b, p, len(keys)
+
+
+def ci(only_a, only_b, n):
+    """差的 95% 区间（百分点）。配对差 (a − c) / n 的方差按 McNemar 区间的常用式：(a + c − (a − c)² / n) / n²。"""
+    if not n:
+        return (float("nan"), float("nan"))
+    d = only_a - only_b
+    var = (only_a + only_b - d * d / n) / (n * n)
+    half = 1.96 * math.sqrt(max(var, 0.0)) * 100
+    mid = 100 * d / n
+    return (mid - half, mid + half)
+
+
+def end_to_end_writer(group, op, ops, WE, PF):
+    """金标路由的组里，操作 op 的靶子字段最后由哪个写值模块执笔（模块名；None = 基座自己的 LoRA）。
+    对照与评测作业共用 worker_eval 的 writer_names / gold_route——换错组的对调只在那里的路由规则里做一次。"""
+    if group not in WE.ROUTE_KEYS:
+        return None
+    view = dict(_op=op, _targets=[op], schema_fields=[op], answer=json.dumps({op: 1}))
+    return WE.writer_names(group)[WE.gold_route(view, ops, PF, WE.ROUTE_KEYS[group])(0, None)]
 
 
 def judge_gates(ops, tests, item_tests, same_off):
@@ -126,6 +177,7 @@ def main(base):
 
     correct = collections.defaultdict(dict)      # (组, split, op) → {键: 对/错}，键 = (题, 字段)
     lenient = collections.defaultdict(dict)      # D0′：同上，靶子字段被写成单字段调用时取里面的值
+    lenient_tests = {}                           # D0′ 对 P0 的配对检验（并入 report["tests"]）
     written = collections.defaultdict(collections.Counter)
     other = collections.defaultdict(dict)        # (组, split) → {键: 对/错}
     item = collections.defaultdict(dict)         # (组, split) → {题: 整题对/错}
@@ -199,7 +251,9 @@ def main(base):
             db = {k: v for o in ops for k, v in correct[("P0", split, o)].items()}
             if set(da) & set(db):
                 delta, win, loss, p, n = mcnemar(da, db)
-                report["tests"][f"D0lenient|P0|{split}|合计"] = dict(delta=delta, b=win, c=loss, p=p, n=n)
+                lo, hi = ci(win, loss, n)
+                lenient_tests[f"D0lenient|P0|{split}|合计"] = dict(delta=delta, b=win, c=loss, p=p, n=n, ci=[lo, hi])
+                print(f"D0′ − P0 [{split}] 合计: {delta:+.2f}pp（95% 区间 {lo:+.2f} 到 {hi:+.2f}；b={win}, c={loss}, p={p:.3g}，n={n}）")
         print("（D0′ 是补充读数：基座在单独的上下文里不会「只写值」，仍写出一个只含该字段的调用；这里把它里面的值取出来再判。"
               "正式的 D0 按原样拼接，不取。）")
 
@@ -209,7 +263,9 @@ def main(base):
              ("EGOLD", "S1B", "补充对照：数据相同，只差按操作分开"),
              ("EGOLD", "D0", "专化 + 练写值"), ("EPRED", "P0", "G-E3：≥ 三分之二的 E-gold 增益"),
              ("EGOLD", "SWAP", "G-E2 换错：该操作至少丢掉一半增益"), ("SWAP", "P0", "换错后还剩多少"),
-             ("OFF", "D0", "G-E2 关掉：应等于 D0"), ("EPRED", "P1", "整题：含靶子字段的题")]
+             ("OFF", "D0", "G-E2 关掉：应等于 D0"),
+             ("EPRED", "P1", "靶子字段：同样的数据与预算，分派写值对一次写完；整题那两行 ← G-E4 整题 ≥ 3pp"),
+             ("S1B", "P1", "补充对照：同样的数据与预算，不分操作"), ("EGOLD", "P1", "补充：专家对同预算纯 LoRA（靶子字段）")]
     tests, item_tests = {}, {}
     for a, b, what in pairs:
         if a in groups and b in groups:
@@ -223,21 +279,25 @@ def main(base):
                     if not (set(da) & set(db)):
                         continue
                     delta, win, loss, p, n = mcnemar(da, db)
-                    tests[f"{a}|{b}|{split}|{op}"] = dict(delta=delta, b=win, c=loss, p=p, n=n)
+                    lo, hi = ci(win, loss, n)
+                    tests[f"{a}|{b}|{split}|{op}"] = dict(delta=delta, b=win, c=loss, p=p, n=n, ci=[lo, hi])
                     if op in ("合计", "其余字段") or len(ops) == 1:
-                        print(f"{a} − {b} [{split}] {op}: {delta:+.2f}pp（b={win}, c={loss}, p={p:.3g}，n={n}）　← {what}")
+                        print(f"{a} − {b} [{split}] {op}: {delta:+.2f}pp（95% 区间 {lo:+.2f} 到 {hi:+.2f}；b={win}, c={loss}, p={p:.3g}，n={n}）　← {what}")
                 if a == "EPRED" and b == "P1":
                     delta, win, loss, p, n = mcnemar(item[(a, split)], item[(b, split)])
-                    item_tests[f"{a}|{b}|{split}"] = dict(delta=delta, b=win, c=loss, p=p, n=n)
-                    print(f"{a} − {b} [{split}] 整题正确率: {delta:+.2f}pp（b={win}, c={loss}, p={p:.3g}，n={n}）　← G-E4 整题：≥ 3pp")
+                    lo, hi = ci(win, loss, n)
+                    item_tests[f"{a}|{b}|{split}"] = dict(delta=delta, b=win, c=loss, p=p, n=n, ci=[lo, hi])
+                    print(f"{a} − {b} [{split}] 整题正确率: {delta:+.2f}pp（95% 区间 {lo:+.2f} 到 {hi:+.2f}；b={win}, c={loss}, p={p:.3g}，n={n}）　← G-E4 整题：≥ 3pp")
                     delta, win, loss, p, n = mcnemar(whole[(a, split)], whole[(b, split)])
-                    item_tests[f"{a}|{b}|{split}|字段全对"] = dict(delta=delta, b=win, c=loss, p=p, n=n)
-                    print(f"{a} − {b} [{split}] 金标字段全对（不计多填）: {delta:+.2f}pp（b={win}, c={loss}, p={p:.3g}，n={n}）　← 补充读数")
+                    lo, hi = ci(win, loss, n)
+                    item_tests[f"{a}|{b}|{split}|字段全对"] = dict(delta=delta, b=win, c=loss, p=p, n=n, ci=[lo, hi])
+                    print(f"{a} − {b} [{split}] 金标字段全对（不计多填）: {delta:+.2f}pp（95% 区间 {lo:+.2f} 到 {hi:+.2f}；b={win}, c={loss}, p={p:.3g}，n={n}）　← 补充读数")
     for key, v in tests.items():                     # 合计行另存逐操作的差，判据里逐操作比
         a, b, split, op = key.split("|")
         if op == "合计":
             v["by_op"] = {o: tests.get(f"{a}|{b}|{split}|{o}", {}).get("delta") for o in ops}
-    report["tests"] = {k: {x: (round(y, 4) if isinstance(y, float) else y) for x, y in v.items()} for k, v in tests.items()}
+    report["tests"] = {k: {x: (round(y, 4) if isinstance(y, float) else y) for x, y in v.items()}
+                       for k, v in {**lenient_tests, **tests}.items()}
     report["item_tests"] = item_tests
 
     print("\n## 三、其余字段（不该被分派影响的）与整题正确率（含靶子字段的题）\n")
@@ -313,6 +373,33 @@ def main(base):
                     delta, win, loss, pv, n = mcnemar(table[(g, op)], table[("B0", op)])
                     print(f"{g} 对 B0 写值 [{split} / {op}]：{delta:+.1f}pp，b={win}, c={loss}, p={pv:.3g}")
                     report["writer"][f"{g}|{split}|{op}"]["vs_b0_writer"] = dict(delta=delta, b=win, c=loss, p=pv, n=n)
+        # 交叉核对：金标路由的组，端到端写对的数量不应超过"实际执笔的那个写值模块"单独验收的数量。
+        # 写值模块的对照与评测作业共用同一份函数（worker_eval.writer_names / gold_route），不在这里另写一遍。
+        from operation_expert import worker_eval as WE
+        print("\n交叉核对（端到端 / 执笔模块的单独验收；端到端高于单独验收就是接线有问题）：")
+        cross = {}
+        for g in groups:
+            if g not in WE.ROUTE_KEYS:
+                continue
+            for op in ops:
+                who = end_to_end_writer(g, op, ops, WE, PF)
+                got = correct.get((g, split, op))
+                if not got:
+                    continue
+                n_ok = sum(got.values())
+                if who is None:
+                    bound, label = 0, "基座自己（没练过写值）"
+                else:
+                    b = report["writer"].get(f"{who}|{split}|{op}")
+                    if not b:
+                        continue
+                    bound, label = round(b["acc"] * b["n"]), who
+                # 同一个提示词在两次运行里偶尔会在近似平局的 token 上翻转（见到过 1 处），所以允许多 1 个
+                flag = "" if n_ok <= bound + 1 else "  ← 超过上限 1 个以上，有问题"
+                print(f"  {g} 的 {op} 字段由 {label} 写：端到端 {n_ok} / {len(got)}，单独验收 {bound} / {len(got)}{flag}")
+                cross[f"{g}|{split}|{op}"] = dict(writer=who, end_to_end=n_ok, n=len(got), isolated=bound,
+                                                  excess=n_ok - bound, ok=n_ok <= bound + 1)
+        report["cross_check"] = cross
 
     print("\n## 五、判据（设计稿 §七；TEST 为主，DEV 并列）")
     report["gates"] = judge_gates(ops, tests, item_tests, same_off)

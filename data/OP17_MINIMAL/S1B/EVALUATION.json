@@ -1,0 +1,73 @@
+{
+ "group": "S1B",
+ "dev_pairs": 144,
+ "writer_dev": {
+  "total": {
+   "n": 144,
+   "parsed": 142,
+   "correct": 139,
+   "terminated": 144
+  },
+  "by_op": {
+   "unit_convert": {
+    "correct": 55,
+    "n": 59
+   },
+   "pct_convert": {
+    "correct": 84,
+    "n": 85
+   }
+  }
+ },
+ "b0_writer_dev": {
+  "total": {
+   "n": 144,
+   "correct": 0
+  },
+  "by_op": {
+   "unit_convert": {
+    "correct": 0,
+    "n": 59
+   },
+   "pct_convert": {
+    "correct": 0,
+    "n": 85
+   }
+  }
+ },
+ "test_pairs": 576,
+ "writer_test": {
+  "total": {
+   "n": 576,
+   "parsed": 574,
+   "correct": 416,
+   "terminated": 576
+  },
+  "by_op": {
+   "pct_convert": {
+    "correct": 287,
+    "n": 288
+   },
+   "unit_convert": {
+    "correct": 129,
+    "n": 288
+   }
+  }
+ },
+ "b0_writer_test": {
+  "total": {
+   "n": 576,
+   "correct": 0
+  },
+  "by_op": {
+   "pct_convert": {
+    "correct": 0,
+    "n": 288
+   },
+   "unit_convert": {
+    "correct": 0,
+    "n": 288
+   }
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "group": "S1",
+ "ops": [
+  "unit_convert",
+  "pct_convert"
+ ],
+ "pairs": {
+  "unit_convert": 699,
+  "pct_convert": 1104
+ },
+ "mine": 1803,
+ "val_pairs": 76,
+ "epochs": 4,
+ "candidates": [
+  {
+   "lr": 3e-05,
+   "steps": 451,
+   "seconds": 743.0,
+   "val": {
+    "n": 76,
+    "parsed": 72,
+    "correct": 54,
+    "terminated": 76
+   }
+  },
+  {
+   "lr": 0.0001,
+   "steps": 451,
+   "seconds": 718.4,
+   "val": {
+    "n": 76,
+    "parsed": 76,
+    "correct": 49,
+    "terminated": 76
+   }
+  }
+ ],
+ "chosen": 3e-05
+}
