@@ -1,4 +1,4 @@
-# 操作专家研究接管入口（2026-12-14 更新，D5 已完成）
+# 操作专家研究接管入口（2026-12-16 更新，D5 已完成）
 
 **当前节点（2026-12-14）**：**D5 最小操作专家已完成并归档，等待用户决定下一步。** 结果报告 `docs/D5_RESULTS_ZH.md`（先看"结论先行"与"更正记录"）。一句话：给对字段时专家显著优于基座、归因检验成立（换错、关掉后增益消失）；但"按操作分开"相对同数据的共享 LoRA 没有增量，"分派写值"相对同数据、同预算、一次写完的普通 LoRA（P1）也没有优势、整题更差。四道预注册判据里 G-E1–E3 过、G-E4 不过；按事先约定不进入完整设计。下面的「下一步的选项」列了可做的事与代价。用户的两点更正仍然有效：旧基座（带旁路训练的那个）不代表新设计里的基座；「底座已经全对」只对旧模型成立。
 
@@ -63,8 +63,9 @@
 - **结构**：基座 B0（新训的干净 q/v LoRA，秩 8，只有答案损失）一次写完调用；专家 = 同一底座 + 自己的 LoRA，只练「读工具说明与请求、写出指定字段的值」；路由器 = 冒号位置隐状态上的线性头；推理时路由器决定是否把某一格交给专家写（切 LoRA → 写值 → 切回 → 继续）。
 - **对照与判据**：P0 / P1 / D0 / S1 / E-gold / E-pred 六组，加补充对照 S1B 与关掉 / 换错的归因检验；判据 G-E1–G-E4 在设计稿 §七，实现口径的补充在该稿 §十二。
 - **代码**（新模块 `repo/operation_expert/`，不改冻结栈）：`b0.py`（基座：训练循环、贪心解码、LoRA 存取与扩秩）、`writer.py`（写值样本、写值训练与单独评测）、`router.py`（冒号位置取特征、线性头、阈值）、`delegate.py`（分派解码与写值时切换 LoRA）、`profile.py`（操作类别判定）、`common.py`（服务器作业共用部分）；服务器作业 `worker_b0.py`（训基座）、`worker_expert.py`（E1 / E2 / S1 / S1B）、`worker_p1.py`（P1）、`worker_router.py`、`worker_eval.py`（各组端到端评测；`--full` 可评全部自然开发题）。
-- **本地脚本**（`output/temp_scripts/`）：`d5_tests.py`（17 项 CPU 测试，全部通过）、`d5_construct.py`（构造数据生成器，带自检）、`d5_targets.py`（按规则量靶子）、`d5_precheck.py`（第 3 步预检）、`d5_readout.py`（端到端读数、配对检验与区间、判据、交叉核对）、`d5_supple.py`（补充读数：字段分类、整题失败分解、错法、P1 批序回放）、`d5_verify.py`（回收文件与服务器逐个比 sha256）、`d5_plan_*.json`（挂载计划）。
-- **数据**（`data/OP17_MINIMAL/`）：`CONSTRUCT_{train,val,sel,test}.jsonl`（五个候选操作 × 四个划分，共 4,068 题；四份的工具与句式互不重叠）；`TARGETS.json`（靶子操作）与 `TARGETS_DECISION.json`；`S20270211_B0/`（基座）；`E1/ E2/ S1/ S1B/ P1/ ROUTER/`（选择记录与单独验收）；`EVAL/<组>/`（端到端输出）；`D5_READOUT.json`、`D5_SUPPLE.json`、`PRECHECK.json`；更正前的产物归档在 `_v1_d2p_swap/` 与 `EVAL/_v1_swap_no_swap/`（各带说明，不进读数）。
+- **本地脚本**（`output/temp_scripts/`）：`d5_tests.py`（17 项 CPU 测试，全部通过）、`d5_construct.py`（构造数据生成器，带自检）、`d5_targets.py`（按规则量靶子）、`d5_precheck.py`（第 3 步预检）、`d5_readout.py`（端到端读数、配对检验与区间、判据、交叉核对）、`d5_supple.py`（补充读数：字段分类、整题失败分解、错法、P1 批序回放）、`d5_verify.py`（回收文件与服务器逐个比 sha256）、`d5_plan_*.json`（挂载计划）、`d5_export_labels.py`（值专家语料的标注导出：自然训练集逐字段标签与命中依据、两个专家的全部写值样本；用法 `python output/temp_scripts/d5_export_labels.py <输出目录> [--full]`）。
+- **数据**（`data/OP17_MINIMAL/`）：`CONSTRUCT_{train,val,sel,test}.jsonl`（五个候选操作 × 四个划分，共 4,068 题；四份的工具与句式互不重叠）；`TARGETS.json`（靶子操作）与 `TARGETS_DECISION.json`；`S20270211_B0/`（基座）；`E1/ E2/ S1/ S1B/ P1/ ROUTER/`（选择记录与单独验收）；`EVAL/<组>/`（端到端输出）；`D5_READOUT.json`、`D5_SUPPLE.json`、`PRECHECK.json`；`LABEL_EXPORT/`（2026-12-16 标注导出：`expert_writer_samples.jsonl` 两个专家的全部 1,879 条写值样本、`natural_train_fields_sample.jsonl`、`stats.json` 入库；全量 37,067 条标签只在本地，用上面的脚本可再生成）；更正前的产物归档在 `_v1_d2p_swap/` 与 `EVAL/_v1_swap_no_swap/`（各带说明，不进读数）。
+- **标注说明**（2026-12-16）：`docs/D5_EXPERT_CORPUS_LABELING_ZH.md`——两个来源（自然数据按规则打标签、构造数据生成时定标签）、三层规则、写值样本格式、各操作标签的可靠程度、与四类操作新分类的对应建议；连同数据与规则代码打成了一个转交包（放在用户的分享目录，不入库）。
 - **服务器产物**（`runs/OP17_MINIMAL/`）：`S20270211_B0/`、`E1/`、`E2/`、`S1/`、`S1B/`、`P1/`、`ROUTER/`（各带 checkpoint，`.pt` 只在服务器）与 `EVAL/`（各组端到端输出）。冒烟产物、更正前数据的作废目录、作废的换错组目录，以及服务器本地盘 `/tmp` 下的权重副本，D5 收尾时已删除。
 - **挂载**：`queue_launch.py --plan <计划>`（计划里的作业可带 `env`，例如 `D5_MODEL`）；挂后用 `queue_status.py --name OP17_MINIMAL --record <记录名>` 确认。
 
@@ -106,6 +107,7 @@
 - **`UPDATES.jsonl` 每步的 ce 是单批值**：比较训练取末 500 步均值。
 - **`BIND.json` 的范数曾算错**：`repo/operation_bind/bind.py` 已修，D4 产物已重算（旧文件 `BIND_v0.json`）。
 - **本地与服务器的 tokenizer 偏移不同**：跨度相关的量只能在服务器上算。
+- **规则标签在单位换算、两数四则上大部分是巧合**（2026-12-16 实测，自然训练部分；报告"局限"第 11 条）：`unit_convert` 267 条里真换算估计不到两成（111 条的金标值是绝对值 ≤ 12 的整数，如 `activity_level = 4`、`page = 2`）；`arith_pair` 424 条里 319 条的两个操作数是同一个数。百分数换算（720 条）、日期重排、改大小写的标签可信。**以后给自然数据打操作标签，必须先解决这一点**（可行的改法：比例规则要求请求里紧挨着单位词；操作数相同的四则不计；每个操作抽样复核并报告准确率）。
 - **服务器端等待循环别用 `pgrep -f` 配裸模式**；`pkill -f` 会杀掉发起命令的远端 shell，按 pid 杀。
 - **挂载后必须用 `queue_status.py` 确认 runner 存活**。
 - 冻结输出里 `text` 被截到 400 字符；重评历史输出时要知道这一点（阶段 A 有 97% 的输出被截）。

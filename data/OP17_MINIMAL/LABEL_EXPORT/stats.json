@@ -1,0 +1,98 @@
+{
+ "targets": [
+  "unit_convert",
+  "pct_convert"
+ ],
+ "natural": {
+  "items": 19848,
+  "families": 2192,
+  "val_families": 43,
+  "scalar_gold_fields": 37067
+ },
+ "expert_writer_samples": {
+  "total": 1879,
+  "by_source_and_op": {
+   "constructed|pct_convert": 420,
+   "constructed|unit_convert": 468,
+   "natural|pct_convert": 720,
+   "natural|unit_convert": 271
+  },
+  "by_op": {
+   "unit_convert": 739,
+   "pct_convert": 1140
+  }
+ },
+ "counts": {
+  "construct_train|items": 1968,
+  "construct_train|op|arith_pair": 384,
+  "construct_train|op|case_norm": 384,
+  "construct_train|op|date_reformat": 384,
+  "construct_train|op|pct_convert": 384,
+  "construct_train|op|unit_convert": 432,
+  "construct_val|items": 180,
+  "construct_val|op|arith_pair": 36,
+  "construct_val|op|case_norm": 36,
+  "construct_val|op|date_reformat": 36,
+  "construct_val|op|pct_convert": 36,
+  "construct_val|op|unit_convert": 36,
+  "natural_train_items": 19513,
+  "natural_train|fields": 36442,
+  "natural_train|op|pct_convert": 720,
+  "natural_train|op|unit_convert": 267,
+  "natural_train|subtype|bool_choice": 851,
+  "natural_train|subtype|case_variant_copy": 11913,
+  "natural_train|subtype|computed_pair": 424,
+  "natural_train|subtype|date_reformat": 726,
+  "natural_train|subtype|num_list": 100,
+  "natural_train|subtype|number_absent": 1498,
+  "natural_train|subtype|numeric_copy": 13956,
+  "natural_train|subtype|numeric_other": 273,
+  "natural_train|subtype|omit_null": 69,
+  "natural_train|subtype|partial_copy": 1483,
+  "natural_train|subtype|string_absent": 4158,
+  "natural_train|subtype|type_other": 4,
+  "natural_train|subtype|unit_convert": 987,
+  "natural_train|v2|base_copy": 27352,
+  "natural_train|v2|default_omit": 1193,
+  "natural_train|v2|infer_number": 1498,
+  "natural_train|v2|infer_symbol": 4158,
+  "natural_train|v2|nested_structure": 4,
+  "natural_train|v2|transform": 2237,
+  "natural_val_items": 335,
+  "natural_val|fields": 625,
+  "natural_val|op|unit_convert": 4,
+  "natural_val|subtype|bool_choice": 4,
+  "natural_val|subtype|case_variant_copy": 277,
+  "natural_val|subtype|computed_pair": 4,
+  "natural_val|subtype|date_reformat": 27,
+  "natural_val|subtype|num_list": 5,
+  "natural_val|subtype|number_absent": 25,
+  "natural_val|subtype|numeric_copy": 150,
+  "natural_val|subtype|numeric_other": 4,
+  "natural_val|subtype|partial_copy": 43,
+  "natural_val|subtype|string_absent": 82,
+  "natural_val|subtype|unit_convert": 4,
+  "natural_val|v2|base_copy": 470,
+  "natural_val|v2|default_omit": 8,
+  "natural_val|v2|infer_number": 25,
+  "natural_val|v2|infer_symbol": 82,
+  "natural_val|v2|transform": 40
+ },
+ "subtype_by_op": {
+  "unit_convert": {
+   "unit_convert": 271
+  },
+  "pct_convert": {
+   "unit_convert": 720
+  },
+  "null": {
+   "bool_choice": 855,
+   "case_variant_copy": 11595,
+   "num_list": 105,
+   "numeric_copy": 14106,
+   "numeric_other": 277,
+   "omit_null": 69,
+   "type_other": 4
+  }
+ }
+}
